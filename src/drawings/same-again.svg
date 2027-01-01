@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<rect class="teal" x="8" y="28" width="34" height="34" rx="6"/><rect class="teal" x="63" y="28" width="34" height="34" rx="6"/><rect class="teal" x="118" y="28" width="34" height="34" rx="6"/>
+<path class="quiet" d="M46 45H59M54 40L59 45L54 50M101 45H114M109 40L114 45L109 50"/>
+<text x="25" y="49">1</text><text x="80" y="49">1</text><text x="135" y="49">1</text>
+<text x="25" y="80">1st</text><text x="80" y="80">2nd</text><text x="135" y="80">3rd</text>
+</svg>

@@ -1,0 +1,94 @@
+---
+// A row of half turns on the left box, one gate on the right box: can one gate always do it?
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { GATES, TURN, at, faces, first, inView, reports } from '../../lib/learn/pauli.ts';
+const id = stableId('og-', Astro.url.pathname);
+const axes = (['X', 'Y', 'Z'] as const).map((name, k) => {
+  const end = (d: number) => at([0, 1, 2].map((i) => (i === k ? d : 0)) as [number, number, number]);
+  return { name, line: `M${end(2)}L${end(2.4)}M${end(-2)}L${end(-2.4)}`, label: end(2.68) };
+});
+const boxes = [{ key: 'row', title: 'Many turns', gates: GATES.slice(1) }, { key: 'note', title: 'One gate', gates: GATES }];
+---
+<qce-one-gate class="tool">
+  <div class="cols">
+    {boxes.map((b) => <div class="box" role="group" aria-labelledby={`${id}-${b.key}`} data-box={b.key}>
+      <span class="label" id={`${id}-${b.key}`}>{b.title}</span>
+      <svg viewBox="0 6 240 224" role="img" aria-label={`Box with ${inView([]).join(', ')} in view`}>
+        {axes.map((a) => <g data-axis={a.name}><path class="axis" d={a.line} /><text x={a.label[0]} y={a.label[1] + 5}>{a.name}</text></g>)}
+        {faces(TURN.I).map((f) => <g class="face" data-face style={f.seen ? undefined : 'display:none'}><path d={f.path} /><text x={f.middle[0]} y={f.middle[1] + 6}>{f.state}</text></g>)}
+      </svg>
+      <div class="gates">{b.gates.map((g) => <button type="button" data-gate={g} aria-pressed={b.key === 'note' ? g === 'I' : undefined}>{g}</button>)}</div>
+    </div>)}
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{first()}</p>
+</qce-one-gate>
+
+<script>
+  import { TURN, faces, inView, pose, report, single, type Gate, type Pose } from '../../lib/learn/pauli.ts';
+
+  class OneGate extends HTMLElement {
+    connectedCallback() {
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      const box = (key: string) => {
+        const el = this.querySelector<HTMLElement>(`[data-box="${key}"]`)!, svg = el.querySelector('svg')!, sides = [...el.querySelectorAll<SVGGElement>('[data-face]')];
+        let run = 0;
+        const paint = (p: Pose, axis = 2, degrees = 0) => faces(p, axis, degrees).forEach((f, i) => {
+          sides[i].style.display = f.seen ? '' : 'none';
+          sides[i].querySelector('path')!.setAttribute('d', f.path);
+          const text = sides[i].querySelector('text')!;
+          text.setAttribute('x', String(f.middle[0])); text.setAttribute('y', String(f.middle[1] + 6));
+        });
+        /** Turn from one pose by one gate, then rest in the next pose. */
+        const turn = (from: Pose, gate: Gate, to: readonly Gate[]) => {
+          cancelAnimationFrame(run);
+          svg.setAttribute('aria-label', `Box with ${inView(to).join(', ')} in view`);
+          el.querySelectorAll<SVGGElement>('[data-axis]').forEach((a) => a.classList.toggle('on', a.dataset.axis === gate));
+          const start = performance.now(), axis = ['X', 'Y', 'Z'].indexOf(gate);
+          if (still.matches || axis < 0) return paint(pose(to));
+          const step = (now: number) => {
+            const s = Math.min(1, Math.max(0, (now - start) / 600));
+            if (s === 1) return paint(pose(to));
+            paint(from, axis, 180 * s * s * (3 - 2 * s));
+            run = requestAnimationFrame(step);
+          };
+          run = requestAnimationFrame(step);
+        };
+        return { turn, buttons: [...el.querySelectorAll<HTMLButtonElement>('[data-gate]')] };
+      };
+      const left = box('row'), right = box('note'), row: Gate[] = [];
+      let note: Gate = 'I', solved = 0, counted = 0;
+      const say = () => {
+        if (row.length > 1 && row.length !== counted && single(row) === note) { solved++; counted = row.length; }
+        this.querySelector('.tool-readout')!.textContent = report(row, note, solved);
+      };
+      left.buttons.forEach((b) => b.addEventListener('click', () => {
+        const from = pose(row), gate = b.dataset.gate as Gate;
+        row.push(gate); left.turn(from, gate, row); say();
+      }));
+      right.buttons.forEach((b) => b.addEventListener('click', () => {
+        note = b.dataset.gate as Gate;
+        right.buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        // The right box always turns from its untouched pose, by this one gate.
+        right.turn(TURN.I, note, [note]); say();
+      }));
+    }
+  }
+  if (!customElements.get('qce-one-gate')) customElements.define('qce-one-gate', OneGate);
+</script>
+
+<style>
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s3) }
+  .box { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); align-content: start }
+  svg { display: block; width: 100%; max-width: 20rem; justify-self: center; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r) }
+  .face path { fill: var(--plate); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round }
+  text { font: 500 18px var(--mono); fill: var(--ink); text-anchor: middle }
+  .axis { stroke: var(--ink-2); stroke-width: 1.5 }
+  [data-axis] text { fill: var(--ink-2) }
+  .on .axis { stroke: var(--signal); stroke-width: 4 }
+  .on text { fill: var(--signal) }
+  .gates { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s1); max-width: 20rem; width: 100%; justify-self: center }
+  .gates button { min-height: 2.75rem; padding: 0; border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1.0625rem/1 var(--mono); cursor: pointer }
+  .gates button:hover { border-color: var(--ink) }
+  .gates [aria-pressed="true"] { background: var(--ink); color: var(--paper) }
+</style>

@@ -1,0 +1,106 @@
+---
+// Two notes under one pad. The reader slides a guessed word along the two secret texts joined by XOR.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { LENGTH, LONGEST, START, hex, joined, places, report, reports, secrets, shown, slide } from '../../lib/learn/crypto-basics.ts';
+const id = stableId('crib-', Astro.url.pathname);
+const [one, two] = secrets(), both = joined();
+const guess = shown([...START.guess].map((c) => c.charCodeAt(0))), out = shown(slide(START.guess, START.at));
+---
+<qce-crib-slide class="tool">
+  <dl class="secrets">
+    <dt>Secret note 1</dt><dd data-one>{hex(one)}</dd>
+    <dt>Secret note 2</dt><dd data-two>{hex(two)}</dd>
+  </dl>
+  <div class="strip">
+    <p class="label">Both joined with XOR, then your word under it</p>
+    <ol aria-hidden="true">
+      {Array.from({ length: LENGTH }, (_, i) => (
+        <li data-in={i < START.guess.length ? 'true' : undefined}>
+          <span class="n">{i + 1}</span><span class="x">{hex([both[i]])}</span><span class="g">{guess[i] ?? ''}</span><b class="o">{out[i] ?? ''}</b>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="controls">
+    <div class="group">
+      <label for={`${id}-guess`}>Your guess, with its spaces</label>
+      <input id={`${id}-guess`} type="text" value={START.guess} maxlength={LONGEST} autocapitalize="characters" spellcheck="false" />
+    </div>
+    <div class="group">
+      <div class="row"><label for={`${id}-at`}>Place</label><output for={`${id}-at`}>{START.at}</output></div>
+      <div class="slide">
+        <button type="button" data-step="-1" aria-label="One place left">◀</button>
+        <input id={`${id}-at`} type="range" min="1" max={places(START.guess)} value={START.at} />
+        <button type="button" data-step="1" aria-label="One place right">▶</button>
+      </div>
+    </div>
+    <label class="switch"><input type="checkbox" role="switch" data-fresh /><span class="track" aria-hidden="true"></span>New pad for note 2</label>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(START.guess, START.at, false)}</p>
+</qce-crib-slide>
+
+<script>
+  import { clean, codes, hex, joined, places, report, secrets, shown, slide } from '../../lib/learn/crypto-basics.ts';
+
+  class CribSlide extends HTMLElement {
+    connectedCallback() {
+      const word = this.querySelector<HTMLInputElement>('input[type="text"]')!, at = this.querySelector<HTMLInputElement>('input[type="range"]')!;
+      const fresh = this.querySelector<HTMLInputElement>('[data-fresh]')!, words = this.querySelector('.tool-readout')!;
+      const cells = [...this.querySelectorAll<HTMLElement>('li')];
+      const show = () => {
+        const guess = clean(word.value);
+        at.max = String(places(guess));
+        const place = +at.value, mine = shown(codes(guess)), out = shown(slide(guess, place, fresh.checked));
+        const [one, two] = secrets(fresh.checked), both = joined(fresh.checked);
+        this.querySelector('[data-one]')!.textContent = hex(one);
+        this.querySelector('[data-two]')!.textContent = hex(two);
+        this.querySelector('output')!.textContent = String(place);
+        cells.forEach((cell, i) => {
+          const k = i - (place - 1);
+          cell.toggleAttribute('data-in', k >= 0 && k < guess.length);
+          cell.querySelector('.x')!.textContent = hex([both[i]]);
+          cell.querySelector('.g')!.textContent = mine[k] ?? '';
+          cell.querySelector('.o')!.textContent = out[k] ?? '';
+        });
+        words.textContent = report(guess, place, fresh.checked);
+      };
+      this.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => { at.value = String(Math.min(+at.max, Math.max(1, +at.value + Number(b.dataset.step)))); show(); }));
+      word.addEventListener('input', show);
+      at.addEventListener('input', show);
+      fresh.addEventListener('change', show);
+      show();
+    }
+  }
+  if (!customElements.get('qce-crib-slide')) customElements.define('qce-crib-slide', CribSlide);
+</script>
+
+<style>
+  .secrets { display: grid; gap: var(--s1); margin: 0; font-size: var(--text-xs); color: var(--ink-2) }
+  .secrets dt { font-weight: 600 }
+  .secrets dd { margin: 0 0 var(--s1); font-family: var(--mono); line-height: 1.5 }
+  .strip { min-width: 0; max-width: 34rem; width: 100%; margin-inline: auto }
+  .strip .label { margin: 0 0 var(--s2) }
+  ol { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--s2) 2px; margin: 0; padding: 0; list-style: none }
+  li { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1.5em; justify-items: center; align-items: center; min-width: 0; margin: 0; padding: 2px 0; border: 1px solid var(--rule); border-radius: var(--r); font: 500 var(--text-s) var(--mono) }
+  li[data-in] { border: 2px solid var(--ink); padding: 1px 0; background: var(--paper) }
+  .n, .x { font-size: .75em; color: var(--ink-2) }
+  .g { color: var(--signal) }
+  .o { font-size: 1.15em }
+  .controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); max-width: 30rem; width: 100%; margin-inline: auto }
+  .group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1) }
+  input[type="text"] { width: 100%; min-width: 0; min-height: 2.75rem; padding: 0 var(--s2); border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem var(--mono); text-transform: uppercase }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2) }
+  .slide { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem; gap: var(--s2); align-items: center }
+  .slide button { min-height: 2.75rem; padding: 0; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); cursor: pointer }
+  .slide button:hover { border-color: var(--ink) }
+  .switch { position: relative; display: inline-flex; align-items: center; gap: .7rem; min-height: 2.75rem; cursor: pointer }
+  .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0 }
+  .track { position: relative; flex: none; width: 3rem; height: 1.75rem; border-radius: 1rem; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink-2); transition: background .2s }
+  .track::after { content: ""; position: absolute; top: .25rem; left: .25rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--ink-2); transition: transform .2s }
+  .switch input:checked + .track { background: var(--hot); box-shadow: none }
+  .switch input:checked + .track::after { background: var(--paper); transform: translateX(1.25rem) }
+  .switch input:focus-visible + .track { outline: 3px solid var(--signal); outline-offset: 3px }
+  @container (max-width: 15rem) { ol { grid-template-columns: repeat(5, minmax(0, 1fr)) } }
+  @media (forced-colors: active) { li[data-in] { border-color: Highlight } }
+</style>

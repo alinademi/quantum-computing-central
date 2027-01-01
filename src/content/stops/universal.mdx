@@ -3,31 +3,46 @@ description: "Build exact gates from rotations and CNOT, then explore how a fixe
 answer: "A universal gate set can make every quantum gate, exactly or as near as you like, up to a global phase that no measurement sees. All one-qubit gates plus CNOT make every gate exactly. The fixed gates H, T and CNOT cannot, but they come as near as you like, up to that phase."
 myth:
   claim: "With a finite universal gate set, every quantum gate has an exact circuit."
-  truth: "All finite circuits from a finite set can be put in one numbered list. The quantum gates cannot, because a turn can have any angle. So most gates are never reached exactly. The set can still come as near as you like, and that is enough in practice."
+  truth: "Write down every circuit that a few fixed gates can make: first those with one gate, then those with two, and so on. All finite circuits from a finite set can be put in one numbered list like this. The quantum gates cannot, because a turn can have any angle. So most gates are never reached exactly. The set can still come as near as you like, and that is enough in practice."
+hook: "Take a box with only three kinds of gate. A qubit can be turned by endlessly many angles. Can three gates be enough?"
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import Lab from '../../components/stop/Lab.astro';
 import ApproximationSearch from '../../components/tools/ApproximationSearch.astro';
+import FillCircle from '../../components/tools/FillCircle.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { searchGuess } from '../../lib/sims/universal-search-guess.ts';
 import { lab, guess } from '../../lib/sims/universal.ts';
+import Idea from '../../components/stop/Idea.astro';
+import Tray from '../../drawings/universal-tray.svg';
+import Boxes from '../../drawings/universal-boxes.svg';
 
 <Depth level="kid">
 
-Think of a clock hand that you can turn, and a mark on the clock that you want to reach.
+<Idea title="Any amount, or one fixed step" art={Tray}>
 
-If you have a knob that turns the hand by any amount, you can reach every mark exactly. If you have a button that turns the hand by one fixed step, you cannot. But if the step is chosen well, the hand never comes back to a place where it was before. Then, with enough presses, it comes as near as you like to every mark.
+Picture a round tray that you can spin, with a cup on it that you want to bring to a chosen spot. With a knob that spins the tray by any amount, you can reach every spot exactly. With a button that spins it by one fixed step, you cannot. But if the step is chosen well, the cup never stops at the same place twice, and with enough presses it comes as near as you like to every spot.
 
-Quantum gates work like this too. With one-qubit gates that can turn by any amount, and one gate that links two qubits, called CNOT, you can build every quantum gate exactly. That is one kind of universal box. The other kind has only a few fixed gates, for example H (the [Hadamard gate](/learn/hadamard/)), T (an [eighth turn](/learn/phase-gates/)) and CNOT. With them you can come as near as you like to every gate, but most gates are never reached exactly. For both boxes, a turn of the whole wave at once (a global phase) does not count, since no measurement can see it.
+</Idea>
 
-Not every box of fixed gates is good enough. H, S and CNOT look much the same. But for a fixed number of qubits they can build only a limited number of different gates, however long you go on.
+<Idea title="Two kinds of box that can build every gate" art={Boxes}>
 
-"You can build it" does not mean "it is quick". For many qubits, almost every gate needs an enormous number of steps.
+Quantum gates work in a similar way. A box of gates that can build every quantum gate is called universal. With one-qubit gates that turn by any amount, and one gate that links two qubits, called CNOT, you build every gate exactly. A box with a few fixed gates, such as H (the [Hadamard gate](/learn/hadamard/)), T (an [eighth turn](/learn/phase-gates/)) and CNOT, comes as near as you like to every gate, but most gates are never reached exactly. In both cases a turn of the whole wave at once, called a global phase, does not count, since no measurement can see it.
 
-In the first lab, RY and RZ are turns by any amount, and you build three known gates from simple parts. "Phase π/4" is the gate T. "CZ" flips the sign of the part where both qubits are 1, and q0 is the first qubit. "Matrix error" 0 means that the result is the same gate. The "comparison phase" is that turn of the whole wave. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it. The lab writes states as [kets](/learn/dirac-notation/), such as |00⟩ for two qubits at 0, and lists for each outcome its [amplitude](/learn/superposition/), the number behind its odds. In the second lab you may use only H, T and T†, which is T backward. You choose a turn, and the lab looks for the list of gates that comes nearest. An error of 0 would be perfect. "Frobenius" is only the name of the way it measures that error. It calls a list of gates a word, and doing nothing the identity. A start of + has equal parts for 0 and 1; in +i the part for 1 is a quarter turn ahead.
+</Idea>
 
-The picture breaks because a clock hand can only go round its clock. A qubit can turn about many directions, and the order of the turns matters.
+<Idea title="Some boxes look right and are not">
+
+H, S and CNOT look much the same as the box with T. But for a fixed number of qubits they can build only a limited number of different gates, however long you go on.
+
+</Idea>
+
+<Idea title="You can build it, but it may take very long">
+
+"You can build it" does not mean "it is quick". For many qubits, almost every gate needs an enormous number of steps. And a tray only spins one way round, while a qubit can turn about many directions, where the order of the turns matters.
+
+</Idea>
 
 </Depth>
 
@@ -47,7 +62,7 @@ A gate set is **exactly universal** if its gates can build every quantum gate on
 
 **Universal does not mean short.** To build them exactly without extra qubits, almost all gates on n qubits need a number of steps that grows exponentially with n, even if turns by any angle are allowed.
 
-In the second lab, the error is measured like this: remove the best global phase, subtract the two tables of numbers, add the squares of the sizes of all entries, and take the root. It is 0 only if the gates are the same up to a global phase.
+In the lab "Find the nearest list of H and T gates", the error is measured like this: remove the best global phase, subtract the two tables of numbers, add the squares of the sizes of all entries, and take the root. It is 0 only if the gates are the same up to a global phase.
 
 </Depth>
 
@@ -78,16 +93,83 @@ and unitaries have norm 1, so the total error is at most $\epsilon$.
 - H and Toffoli have real matrices, so no circuit of them comes near $S=\mathrm{diag}(1,i)$ on the same qubits. They are universal only in a weaker sense: one more qubit marks the real and the imaginary part of the amplitudes ([Aharonov 2003 preprint](https://arxiv.org/pdf/quant-ph/0301040v1#page=3), Theorem 2; see [Toffoli](/learn/toffoli/)). In general, a set can be universal on an encoded subspace and not on the whole space.
 - Without extra qubits, almost all n-qubit unitaries need at least $(4^n-1)/15$ one- and two-qubit gates for exact synthesis, even if every angle is allowed. This is a count of real parameters ([decomposition](/learn/decomposition/)).
 
-The second lab uses the Frobenius distance $\min_\alpha\|U-e^{i\alpha}V\|_F$. For one qubit it is exactly $\sqrt2$ times the operator-norm distance with the best phase.
+The lab "Find the nearest list of H and T gates" uses the Frobenius distance $\min_\alpha\|U-e^{i\alpha}V\|_F$. For one qubit it is exactly $\sqrt2$ times the operator-norm distance with the best phase.
 
 </Depth>
 
-<Lab title="Build gates from simple parts" intro="Choose a gate to build and the start of both qubits. The last step compares all matrix entries with the wanted gate, after the comparison phase is removed. The shown state still has that phase." model={["Exact simulation", "Sampled from ideal model"]} notShown="A general synthesis algorithm or hardware; selected exact gate identities only.">
+<Lab title="Fill the circle" model="Math calculation"
+  goal={'Take the same step again and again, and land a dot on the mark.'}
+  start={'Drag "Steps taken" and watch the dots.'}
+  help={{
+    do: [
+      'Pick "45°" or "62.8°" under "Step size".',
+      'Drag "Steps taken" to take more steps.',
+      'Read "Places", "Nearest miss" and "Biggest hole".',
+    ],
+    see: [
+      'Each dot is a place you have been. The ring marks the dot nearest the mark.',
+      'The thick arc is the biggest stretch with no dot.',
+    ],
+    wrong: 'With 45° you are back at 0° after 8 steps, and the mark is never reached.',
+    learn: 'Which kind of step comes near every mark.',
+    signs: [
+      '45° is one [T gate](/learn/phase-gates/).',
+      '62.8° is T and then [H](/learn/hadamard/) T H: four gates that make one turn about a tilted line. The dial counts the turn about the line of that step.',
+    ],
+    model: 'Worked out from the two step sizes, up to 100 steps.',
+    answer: '62.8° comes within 1° of the mark at step 36. 45° stops 10° away, because it only ever visits 8 places. A step that never comes back gets as near as you like, not exactly.',
+  }}>
+  <FillCircle />
+</Lab>
+
+<Lab title="Build gates from simple parts" model={["Exact simulation", "Sampled from ideal model"]} notShown="A general synthesis algorithm or hardware; selected exact gate identities only."
+  goal={'Build three known gates from simpler ones, and check that each is the same gate.'}
+  start={'Make a guess, then press "Next".'}
+  help={{
+    do: [
+      'Press "Next" to run one part at a time, up to the last step.',
+      'Pick another gate under "Build gate" and step through again.',
+      'Change the start of the two qubits with "q0" and "q1".',
+    ],
+    see: [
+      'The last step shows the matrix error. 0 means that what you built is the same gate.',
+      'The comparison phase is a turn of the whole wave. The state on screen still has that turn in it.',
+    ],
+    learn: 'How one gate can be made from simpler ones.',
+    signs: [
+      'RY and RZ are turns by any amount. "Phase π/4" is the gate T. "CZ" flips the sign of the part where both qubits are 1.',
+      'H is the Hadamard gate and [CNOT](/learn/cnot/) the flip that depends on the other qubit. q0 is the first qubit.',
+      'A [ket](/learn/dirac-notation/) such as |00⟩ is two qubits at 0. + has equal parts for 0 and 1; in +i the part for 1 is a quarter turn ahead.',
+      'An [amplitude](/learn/superposition/) is the number behind the odds of an outcome. A matrix row is one row of a gate\'s table of numbers; you can skip it.',
+      'A number with i is a [complex number](/learn/complex-numbers/). i times i is −1. exp(iπ/2) is i, a quarter turn, and exp(iπ/8) is a sixteenth of a turn.',
+    ],
+    answer: 'All three match with an error of 0: Hadamard from an RZ and an RY turn, CZ from H, CNOT and H, and phase π/4 from one RZ turn.',
+  }}>
   <Guess {...guess} />
   <GateLab id="universal" lab={lab} />
 </Lab>
 
-<Lab title="Come near with H, T and T†" intro="Choose a turn and the largest number of gates. The lab shows the best list it finds and the error, the root of the summed squares of all entries after the best global phase is removed (Frobenius)." model="Classical demo" notShown="A general finite-gate synthesis algorithm; this is a bounded classical enumeration.">
+<Lab title="Find the nearest list of H and T gates" model="Classical demo" notShown="A general finite-gate synthesis algorithm; this is a bounded classical enumeration."
+  goal={'Pick a turn, and see how near a list of H, T and T† can come to it.'}
+  start={'Make a guess, then change "Gate budget".'}
+  help={{
+    do: [
+      'Choose the turn you want with "Target axis" and "Target angle".',
+      'Change "Gate budget", the most gates the list may use.',
+      'Read the best list and its error under the chart.',
+    ],
+    see: [
+      'Each dot in the chart is the smallest error found for a budget. Lower is nearer.',
+      'Orange dots are within your budget, and the ringed one is your budget.',
+    ],
+    learn: 'How longer lists of fixed gates come nearer to a turn.',
+    signs: [
+      'T† is T backward. The lab calls a list of gates a word, and doing nothing the identity.',
+      'The error is 0 for a perfect list. It is the root of the summed squares of all entries of the difference, after the best global phase is removed. That way of measuring is called Frobenius.',
+    ],
+    model: 'A search on an ordinary computer through lists of up to 28 gates. It shows the best list it found. That is not a proof that no better one exists.',
+    answer: 'A budget of 4 is not enough for a turn of 17° about y: doing nothing is nearest. Longer lists give small turns, so 28 gates come much nearer.',
+  }}>
   <Guess {...searchGuess} />
   <ApproximationSearch />
 </Lab>

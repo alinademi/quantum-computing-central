@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<rect class="copper" x="10" y="10" width="66" height="54" rx="8"/><rect class="teal" x="84" y="10" width="66" height="54" rx="8"/>
+<text x="43" y="33">00  11</text><text x="43" y="52">00  11</text>
+<text x="117" y="33">01  10</text><text x="117" y="52">01  10</text>
+<text x="43" y="82">agree</text><text x="117" y="82">disagree</text>
+</svg>

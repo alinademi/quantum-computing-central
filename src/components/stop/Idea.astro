@@ -1,0 +1,41 @@
+---
+// One idea in an Overview: a short title, two or three sentences and, for some, a small line drawing.
+// A drawing is an .svg file in src/drawings, in the line style of the home page. It only repeats the words, so it is hidden from screen readers.
+// Its parts take their color from a class: copper, teal or quiet. "fill" fills a shape; a <text> is one short word.
+interface Props { title: string; art?: (props: Record<string, unknown>) => unknown }
+const { title, art: Art } = Astro.props;
+---
+<div class="idea">
+  <div class:list={['in', { drawn: Art }]}>
+    <div class="words">
+      <h3>{title}</h3>
+      <slot />
+    </div>
+    {Art && <Art class="art" aria-hidden="true" focusable="false" />}
+  </div>
+</div>
+
+<style>
+  .idea { container-type: inline-size }
+  .idea:first-child { margin-top: var(--s4) }
+  .idea + .idea { margin-top: var(--s6) }
+  .in { display: grid; gap: var(--s3) }
+  .words { min-width: 0; max-width: var(--read) }
+  h3 { margin-bottom: var(--s2); font-size: var(--text-2xl); line-height: 1.25 }
+  .words :global(:is(p, ol) + :is(p, ol)) { margin-top: var(--s3) }
+  .in :global(.art) { width: 100%; max-width: 15rem; height: auto; background: var(--plate); border: 1px solid var(--rule); border-radius: .75rem }
+  .in :global(.art :is(path, circle, rect)) { fill: none; stroke: var(--c, var(--ink-2)); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
+  .in :global(.art .fill) { fill: var(--c, var(--ink-2)) }
+  .in :global(.art .copper) { --c: var(--trail) }
+  .in :global(.art .teal) { --c: var(--quantum) }
+  .in :global(.art text) { fill: var(--ink); font: 600 12px var(--sans); text-anchor: middle }
+  /* Wide: the drawing stands beside the words. */
+  @container (min-width: 36rem) {
+    .drawn { grid-template-columns: minmax(0, var(--read)) 13rem; column-gap: var(--s5); align-items: center; justify-content: start }
+  }
+  /* Forced colors keep a drawing's own colors, which may vanish on the forced background. */
+  @media (forced-colors: active) {
+    .in :global(.art :is(*, .copper, .teal)) { --c: CanvasText }
+    .in :global(.art text) { fill: CanvasText }
+  }
+</style>

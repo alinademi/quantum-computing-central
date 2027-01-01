@@ -16,7 +16,7 @@ const cases = Object.fromEntries(['Z','Y'].flatMap(axis => [30,60,17,100].map(an
   <p class="caption">Best phase-aligned Frobenius error found (rounded to five decimal places) at each gate budget. Orange marks are within your budget; the outlined mark is selected. These are not measurement shots.</p>
   <dl data-table></dl>
   <p class="tool-readout" aria-live="polite">{found('Z', 30, cases.Z30.at(-1)!)}</p>
-  <p class="caption">The comparison is between complete gate matrices (no chosen input). This is a finite breadth-first search up to 28 gates, not the recursive Solovay–Kitaev algorithm. It uses a sign-normalized rotor key with coordinates rounded to 10⁻⁹ and replaces a candidate when error improves by more than 10⁻¹². Words apply left to right; numerical deduplication is not an exact optimality proof.</p>
+  <p class="caption sign-row">The comparison is between complete gate matrices (no chosen input). This is a finite breadth-first search up to 28 gates, not the recursive Solovay–Kitaev algorithm. It uses a sign-normalized rotor key with coordinates rounded to 10⁻⁹ and replaces a candidate when error improves by more than 10⁻¹². Words apply left to right; numerical deduplication is not an exact optimality proof.</p>
 </qce-approximation-search>
 <script>
   import { fit, palette, dot, onResize, onTheme, onSeen } from '../../lib/draw.ts';

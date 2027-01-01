@@ -1,6 +1,6 @@
 ---
 // The page kit every stop uses: head (with the path line), side list, the reading level tabs, what to know first, the stop's own text and labs,
-// myth trap, next step, where it sits, learn more.
+// myth trap, its question (the myth is the second one for the FAQPage), next step, before and after, learn more.
 import Layout from './Layout.astro';
 import StopHead from '../components/stop/StopHead.astro';
 import DepthDial from '../components/stop/DepthDial.astro';
@@ -15,8 +15,8 @@ import { stop as get, href, type Stop } from '../lib/curriculum.ts';
 import { lineSteps } from '../lib/line-steps.ts';
 import { lessonFaq } from '../lib/faq.ts';
 
-interface Props { stop: Stop; description: string; answer: string; myth: { claim: string; truth: string } }
-const { stop, description, answer, myth } = Astro.props;
+interface Props { stop: Stop; description: string; answer: string; hook?: string; myth: { claim: string; truth: string }; tryIt?: string }
+const { stop, description, answer, hook, myth, tryIt } = Astro.props;
 // The path the page shows: First steps when the lesson is on it, else its first in curriculum order. None for a lesson on no path.
 const steps = lineSteps(stop.id);
 const at = steps.find((s) => s.name === 'First steps') ?? steps[0];
@@ -47,7 +47,7 @@ const url = new URL(`/learn/${stop.id}/`, Astro.site).href;
   '@type': 'FAQPage',
   mainEntity: faq.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
 }]}>
-  <StopHead stop={stop} answer={answer} at={at} />
+  <StopHead stop={stop} answer={answer} hook={hook} at={at} />
   <div class="wrap lesson-wrap">
     <div class="lesson">
       <div class="side">
@@ -58,19 +58,19 @@ const url = new URL(`/learn/${stop.id}/`, Astro.site).href;
         <div class="body stack">
           {/* The reading level tabs stick only inside this box. It is closed by the lesson's Deep dive block (Depth.astro), the last of its three tellings, so the labs are outside it. */}
           <Fragment set:html={'<div class="read stack">'} />
-          <DepthDial />
+          <DepthDial tryIt={tryIt} />
           {needs.length > 0 && <p class="needs"><strong>Good to know first:</strong> {needsText.map((p) => (typeof p === 'string' ? p : <a href={href(p.id)}>{p.name}</a>))}</p>}
           <h2 id="what" class="visually-hidden">What it is</h2>
           <slot />
         </div>
         <Myth {...myth} />
+        <section class="questions lesson-part stack" aria-labelledby="faq-title">
+          <h2 id="faq-title">Question</h2>
+          <Faq items={[faq[0]]} level={3} />
+        </section>
         <NextStep stop={stop} />
         <WhereItSits stop={stop} />
         <LearnMore id={stop.id} />
-        <section class="questions lesson-part stack" aria-labelledby="faq-title">
-          <h2 id="faq-title">Questions</h2>
-          <Faq items={faq} level={3} />
-        </section>
       </article>
     </div>
   </div>
@@ -86,7 +86,6 @@ const url = new URL(`/learn/${stop.id}/`, Astro.site).href;
   .needs { margin-bottom: var(--s2); max-width: var(--read); color: var(--ink-2) }
   .needs strong { color: var(--ink) }
   .needs a { color: var(--ink) }
-  .questions { gap: var(--s4) }
   @media (min-width: 64rem) {
     /* The query counts the reader's text size too: with much larger text there is no room for a side list, as on a phone.
        Side and gap together are as wide as before, so the lab column is too. */

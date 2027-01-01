@@ -1,5 +1,5 @@
-// Reader links of word pages and blog posts. Lessons are listed by lesson-links.mjs,
-// which a lesson test imports, so it is kept apart. Reads the content folder's path on
+// Reader links of word pages and blog posts, and of the help in a lesson's labs. The other links of
+// lessons are listed by lesson-links.mjs, which a lesson test imports, so it is kept apart. Reads the content folder's path on
 // stdin: an argument would also start the command line part of lesson-links.mjs.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -30,6 +30,25 @@ function markdownLinks(text) {
   });
 }
 
+const mdx = createProcessor({ format: 'mdx', remarkPlugins: [remarkMath, remarkGfm] });
+
+/** Every string inside a piece of code. */
+function strings(code) {
+  if (!code || typeof code !== 'object') return [];
+  if (code.type === 'Literal') return typeof code.value === 'string' ? [code.value] : [];
+  if (code.type === 'TemplateElement') return [code.value.cooked];
+  return Object.values(code).flatMap(strings);
+}
+
+// The attributes of a Lab hold [word](link) inside their strings.
+function labLinks(text) {
+  const tree = mdx.parse(text.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, s => s.replace(/[^\n]/g, '')));
+  const visit = node => [...(node.name === 'Lab' ? node.attributes.flatMap(a => strings(a.value?.data?.estree)).flatMap(s =>
+    [...s.matchAll(/\[[^\]]*\]\(([^()\s]+)\)/g)].map(m => ({ line: node.position.start.line, link: m[1], kind: 'lab' }))) : []),
+    ...(node.children ?? []).flatMap(visit)];
+  return visit(tree);
+}
+
 // A word page lists its reading links in the frontmatter.
 function sourceLinks(text) {
   const lines = text.split('\n');
@@ -44,14 +63,14 @@ function sourceLinks(text) {
 const content = readFileSync(0, 'utf8').trim();
 const links = [];
 // The file types Astro loads from each folder.
-for (const [folder, type] of [['words', /\.md$/], ['posts', /\.mdx?$/]]) {
+for (const [folder, type] of [['words', /\.md$/], ['posts', /\.mdx?$/], ['stops', /\.mdx$/]]) {
   const dir = join(content, folder);
   if (!existsSync(dir)) continue;
   for (const name of readdirSync(dir, { recursive: true }).filter(f => type.test(f)).sort()) {
-    const file = `${folder}/${name}`;
+    const file = folder === 'stops' ? name : `${folder}/${name}`;
     try {
       const text = readFileSync(join(dir, name), 'utf8');
-      const found = name.endsWith('.mdx') ? lessonLinks(text) : markdownLinks(text);
+      const found = folder === 'stops' ? labLinks(text) : name.endsWith('.mdx') ? lessonLinks(text) : markdownLinks(text);
       for (const { line, link, kind } of [...(folder === 'words' ? sourceLinks(text) : []), ...found])
         links.push({ where: `${file}:${line}`, file, link, kind });
     } catch (e) {

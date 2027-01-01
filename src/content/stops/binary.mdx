@@ -1,27 +1,58 @@
 ---
 description: "Read binary place values, count with bits and calculate XOR and the binary dot product."
-answer: "Binary writes nonnegative integers using powers of two and bits 0 and 1. XOR adds bits modulo 2; the binary dot product counts shared ones modulo 2."
+answer: "Binary writes the whole numbers, from zero up, with only the digits 0 and 1. Each place is worth twice the one on its right. XOR marks where two rows of bits differ, and the binary dot product says if the number of shared ones is odd."
+hook: "A lamp can only be off or on. How can three lamps show the number five?"
 myth:
   claim: "The binary string 10 means ten."
-  truth: "In base two, 10 means two. Its left place is worth twice the right place."
+  truth: "Picture two lamps, the left one on and the right one off. The left place is worth twice the right one, so in base two, 10 means two."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import LampPlaces from '../../drawings/lamp-places.svg';
+import DifferPlaces from '../../drawings/differ-places.svg';
 import MathLab from '../../components/tools/MathLab.astro';
+import HiddenWiring from '../../components/tools/HiddenWiring.astro';
 import { mathLab, guess } from '../../lib/sims/binary.ts';
 
 <Depth level="kid">
 
-Think of a row of lamps. Each can be off (0) or on (1). Each such 0 or 1 is a bit. Start at the right: that lamp is worth one point, the next is worth two, and the next is worth four. Each place to the left is worth twice the one before it. Add the points of the lamps that are on. The row 101 is worth five. Count up: 0, 1, 10, 11, 100. The picture gives a number only because we chose those place values; a row of bits can also be a label.
+<Idea title="A row of lamps can show a number" art={LampPlaces}>
 
-Take two rows of the same length. Make a new row with a 1 exactly where the two differ. That rule is called XOR. For 101 and 110 it gives 011. A different rule looks for places where both rows have 1, then asks if their count is odd. Here just one place matches with both lamps on, so the answer is 1. If no such place or an even number of places matches, the answer is 0. This last rule is the binary dot product. It gives only one bit, not the whole row. Whether a count is even or odd is called its parity. The count mod 2 says the same with a number: 0 for even, 1 for odd.
+Picture three lamps in a row. Write 1 for a lamp that is on and 0 for a lamp that is off. Each of these 0s and 1s is called a bit.
+
+The lamp on the right is worth 1 point. Each place to the left is worth twice the one before it, so the next lamps are worth 2 and 4. Add the points of the lamps that are on. On, off, on makes 4 + 1 = 5, so five is written 101.
+
+</Idea>
+
+<Idea title="Count up with only 0 and 1">
+
+The first numbers are 0, 1, 10, 11, 100. A place can hold no more than 1. When you add one to a 1, it goes back to 0 and you carry to the place on its left.
+
+These rows are numbers only because we chose what each place is worth. A row of bits can also be a plain label, like the code on a locker.
+
+</Idea>
+
+<Idea title="Mark the places where two rows differ" art={DifferPlaces}>
+
+Take two rows of the same length, such as 101 and 110. Make a new row with a 1 exactly where the two differ, and a 0 where they match. You get 011. This rule is called XOR.
+
+</Idea>
+
+<Idea title="Check if the shared ones are odd or even">
+
+Now count the places where both rows have a 1. In 101 and 110 there is one such place. An odd count gives the answer 1. An even count, or no such place at all, gives 0.
+
+This rule is called the binary dot product, and it gives one bit, not a whole row. Whether a count is even or odd is called its parity. You may also read "the count mod 2", which is 0 for even and 1 for odd.
+
+</Idea>
 
 </Depth>
 
 <Depth level="student">
 
-A bit is a digit, either 0 or 1. Here we read unsigned binary integers (not signed or fractional numbers). Each position from right to left stands for the next power of two, starting at one. Thus $101_2=1\cdot4+0\cdot2+1\cdot1=5$. Counting carries when a place reaches two: $11_2+1=100_2$. Leading zeros do not change the value, but do change a string's length.
+A bit is a digit, either 0 or 1. Here we read unsigned binary integers: whole numbers from zero up, with no minus sign and no fraction. Each position from right to left stands for the next power of two, starting at one. Thus $101_2=1\cdot4+0\cdot2+1\cdot1=5$. Counting carries when a place reaches two: $11_2+1=100_2$. Leading zeros do not change the value, but do change a string's length.
 
 XOR is bit-by-bit addition without a carry. For equal-length strings $a=101$ and $b=110$, $a\oplus b=011$. Multiply corresponding bits instead to get $100$, then add those products and keep the remainder on division by two: $a\cdot b=1$. That is the binary dot product. Do not confuse this with a real vector dot product: the vectors (1, 1) and (1, 1) have real dot product 2, but the binary strings 11 and 11 have binary dot product 0. The strings must have the same length.
 
@@ -35,9 +66,53 @@ For Boolean arithmetic, regard equal-length strings as vectors over $\mathbb F_2
 
 </Depth>
 
-Used in [classical gates](/learn/classical-gates/), [register order](/learn/multi-qubit/) and [Bernstein-Vazirani](/learn/bernstein-vazirani/), where parity decides wave signs.
+You meet this again in [classical gates](/learn/classical-gates/), in [register order](/learn/multi-qubit/), and in [Bernstein-Vazirani](/learn/bernstein-vazirani/), where odd or even decides a plus or minus sign.
 
-<Lab title="Read and combine bits" intro="Enter two strings of the same length. Read their integer values, count one higher, and see both XOR and the products whose parity gives their dot product." model="Math calculation">
+<Lab title="Find the hidden wiring" model="Math calculation"
+  goal={'Find out which switches are wired to the lamp, with as few tests as you can.'}
+  start={'Set one or more switches to 1, then press "Test".'}
+  help={{
+    do: [
+      'Tap the switches to set each to 0 or 1, and press "Test".',
+      'Watch the lamp. Then read which wirings are crossed out under "Wirings that still fit".',
+      'Go on until one wiring is left. Press "New wiring" and try to use fewer tests.',
+    ],
+    see: [
+      'In a wiring, 1 means that this switch is wired to the lamp. Any number of switches can be wired, from none to all four.',
+      'The lamp is on when the number of wired switches among those you set to 1 is odd.',
+      'A dashed wire is not known yet. A solid one is there for sure, and a missing one is not there.',
+    ],
+    learn: 'What one lamp can tell you about wires you cannot see.',
+    signs: [
+      'The lamp shows the binary dot product of the hidden wiring and your switches.',
+    ],
+    model: 'The lab picks one of the 16 wirings at random and works out the lamp exactly.',
+    answer: 'You need four tests. A test that tells something new crosses out half of the wirings: 16, 8, 4, 2, 1. Setting one switch to 1 at a time does it.',
+  }}>
+  <HiddenWiring />
+</Lab>
+
+<Lab title="Read and combine bits" model="Math calculation"
+  goal={'Find out what two rows of bits say as numbers, and what you get when you put them together.'}
+  start={'Make a guess, then press "Calculate".'}
+  help={{
+    do: [
+      'Press "Calculate" and read the six lines of the result.',
+      'Type other rows of the same length into "Bit string A" and "Bit string B", and press "Calculate" again. "Reset" brings the first rows back.',
+    ],
+    see: [
+      '"A in base ten" is row A as an everyday number. The next lines show B the same way, and then A plus one in bits.',
+      '"A XOR B" has a 1 where the rows differ. The products have a 1 where both rows have a 1.',
+      '"A dot B mod 2" is 1 when the number of those shared ones is odd.',
+    ],
+    learn: 'How to read a row of bits as a number, and two ways to combine two rows.',
+    signs: [
+      'A bit string is a row of 0s and 1s.',
+      'Base ten is our everyday way to write numbers. Base two is binary.',
+      'mod 2 is what is left after you divide by 2: 0 for an even number, 1 for an odd one.',
+    ],
+    answer: 'With the first rows, 101 is five and 110 is six. One higher than 101 is 110. XOR gives 011, the products are 100, and the dot product is 1.',
+  }}>
   <Guess {...guess} />
   <MathLab id="binary" lab={mathLab} />
 </Lab>

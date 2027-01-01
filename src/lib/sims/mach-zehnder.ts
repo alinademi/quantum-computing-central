@@ -105,7 +105,7 @@ export function percents(p0: number): [string, string] {
   return [`${a}%`, `${100 - a}%`];
 }
 
-/** The setup and its predicted odds in words, then the counts once a run is done. */
+/** The setup and its predicted odds in words, then the counts of a run, also while it plays. */
 export function report(deg: number, marked: boolean, got?: readonly [number, number]): string {
   const [p0, p1] = chances(deg, marked ? 0 : 1), [a, b] = percents(p0);
   const head = marked ? `Path marked, phase ${deg}°.` : `No mark, phase ${deg}°.`;

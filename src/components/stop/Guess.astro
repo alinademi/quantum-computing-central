@@ -36,7 +36,8 @@ const name = 'guess-' + g.question.toLowerCase().replace(/[^a-z0-9]+/g, '-').rep
       for (const type of ['input', 'change', 'submit', 'reset', 'click']) lab?.addEventListener(type, (e) => {
         const target = e.target as Element;
         const typing = (type === 'input' || type === 'change') && target.closest('qce-calc-lab, qce-math-lab');
-        if (e.isTrusted && !typing && !this.contains(target) && (type !== 'click' || target.closest('button'))) done();
+        // Reading the lab's head ("How it works" and its "Close") is not using the lab.
+        if (e.isTrusted && !typing && !this.contains(target) && !target.closest('.lab > header') && (type !== 'click' || target.closest('button'))) done();
       });
       details.querySelector('summary')!.addEventListener('click', () => window.clearTimeout(revealTimer));
       // A new pick takes back the old verdict and its pending answer. An answer already open stays open.

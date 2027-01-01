@@ -1,28 +1,57 @@
 ---
 description: "Grow a shared key from entangled pairs: matching settings give key bits, and a Bell test on other settings watches for a spy."
-answer: "E91 lets two people grow a shared secret key from entangled pairs. Each picks one of three measurement directions at random. When the directions match, the results give key bits. Some of the other pairs are used for a Bell test: a spy who disturbs the pairs pulls its value down. As in BB84, the ordinary line between them must be authenticated."
+answer: "E91 lets two people grow a shared secret key from entangled pairs. Each picks one of three directions to measure in, at random. Pairs measured the same way give key bits. Some other pairs give a score, called a Bell test, and a spy who disturbs the pairs pulls it down. As in BB84, the ordinary line between the two people must be authenticated, so that nobody can fake their messages."
+hook: "Someone else hands out the particles that make your secret key. How could you tell if a spy got to them first?"
 myth:
   claim: "If the Bell test value is above 2, nobody is listening."
-  truth: "Not so. In the lesson's attack, a spy on half of all pairs still leaves it at 2.12. What the value gives is a limit: the higher it is, the less a spy can know. Later proofs turn that into a key length, under their own conditions."
+  truth: "Picture a spy who reads every second pair. In the attack of this lesson the value is then still 2.12, above 2. The value does give a limit: the higher it is, the less a spy can know. Later proofs turn that into a key length, under their own conditions."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import SourcePair from '../../drawings/source-pair.svg';
+import ThreeDials from '../../drawings/three-dials.svg';
+import ScoreLine from '../../drawings/score-line.svg';
 import CalcLab from '../../components/tools/CalcLab.astro';
+import SpyScore from '../../components/tools/SpyScore.astro';
 import { mathLab, guess } from '../../lib/sims/e91.ts';
 
 <Depth level="kid">
 
-Alice and Bob want a shared secret: a row of 0s and 1s. A source makes linked pairs of particles and sends one of each pair to Alice and one to Bob.
+<Idea title="A box sends one particle to each of them" art={SourcePair}>
 
-Each turns a dial to one of three settings, picked at random, and reads a 0 or a 1. Afterwards they tell each other, over an ordinary line, which settings they used.
+Alice and Bob want a shared secret: a row of 0s and 1s. A source between them makes linked pairs of particles and sends one of each pair to Alice and one to Bob.
 
-- **Same direction:** with clean pairs (the lab calls such a pair a singlet) the two results are always opposite. Bob flips his, and now both have the same bit. These bits are the secret key.
-- **Certain different directions:** they read their results out loud and work out one score from them. The lab calls it S, or the Bell test value, and |S| is its size without the sign. S is built from four test correlations. Each is the chance that the two results match minus the chance that they differ.
+The two particles do not carry answers written in advance, like the two halves of a torn note. [Bell tests](/learn/bell-test/) show why.
 
-With clean pairs the score is about 2.83. A spy who reads one particle of every pair on the way brings it down to about 1.41. So a low score tells them that something is wrong.
+</Idea>
 
-The picture breaks in two places. The particles do not carry answers written in advance, like the two halves of a torn note: see [Bell tests](/learn/bell-test/). And a score above 2 does not mean there is no spy. A spy who reads only some pairs lowers it only part of the way.
+<Idea title="Each turns a dial and reads a bit" art={ThreeDials}>
+
+For every particle, Alice and Bob each turn a dial to one of three settings, picked at random, and read a 0 or a 1. Afterwards they tell each other which settings they used. The line for that must be authenticated: others may read it, but cannot change or fake messages.
+
+</Idea>
+
+<Idea title="Dials in the same direction give the key">
+
+Sometimes both dials point in the same direction. With clean pairs, the two results are then always opposite. Bob flips his, and now both have the same bit. These bits are the secret key.
+
+</Idea>
+
+<Idea title="Some other settings give a score" art={ScoreLine}>
+
+For certain different settings they read their results out loud and work out one score. Answers written in advance could reach 2 at most in the long run. Clean pairs score about 2.83.
+
+In this lesson's attack, a spy who reads one particle of every pair on the way brings the score down to about 1.41. So a low score tells Alice and Bob that something is wrong.
+
+</Idea>
+
+<Idea title="A score above 2 can still hide a spy">
+
+A spy who reads only some pairs lowers the score only part of the way. It can still be above 2. So a score above 2 does not mean that there is no spy.
+
+</Idea>
 
 </Depth>
 
@@ -87,7 +116,53 @@ The related BBM92 protocol uses the same pairs but checks errors instead of runn
 
 </Depth>
 
-<Lab title="Test the pairs" intro="Set the source quality, how many pairs the spy measures and along which direction. See the Bell test value, the key errors and what the spy can guess." model="Math calculation" notShown="Finite runs and chance error, lost photons, tampered detectors, stronger attacks, or error correction. It is exact arithmetic on one model of noise and one attack, not a security proof.">
+<Lab title="Can a spy pass the test?" model="Sampled from ideal model"
+  goal={'Alice and Bob watch the score for a spy. Find out if it can still pass 2 with her on the line.'}
+  start={'Press "Send 100 pairs".'}
+  help={{
+    do: [
+      'Press "Send 100 pairs" several times, and watch where the dot goes.',
+      'Under "Pairs the spy reads", choose "half", and send pairs again.',
+      'Choose "all" and send again. Compare the "Wrong key bits" of the three runs.',
+    ],
+    see: [
+      'The dot is the score of all pairs so far. The short lines show where it was before.',
+      'Answers fixed in advance reach 2 at most in the long run, and clean pairs 2.83.',
+      'A new choice for the spy starts a new run.',
+    ],
+    learn: 'What the score can and cannot tell about a spy.',
+    signs: [
+      'The score is the size of S without its sign, also written |S|. S is built from four test correlations, each the chance that the two results match minus the chance that they differ.',
+      'Alice picks 0°, 45° or 90°, and Bob 45°, 90° or 135°. The same angle gives a key bit. Four other pairs of angles give the score.',
+    ],
+    answer: 'With half of the pairs read, the score settles near 2.12, still above 2. So passing 2 does not rule a spy out. This spy also leaves wrong key bits. With few pairs the score jumps around.',
+    model: 'Your browser draws each pair. The pairs are clean, and the spy measures Bob\'s particle along 0° and sends the result on, as in the lesson\'s model.',
+  }}>
+  <SpyScore />
+</Lab>
+
+<Lab title="Test the pairs" model="Math calculation" notShown="Finite runs and chance error, lost photons, tampered detectors, stronger attacks, or error correction. It is exact arithmetic on one model of noise and one attack, not a security proof."
+  goal={'Set the source, how many pairs the spy measures and along which direction. Find what the score and the key errors say about her.'}
+  start={'Make a guess, then press "Calculate".'}
+  help={{
+    do: [
+      'Press "Calculate". Read "Is |S| above 2?" and "Key pairs where the bits differ (after Bob flips his)".',
+      'Change "Share of pairs the spy measures" and calculate again.',
+      'With all pairs spied, change "Direction the spy measures along". Compare S with the key errors.',
+    ],
+    see: [
+      'S is negative for these pairs. Only its size is compared with 2.',
+      'A "Source quality v" of 1 means clean pairs. A smaller v adds noise.',
+      'These are ideal chances, so nothing is drawn at random.',
+    ],
+    learn: 'How a spy changes the score and the key errors.',
+    signs: [
+      'S is built from four test correlations, each the chance that the two results match minus the chance that they differ. |S| is its size without the sign.',
+      'A singlet is the clean pair used here. Measured along the same direction, its two results are always opposite.',
+      'Angles such as 45° are the directions that Alice and Bob measure along.',
+    ],
+    answer: 'With clean pairs, the more pairs she reads, the lower the score. With all read it is about 1.41 for every direction in the menu, but the key errors differ: 37.5% at 0° and 7.3% at 67.5°.',
+  }}>
   <Guess {...guess} />
   <CalcLab id="e91" lab={mathLab} />
 </Lab>

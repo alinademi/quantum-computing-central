@@ -1,0 +1,82 @@
+---
+// A qubit is driven from 0 to 1. The reader places three checks in time and watches the chance of reading 1 climb.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { PLACES, START, chanceOne, report, reports, share, times } from '../../lib/learn/quantum-zeno.ts';
+const id = stableId('zc-', Astro.url.pathname);
+const X = (t: number) => 40 + 268 * t, Y = (p: number) => 164 - 144 * p;
+const curve = (checks: number[]) => Array.from({ length: 97 }, (_, i) => `${i ? 'L' : 'M'}${X(i / 96).toFixed(1)} ${Y(chanceOne(checks, i / 96)).toFixed(1)}`).join('');
+const start = times(START);
+---
+<qce-zeno-checks class="tool">
+  <div class="cols">
+    <svg viewBox="0 0 320 196" role="img" aria-label={`Chance of reading 1 over the run. It ends at ${share(chanceOne(start))}.`}>
+      <path class="grid" d="M40 20H308M40 92H308" />
+      <path class="axis" d="M40 14V164H308" />
+      <path class="none" d={curve([])} />
+      {start.map((t, i) => <g data-check={i} transform={`translate(${X(t)} 0)`}><path class="check" d="M0 20V164" /><text y="14">{i + 1}</text></g>)}
+      <path class="check last" d={`M${X(1)} 20V164`} />
+      <path class="curve" data-curve d={curve(start)} />
+      <circle data-end cx={X(1)} cy={Y(chanceOne(start))} r="5" />
+      <g class="y"><text x="34" y="24">100%</text><text x="34" y="96">50%</text><text x="34" y="168">0%</text></g>
+      <text class="from" x="40" y="182">start</text>
+      <text class="to" x="308" y="182">end: last check</text>
+    </svg>
+    <div class="sliders">
+      {START.map((p, i) => (
+        <div>
+          <div class="row"><label for={`${id}-${i}`}>Check {i + 1}</label><output for={`${id}-${i}`}>at {share(p / PLACES)}</output></div>
+          <input id={`${id}-${i}`} name={`check-${i + 1}`} type="range" min="1" max={PLACES - 1} step="1" value={p} aria-valuetext={`at ${share(p / PLACES)} of the run`} />
+        </div>
+      ))}
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(START)}</p>
+</qce-zeno-checks>
+
+<script>
+  import { PLACES, chanceOne, report, share, times } from '../../lib/learn/quantum-zeno.ts';
+
+  class ZenoChecks extends HTMLElement {
+    connectedCallback() {
+      const inputs = [...this.querySelectorAll<HTMLInputElement>('input')], outs = [...this.querySelectorAll('output')];
+      const marks = [...this.querySelectorAll('[data-check]')], words = this.querySelector('.tool-readout')!;
+      const art = this.querySelector('svg')!, curve = this.querySelector('[data-curve]')!, end = this.querySelector('[data-end]')!;
+      const show = () => {
+        const places = inputs.map((x) => +x.value), t = times(places);
+        inputs.forEach((x, i) => {
+          outs[i].textContent = `at ${share(places[i] / PLACES)}`;
+          x.setAttribute('aria-valuetext', `at ${share(places[i] / PLACES)} of the run`);
+          marks[i].setAttribute('transform', `translate(${40 + 268 * t[i]} 0)`);
+        });
+        curve.setAttribute('d', Array.from({ length: 97 }, (_, i) => `${i ? 'L' : 'M'}${(40 + 268 * (i / 96)).toFixed(1)} ${(164 - 144 * chanceOne(t, i / 96)).toFixed(1)}`).join(''));
+        end.setAttribute('cy', String(164 - 144 * chanceOne(t)));
+        art.setAttribute('aria-label', `Chance of reading 1 over the run. It ends at ${share(chanceOne(t))}.`);
+        words.textContent = report(places);
+      };
+      inputs.forEach((x) => x.addEventListener('input', show));
+    }
+  }
+  if (!customElements.get('qce-zeno-checks')) customElements.define('qce-zeno-checks', ZenoChecks);
+</script>
+
+<style>
+  .cols, .sliders { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-width: 0; align-content: start }
+  .sliders { gap: var(--s2) }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s2) }
+  output { min-width: 8ch; text-align: right }
+  svg { width: 100%; max-width: 30rem; justify-self: center; overflow: visible }
+  text { fill: var(--ink-2); font: 500 13px var(--mono); text-anchor: middle }
+  .y text, .to { text-anchor: end }
+  .from { text-anchor: start }
+  path { fill: none }
+  .grid { stroke: var(--rule); stroke-width: 1 }
+  .axis { stroke: var(--ink-2); stroke-width: 1 }
+  .check { stroke: var(--quantum); stroke-width: 1.5 }
+  .last { stroke-width: 3 }
+  .none { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 4 4 }
+  .curve { stroke: var(--signal); stroke-width: 2.5; stroke-linejoin: round }
+  circle { fill: var(--signal) }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--s5); align-items: center } }
+  @media (forced-colors: active) { .axis, .check, .none, .curve { stroke: CanvasText } circle, text { fill: CanvasText } }
+</style>

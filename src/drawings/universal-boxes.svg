@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<rect class="copper" x="8" y="12" width="68" height="52" rx="8"/><rect class="teal" x="84" y="12" width="68" height="52" rx="8"/>
+<text x="42" y="34">any turn</text><text x="42" y="53">+ CNOT</text>
+<text x="118" y="34">H  T</text><text x="118" y="53">+ CNOT</text>
+<text x="42" y="82">exactly</text><text x="118" y="82">very near</text>
+</svg>

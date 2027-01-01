@@ -1,0 +1,101 @@
+---
+// A Bell pair goes in, the reader puts gates on the two wires, and a table shows which results each pair can give.
+import { room } from '../../lib/room.ts';
+import { pct } from '../../lib/draw.ts';
+import { PAIRS, PARTS, PLACES, RESULTS, report, reports, says, table } from '../../lib/learn/bell-states.ts';
+const start = table([]);
+const X = Array.from({ length: PLACES }, (_, i) => 88 + 48 * i); // middle of each gate place
+---
+<qce-bell-reader class="tool">
+  <div class="cols">
+    <div class="side">
+      <svg class="wires" viewBox="0 0 320 96" role="img" aria-label="A Bell pair, no gate, then both qubits read">
+        <path class="wire" d="M56 26H274M56 70H274" />
+        <rect class="box" x="2" y="8" width="54" height="80" rx="6" />
+        <text x="29" y="44">pair</text><text x="29" y="64">?</text>
+        {X.map((x, i) => (
+          <g class="place" data-place={i} transform={`translate(${x} 0)`}>
+            <rect class="empty" x="-18" y="8" width="36" height="80" rx="6" />
+            <g data-g="top"><rect class="box" x="-16" y="10" width="32" height="32" rx="4" /><text y="32">H</text></g>
+            <g data-g="bottom"><rect class="box" x="-16" y="54" width="32" height="32" rx="4" /><text y="76">H</text></g>
+            <g data-g="cnot"><path d="M0 26V81M-11 70H11" /><circle class="full" cy="26" r="5" /><circle cy="70" r="11" /></g>
+          </g>
+        ))}
+        {[26, 70].map((y) => (
+          <g transform={`translate(294 ${y})`}><rect class="box" x="-20" y="-16" width="40" height="32" rx="4" /><path d="M-11 6a11 11 0 0 1 22 0M0 6L8-7" /></g>
+        ))}
+      </svg>
+      <div class="parts" role="group" aria-label="Add a gate">
+        {Object.entries(PARTS).map(([part, name]) => <button type="button" class="btn btn-sm btn-line" data-add={part}>{name}</button>)}
+      </div>
+      <button type="button" class="btn btn-sm btn-line" data-back aria-disabled="true">Take the last gate off</button>
+    </div>
+    <table>
+      <caption class="label">Chance of each result</caption>
+      <thead>
+        <tr><th scope="col">Pair</th>{RESULTS.map((r) => <th scope="col">{r}</th>)}</tr>
+      </thead>
+      <tbody>
+        {PAIRS.map((p, i) => (
+          <tr><th scope="row">{p.name}</th>{start[i].map((v) => <td data-on={v > 0 ? '' : undefined}>{pct(v)}</td>)}</tr>
+        ))}
+      </tbody>
+      <tfoot>
+        <tr><th scope="row">Answer</th>{says(start).map((n) => <td data-says>{n}</td>)}</tr>
+      </tfoot>
+    </table>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report([])}</p>
+</qce-bell-reader>
+
+<script>
+  import { PARTS, PLACES, report, says, table, type Part } from '../../lib/learn/bell-states.ts';
+  import { pct } from '../../lib/draw.ts';
+
+  class BellReader extends HTMLElement {
+    connectedCallback() {
+      const places = [...this.querySelectorAll<SVGGElement>('[data-place]')], art = this.querySelector('.wires')!;
+      const rows = [...this.querySelectorAll('tbody tr')].map((r) => [...r.querySelectorAll<HTMLElement>('td')]);
+      const foot = [...this.querySelectorAll('[data-says]')], words = this.querySelector('.tool-readout')!;
+      const adds = [...this.querySelectorAll<HTMLButtonElement>('[data-add]')], back = this.querySelector<HTMLButtonElement>('[data-back]')!;
+      const circuit: Part[] = [];
+      const show = () => {
+        const t = table(circuit);
+        places.forEach((p, i) => { if (circuit[i]) p.dataset.has = circuit[i]; else delete p.dataset.has; });
+        art.setAttribute('aria-label', `A Bell pair, ${circuit.length ? circuit.map((p) => PARTS[p]).join(', then ') : 'no gate'}, then both qubits read`);
+        rows.forEach((cells, i) => cells.forEach((td, r) => { td.textContent = pct(t[i][r]); td.toggleAttribute('data-on', t[i][r] > 0); }));
+        says(t).forEach((n, r) => { foot[r].textContent = n; });
+        adds.forEach((b) => b.setAttribute('aria-disabled', String(circuit.length === PLACES)));
+        back.setAttribute('aria-disabled', String(!circuit.length));
+        words.textContent = report(circuit);
+      };
+      adds.forEach((b) => b.addEventListener('click', () => { if (circuit.length < PLACES) { circuit.push(b.dataset.add as Part); show(); } }));
+      back.addEventListener('click', () => { if (circuit.length) { circuit.pop(); show(); } });
+    }
+  }
+  if (!customElements.get('qce-bell-reader')) customElements.define('qce-bell-reader', BellReader);
+</script>
+
+<style>
+  .cols, .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-width: 0; align-content: start }
+  .wires { width: 100%; max-width: 26rem; justify-self: center; overflow: visible }
+  .wires path, .wires circle, .wires rect { fill: none; stroke: var(--ink); stroke-width: 1.5 }
+  .wires .wire { stroke: var(--ink-2) }
+  .wires .box { fill: var(--paper) }
+  .wires .full { fill: var(--ink) }
+  .wires .empty { stroke: var(--rule); stroke-dasharray: 4 4 }
+  .wires text { fill: var(--ink); font: 600 16px var(--sans); text-anchor: middle }
+  .place > g { display: none }
+  .place[data-has="top"] > [data-g="top"], .place[data-has="bottom"] > [data-g="bottom"], .place[data-has="cnot"] > [data-g="cnot"] { display: inline }
+  .place[data-has] > .empty { display: none }
+  .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr)); gap: var(--s2) }
+  .parts button, .side > button { padding-inline: var(--s2); justify-content: center; text-align: center }
+  table { width: 100%; max-width: 26rem; justify-self: center; align-self: start; table-layout: fixed; border-collapse: collapse; font: 500 min(var(--text-s), 5.2cqw) var(--mono); text-align: center }
+  caption { margin-bottom: var(--s2) }
+  th, td { padding: var(--s2) 0; border-bottom: 1px solid var(--rule); color: var(--ink-2); overflow-wrap: anywhere }
+  th:first-child { width: 24%; text-align: left; color: var(--ink) }
+  td[data-on] { background: var(--plate); color: var(--ink); font-weight: 700 }
+  tfoot th, tfoot td { border-bottom: 0; border-top: 2px solid var(--ink-2); color: var(--ink); font-weight: 700 }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s5) } }
+  @media (forced-colors: active) { .wires path, .wires circle, .wires rect { stroke: CanvasText } .wires text, .wires .full { fill: CanvasText } }
+</style>

@@ -1,0 +1,81 @@
+---
+// The walk along a circle, laid out straight and counted in radius lengths.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { SIZES, START, WALK, report, reports } from '../../lib/learn/trigonometry.ts';
+const id = stableId('rw-', Astro.url.pathname);
+const marks = [0, 1, 2, 3, 4, 5, 6];
+---
+<qce-radius-walk class="tool">
+  <svg class="walk" viewBox="0 0 340 186" aria-hidden="true">
+    <circle class="round" cx="170" cy="62" /><path class="wedge" /><path class="radius" /><path class="path" /><circle class="you" r="6" />
+    <g transform="translate(12 150)">
+      <path class="rule" />{marks.map((n) => <path class="mark" data-n={n} />)}{marks.map((n) => <text data-n={n} y="26">{n}</text>)}
+      <path class="path flat" /><circle class="you" r="6" />
+    </g>
+  </svg>
+  <div class="controls">
+    <div class="group">
+      <div class="row"><label for={`${id}-w`}>Walk along the circle</label><output for={`${id}-w`}>{START.tenths / 10}</output></div>
+      <input id={`${id}-w`} name="walk" type="range" {...WALK} value={START.tenths} aria-valuetext="0 radius lengths" />
+    </div>
+    <div class="group">
+      <span class="label" id={`${id}-s`}>Circle</span>
+      <div class="presets" role="group" aria-labelledby={`${id}-s`}>{SIZES.map((s, i) => <button type="button" aria-pressed={i === START.size ? 'true' : 'false'}>{s.name}</button>)}</div>
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(START.tenths)}</p>
+</qce-radius-walk>
+
+<script>
+  import { SIZES, START, degrees, lengths, path, report, spot } from '../../lib/learn/trigonometry.ts';
+
+  class RadiusWalk extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!, slider = $<HTMLInputElement>('input'), sizes = [...this.querySelectorAll('.presets button')];
+      let size: number = START.size;
+      const set = (el: Element, name: string, v: string | number) => el.setAttribute(name, typeof v === 'number' ? v.toFixed(2) : v);
+      const draw = (resized: boolean) => {
+        const t = +slider.value, { r } = SIZES[size], [x, y] = spot(size, t), far = path(size, t), [you, flat] = this.querySelectorAll('.you');
+        // Two halves: one SVG arc cannot say a full turn.
+        const [hx, hy] = spot(size, t / 2), half = degrees(t) > 360 ? 1 : 0;
+        const arc = `A${r} ${r} 0 ${half} 0 ${(170 + hx).toFixed(2)} ${(62 - hy).toFixed(2)}A${r} ${r} 0 ${half} 0 ${(170 + x).toFixed(2)} ${(62 - y).toFixed(2)}`;
+        set($('.round'), 'r', r);
+        set($('.radius'), 'd', `M170 62H${170 + r}`);
+        set($('.path'), 'd', `M${170 + r} 62${arc}`);
+        set($('.wedge'), 'd', t ? `M170 62H${170 + r}${arc}Z` : '');
+        set(you, 'cx', 170 + x); set(you, 'cy', 62 - y);
+        set($('.flat'), 'd', `M0 0H${far.toFixed(2)}`); set(flat, 'cx', far);
+        set($('.rule'), 'd', `M0 0H${6.3 * r}`);
+        this.querySelectorAll<SVGElement>('[data-n]').forEach((m) => { const at = +m.dataset.n! * r; if (m.localName === 'text') set(m, 'x', at); else set(m, 'd', `M${at} -7V7`); });
+        $('output').textContent = String(t / 10);
+        set(slider, 'aria-valuetext', lengths(t));
+        $('.tool-readout').textContent = report(t, resized);
+      };
+      slider.addEventListener('input', () => draw(false));
+      sizes.forEach((b, i) => b.addEventListener('click', () => { const other = size !== i; size = i; sizes.forEach((o) => o.setAttribute('aria-pressed', String(o === b))); if (other) draw(true); }));
+      draw(false);
+    }
+  }
+  if (!customElements.get('qce-radius-walk')) customElements.define('qce-radius-walk', RadiusWalk);
+</script>
+
+<style>
+  .walk { display: block; width: 100%; max-width: 40rem; margin-inline: auto }
+  .walk path { fill: none; stroke-width: 2 }
+  .round { fill: none; stroke: var(--rule); stroke-width: 2 }
+  .walk .wedge { fill: var(--signal); opacity: .14 }
+  .walk .radius { stroke: var(--ink); stroke-width: 3 }
+  .walk .path { stroke: var(--signal); stroke-width: 6 }
+  .rule, .mark { stroke: var(--ink-2) }
+  .you { fill: var(--ink); stroke: var(--paper); stroke-width: 2 }
+  text { font: 500 14px var(--sans); fill: var(--ink-2); text-anchor: middle }
+  .controls, .group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4) }
+  .group { gap: var(--s2); align-content: start }
+  .row { display: flex; justify-content: space-between; gap: var(--s2) }
+  .presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr)); gap: var(--s2) }
+  button { min-height: 2.75rem; padding: 0; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem var(--sans); cursor: pointer }
+  button:hover { border-color: var(--ink) }
+  [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+  @container (min-width: 38rem) { .controls { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--s5) } }
+</style>

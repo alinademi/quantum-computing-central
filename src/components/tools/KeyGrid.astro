@@ -1,0 +1,93 @@
+---
+// Eve looks at all 121 secret keys: which still fit Alice's tags, and which let a fake pass.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { P, START, first, fitting, keys, reports, tag } from '../../lib/learn/authentication.ts';
+const id = stableId('kg-', Astro.url.pathname);
+const M = 9, G = 0, fits = fitting(START, false).map(String), spot = (n: number) => 40 + n * 24, down = (n: number) => 22 + (P - 1 - n) * 24;
+const marks = [0, 5, 10];
+---
+<qce-key-grid class="tool">
+  <div class="cols">
+    <svg viewBox="0 0 300 306" role="img" aria-label={`Grid of ${P * P} secret keys. ${fits.length} fit what Alice sent.`}>
+      {marks.map((n) => <><text x={spot(n)} y="291">{n}</text><text x="16" y={down(n) + 5}>{n}</text></>)}
+      <text class="name" x={spot(5) + 56} y="291">a</text><text class="name" x="16" y={down(5) - 55}>b</text>
+      {keys.map(([a, b]) => <g data-key={`${a},${b}`} class:list={{ fits: fits.includes(`${a},${b}`), lets: tag([a, b], M) === G }} transform={`translate(${spot(a)} ${down(b)})`}>
+        <rect class="cell" x="-12" y="-12" width="24" height="24" /><circle r="5" /><rect class="lets" x="-9" y="-9" width="18" height="18" /><path class="true" d="M-10 -10H10V10H-10Z" />
+      </g>)}
+    </svg>
+    <div class="side">
+      <div class="pick" role="group" aria-label="What Alice sent">
+        <button type="button" data-twice="0" aria-pressed="true">One tag</button><button type="button" data-twice="1" aria-pressed="false">Two tags, same key</button>
+      </div>
+      {[['message', 'Your message', M], ['tag', 'Your tag', G]].map(([key, title, v]) => <div class="group">
+        <div class="row"><label for={`${id}-${key}`}>{title}</label><output for={`${id}-${key}`} data-out={key}>{v}</output></div>
+        <input type="range" id={`${id}-${key}`} data-in={key} min="0" max={P - 1} step="1" value={v} />
+      </div>)}
+      <button type="button" class="btn">Send the fake</button>
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{first()}</p>
+</qce-key-grid>
+
+<script>
+  import { P, START, after, before, fitting, newKey, tag, type Key } from '../../lib/learn/authentication.ts';
+  import { quiet } from '../../lib/quiet.ts';
+
+  class KeyGrid extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const spots = [...this.querySelectorAll<SVGGElement>('[data-key]')].map((el) => ({ el, key: el.dataset.key!.split(',').map(Number) as unknown as Key }));
+      const inputs = [...this.querySelectorAll<HTMLInputElement>('[data-in]')], modes = [...this.querySelectorAll<HTMLButtonElement>('[data-twice]')], words = $('.tool-readout');
+      let key: Key = START, twice = false, done = false, used = false, sent = 0;
+      const value = () => inputs.map((i) => +i.value) as [number, number];
+      const draw = () => {
+        const [m, t] = value(), fits = fitting(key, twice).map(String);
+        inputs.forEach((i) => { $(`[data-out="${i.dataset.in}"]`).textContent = i.value; });
+        modes.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.twice === '1') === twice)));
+        for (const s of spots) {
+          s.el.classList.toggle('fits', fits.includes(String(s.key)));
+          s.el.classList.toggle('lets', tag(s.key, m) === t);
+          s.el.classList.toggle('is', done && String(s.key) === String(key));
+        }
+        $('svg').setAttribute('aria-label', `Grid of ${P * P} secret keys. ${fits.length} ${fits.length === 1 ? 'fits' : 'fit'} what Alice sent.`);
+        words.textContent = done ? after(key, twice, m, t, sent) : before(key, twice, m, t);
+      };
+      const fresh = () => { if (used) key = newKey(Math.random); used = done = false; };
+      // Caught with two tags out: the same key stays, so that the reader can work out its tag.
+      const next = () => { const [m, t] = shot; if (done && twice && tag(key, m) !== t) done = false; else if (done) fresh(); };
+      let shot = value();
+      inputs.forEach((i) => { quiet(i, words); i.addEventListener('input', () => { next(); draw(); }); });
+      modes.forEach((b) => b.addEventListener('click', () => { fresh(); twice = b.dataset.twice === '1'; draw(); }));
+      $('.btn').addEventListener('click', () => {
+        next();
+        const [m] = shot = value();
+        if (m === 4 || (twice && m === 7)) return draw();
+        done = used = true; if (!twice) sent++;
+        draw();
+      });
+    }
+  }
+  if (!customElements.get('qce-key-grid')) customElements.define('qce-key-grid', KeyGrid);
+</script>
+
+<style>
+  .cols, .side, .group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-content: start }
+  .group { gap: var(--s1) }
+  .row { display: flex; justify-content: space-between }
+  svg { display: block; width: 100%; max-width: 26rem; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r) }
+  text { font: 500 14px var(--mono); fill: var(--ink-2); text-anchor: middle }
+  .name { fill: var(--ink); font-size: 17px }
+  .cell { fill: none; stroke: var(--rule) }
+  circle { fill: var(--signal); display: none }
+  rect.lets { fill: none; stroke: var(--quantum); stroke-width: 2; display: none }
+  .true { fill: none; stroke: var(--ink); stroke-width: 4; display: none }
+  .fits circle, g.lets rect.lets, .is .true { display: inline }
+  .fits.lets circle { r: 7px }
+  .pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2) }
+  .pick button { min-height: 2.75rem; padding: var(--s1) var(--s2); border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem/1.2 var(--sans); cursor: pointer }
+  .pick button:hover { border-color: var(--ink) }
+  .pick [aria-pressed="true"] { background: var(--ink); color: var(--paper) }
+  .btn { justify-self: start }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--s6) } }
+</style>

@@ -1,0 +1,13 @@
+---
+// The "Coming soon" pop-up for a lesson that is not out. A page has it once; its buttons open it with popovertarget="coming".
+---
+<p id="coming" popover>Coming soon. Stay tuned.</p>
+
+<style>
+  /* It opens under the pressed name where the browser can anchor it, else in the middle of the screen. */
+  #coming { padding: .75rem 1.125rem; border: 0; border-radius: var(--r); background: var(--ink); color: var(--paper); font-weight: 600; box-shadow: 0 10px 28px var(--shade) }
+  @supports (position-area: block-end) {
+    #coming { position-area: block-end; inset: auto; margin: .5rem; position-try-fallbacks: flip-block }
+  }
+  @media (forced-colors: active) { #coming { border: 1px solid } }
+</style>

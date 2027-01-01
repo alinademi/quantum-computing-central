@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<text x="22" y="76">Alice</text><text x="80" y="76">Eve</text><text x="138" y="76">Bob</text>
+<circle class="teal" cx="22" cy="48" r="10"/><circle class="teal" cx="138" cy="48" r="10"/>
+<circle class="copper" cx="80" cy="48" r="10"/>
+<path class="teal" d="M36 48H66M94 48H124"/>
+<path class="teal" d="M46 22a7 7 0 1 0 .1 0M53 22H64M59 22V27M64 22V27M96 22a7 7 0 1 0 .1 0M103 22H114M114 22V27"/>
+</svg>

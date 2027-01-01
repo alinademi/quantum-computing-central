@@ -26,7 +26,7 @@ const sliders = [
       <figcaption>Bloch sphere from above</figcaption>
     </figure>
   </div>
-  <p class="ket"><code>|ψ⟩ ≈ <span data-size-a>0.71</span>·e<sup>i<span data-ket-a>0</span>°</sup>|0⟩ <span class="term">+ <span data-size-b>0.71</span>·e<sup>i<span data-ket-b>0</span>°</sup>|1⟩</span></code></p>
+  <p class="ket from-core"><code>|ψ⟩ ≈ <span data-size-a>0.71</span>·e<sup>i<span data-ket-a>0</span>°</sup>|0⟩ <span class="term">+ <span data-size-b>0.71</span>·e<sup>i<span data-ket-b>0</span>°</sup>|1⟩</span></code></p>
 
   <div class="batches">
     <figure>
@@ -56,9 +56,7 @@ const sliders = [
     ))}
   </div>
 
-  <p class="tool-readout" aria-live="polite" data-room={room([readout(0, 0, 50, 100)])}>The qubit started as 0, then a Hadamard gate made it |+⟩. Both amplitudes have size 0.71. Measure now: 50% chance of 0. Move a slider to turn a phase: both sizes stay the same.</p>
-  <p class="key">Each dot is one fresh copy of the qubit, measured once, with Born rule odds. Orange dots gave 0 (left pile), grey dots gave 1 (right pile). The dashed line on each pile marks the Born rule prediction for {SHOTS} copies. Each copy keeps its own random draw, so a dot moves only when the odds change.</p>
-  <p class="key">These are pictures of the state, not things you can measure. Each amplitude is an arrow on the complex plane: right is +1, up is +i, and the ring is size 1. On the second dial, the faint arrow copies the amplitude of 0, and the arc from it is the relative phase. On the Bloch sphere seen from above (from the 0 pole), the right edge is |+⟩, the left edge is |−⟩ and the top edge is |+i⟩.</p>
+  <p class="tool-readout" aria-live="polite" data-room={room([readout(0, 0, 50, 100)])}>{readout(0, 0, 0, 0, 0, true)}</p>
 </qce-phase-dials>
 
 <script>
@@ -240,7 +238,6 @@ const sliders = [
   .ket code { font-size: 1rem; overflow-wrap: anywhere }
   .ket sup { font-size: .72em }
   .ket .term { display: block }
-  .key { max-width: var(--read); font-size: .875rem; color: var(--ink-2) }
 
   .tool-controls { display: grid; gap: var(--s4); align-items: start }
   .dial { display: grid; gap: var(--s1); min-width: 0 }

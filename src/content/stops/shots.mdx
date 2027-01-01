@@ -1,25 +1,47 @@
 ---
 description: "What one shot is, how to read the counts from many shots, and why four times as many shots halve the typical error."
-answer: "A shot is one run of a circuit from preparation to measurement. It gives one sample from the outcome distribution. With N independent shots, the typical error of a measured fraction shrinks like 1/√N, unless the chance is exactly 0 or 1."
+answer: "A shot is one run of a circuit, from preparing the qubits to measuring them, and it gives one result. The share of a result over many shots estimates its chance. With independent shots, four times as many of them halve the typical error of that share, unless the chance is exactly 0 or 1."
+hook: "Run the same circuit four times and you might get three ones. Is the chance of a one really three in four?"
 myth:
   claim: "Ten times as many shots gives ten times the accuracy."
-  truth: "For independent shots at a fixed probability strictly between 0 and 1, reducing standard error tenfold requires a hundred times as many shots."
+  truth: "Go from 100 shots to 1,000 and the typical error shrinks only about three times. To make it ten times smaller you need 10,000 shots. This is for independent shots at one fixed chance that is not 0 or 1."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Idea from '../../components/stop/Idea.astro';
+import Bag from '../../drawings/shots-bag.svg';
+import Piles from '../../drawings/shots-piles.svg';
+import Spread from '../../drawings/shots-spread.svg';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/shots.ts';
 import ShotNoiseStudy from '../../components/tools/ShotNoiseStudy.astro';
+import FitChances from '../../components/tools/FitChances.astro';
 
 <Depth level="kid">
 
-Imagine a bag with equal numbers of two kinds of marble. Draw one, record its kind, then put it back and shake the bag. Stack the records in two piles, one for each kind. This picture is called a histogram, and a taller pile means you saw that kind more often. With four draws the two piles may not be equal. In batches of a hundred draws, the share of each kind usually sits closer to half. A particular larger batch can still be farther away.
+<Idea title="One run gives one result" art={Bag}>
 
-There is a useful rule. Four times as many independent draws from the same bag make the typical miss half as big. A hundred times as many make it one tenth. If every marble is the same kind, there is no miss at all. The lab calls the typical miss that the rule gives the predicted standard error, and the typical miss of the 64 batches it really draws the RMS error.
+A shot is one run of a circuit from start to measurement, and it gives one result. To picture many shots, fill a bag with as many red marbles as blue ones. Draw one, note its color, put it back and shake the bag.
 
-Here is where the picture breaks. You cannot put a measured qubit back in the bag. Each shot prepares a fresh qubit, applies the same instructions and measures it once. The bag stands only for the chances of the results, not for the numbers in the qubit that set those chances.
+</Idea>
 
-The lab writes the start 0 as |0⟩, a [ket](/learn/dirac-notation/). Its RY is a [turn](/learn/rotations/) of the qubit that sets the chance of a 1.
+<Idea title="Stack the results in two piles" art={Piles}>
+
+Make one pile of notes for red and one for blue. This picture is called a histogram, and a taller pile means you saw that color more often. With four draws the two piles may well be unequal. With a hundred draws, the share of each color usually sits closer to half. A larger batch can still happen to be farther off.
+
+</Idea>
+
+<Idea title="Four times the shots, half the miss" art={Spread}>
+
+Call the usual gap between your share and the true share the typical miss. Draw four times as many marbles, each draw on its own, and the typical miss is half as big. Draw a hundred times as many, and it is one tenth. With marbles of only one color there is no miss at all.
+
+</Idea>
+
+<Idea title="A qubit does not go back in the bag">
+
+You cannot put a measured qubit back and draw it again. Each shot prepares a fresh qubit, gives it the same instructions and measures it once. The bag stands only for the chances of the results. It does not show the numbers inside the qubit that set those chances.
+
+</Idea>
 
 </Depth>
 
@@ -49,7 +71,56 @@ If outcomes are correlated or probabilities drift, the binomial model may be ina
 
 </Depth>
 
-<Lab title="Repeat the experiment" intro="The RY angle sets the chance of a 1: 0% at 0°, 50% at 90°, 100% at 180°. Run batches of fresh shots, then compare the typical (RMS) error of each batch size with the predicted standard error." model="Sampled from ideal model">
+<Lab title="Repeat the experiment" model="Sampled from ideal model"
+  goal={'Run many batches, and find out how the typical miss changes with the number of shots.'}
+  start={'Make a guess, then press "Run 64 batches at each size".'}
+  help={{
+    do: [
+      'Press "Run 64 batches at each size". In the table, compare 100 shots with 1600 shots.',
+      'Change "Show one batch of" and look at the two piles.',
+      'Pick 0 under "RY angle from |0⟩ (degrees)" and read the table again.',
+    ],
+    see: [
+      'Top picture: one dot for each shot of one batch, in a pile for 0 and a pile for 1.',
+      'Lower picture: one dot for each of 64 batches, at its share of ones. The dashed line is the ideal chance.',
+      'In the table, the two errors need not agree exactly.',
+    ],
+    learn: 'How the typical miss depends on the number of shots.',
+    signs: [
+      '|0⟩ is the start, a [ket](/learn/dirac-notation/). RY is a [turn](/learn/rotations/) of the qubit that sets the chance of a 1: 0% at 0°, 50% at 90°, 100% at 180°.',
+      'RMS means root mean square. Take how far each batch misses the ideal chance, square it, average over the 64 batches, then take the square root.',
+      'The predicted standard error is the typical miss that the rule gives, without drawing any shot.',
+      'The sign ≈ marks a rounded number.',
+    ],
+    model: 'Your browser draws each shot at random. Every shot starts from the same ideal preparation. Noise in real hardware is not modeled.',
+    answer: 'Four times as many shots halve the predicted standard error, so 1600 shots give a quarter of the miss of 100 shots. The error of the drawn batches comes out near that. At 0° and 180° there is no miss at all.',
+  }}>
   <Guess {...guess} />
   <ShotNoiseStudy />
+</Lab>
+
+<Lab title="Which chances fit these counts?" model="Math calculation" notShown="Shots that depend on each other, drift and noise."
+  goal={'You see a count, and not the chance behind it. Find the lowest and the highest chance that fit.'}
+  start={'Move "p, the chance of a 1" all the way down.'}
+  help={{
+    do: [
+      'Move "p, the chance of a 1" and find where the fit begins and where it ends.',
+      'Press "1 of 20" and then "5 of 100", and find their ends too.',
+      'Do "20 of 400". Compare what fits it with what fits "5 of 100".',
+    ],
+    see: [
+      'Bars: how often each share of ones would come if p were right. The tallest is drawn full height.',
+      'The triangle is the share that was seen. Orange bars are that count and those farther out.',
+      'Under each count, the p you passed: thick fits, thin does not.',
+    ],
+    learn: 'What one count can tell you about the chance behind it.',
+    signs: [
+      'p is the chance that one shot gives a 1.',
+      'A p fits if the orange counts come in at least 2.5% of runs.',
+      '"5 of 100" means that 100 shots gave 5 ones.',
+    ],
+    model: 'Independent shots with one fixed p, worked out with the exact binomial chances. p goes from 0% to 30% in steps of 0.1%. What fits is the exact 95% interval of Clopper and Pearson, to the last step inside it.',
+    answer: 'One count does not fix the chance: a whole range of p fits it. 20 of 400 is the same share as 5 of 100 with four times the shots, and its range is narrower.',
+  }}>
+  <FitChances />
 </Lab>

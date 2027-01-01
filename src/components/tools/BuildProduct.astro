@@ -1,0 +1,99 @@
+---
+// A product of complex numbers as a walk: copies of z, and copies of z after a quarter turn, tip to tail.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { IZ, JOBS, Z, end, report, reports, type Pair } from '../../lib/learn/complex-numbers.ts';
+const id = stableId('bp-', Astro.url.pathname);
+const U = 20, lines = Array.from({ length: 13 }, (_, i) => i - 6), ring = end(JOBS[0].w);
+const kinds = [['z', 'Copies of z', Z], ['iz', 'Copies of iz', IZ]] as const;
+const arrow = ([x, y]: Pair) => `M0 0L${x * U} ${-y * U}`;
+---
+<qce-build-product class="tool">
+  <div class="cols">
+    <svg class="plane" viewBox="-130 -130 260 260" aria-hidden="true">
+      <defs>{kinds.map(([k]) => <marker id={`${id}-${k}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path class={`tip ${k}`} d="M0 0L10 5L0 10z" /></marker>)}</defs>
+      {lines.map((n) => <path class={n ? 'grid' : 'grid axis'} d={`M${n * U} -126V126M-126 ${n * U}H126`} />)}
+      <circle class="ring" cx={ring[0] * U} cy={-ring[1] * U} r="9" />
+      <g data-walk data-mark={id}></g>
+      <circle class="here" r="4.5" />
+    </svg>
+    <div class="side">
+      <div class="group">
+        <span class="label" id={`${id}-j`}>Go to</span>
+        <div class="presets" role="group" aria-labelledby={`${id}-j`}>{JOBS.map((j, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{j.name}</button>)}</div>
+      </div>
+      {kinds.map(([k, name, v]) => (
+        <div class="count">
+          <svg class="mini" viewBox="-28 -46 76 52" aria-hidden="true"><path class={`arrow ${k}`} d={arrow(v)} marker-end={`url(#${id}-${k})`} /></svg>
+          <span>{name}</span>
+          <button type="button" data-kind={k} data-by="-1" aria-label={`${name}: less`}>−</button>
+          <b data-count={k}>0</b>
+          <button type="button" data-kind={k} data-by="1" aria-label={`${name}: more`}>+</button>
+        </div>
+      ))}
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(0, [0, 0])}</p>
+</qce-build-product>
+
+<script>
+  import { JOBS, RANGE, end, num, report, walk } from '../../lib/learn/complex-numbers.ts';
+
+  const U = 20;
+  class BuildProduct extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!, jobs = [...this.querySelectorAll('.presets button')];
+      const steps = [...this.querySelectorAll<HTMLButtonElement>('[data-kind]')], path = $<SVGGElement>('[data-walk]');
+      const count: Record<string, number> = { z: 0, iz: 0 };
+      let job = 0;
+      const place = (el: Element, [x, y]: readonly [number, number]) => { el.setAttribute('cx', `${x * U}`); el.setAttribute('cy', `${-y * U}`); };
+      const draw = () => {
+        const at = [count.z, count.iz] as const;
+        path.replaceChildren(...walk(at).map(({ kind, from, to }) => {
+          const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          p.setAttribute('class', `arrow ${kind}`);
+          p.setAttribute('d', `M${from[0] * U} ${-from[1] * U}L${to[0] * U} ${-to[1] * U}`);
+          p.setAttribute('marker-end', `url(#${path.dataset.mark}-${kind})`);
+          return p;
+        }));
+        place($('.ring'), end(JOBS[job].w)); place($('.here'), end(at));
+        for (const k in count) $(`[data-count="${k}"]`).textContent = num(count[k]);
+        for (const b of steps) b.setAttribute('aria-disabled', String(count[b.dataset.kind!] === (b.dataset.by === '1' ? RANGE.max : RANGE.min)));
+        $('.tool-readout').textContent = report(job, at);
+      };
+      for (const b of steps) b.addEventListener('click', () => {
+        const k = b.dataset.kind!;
+        count[k] = Math.min(RANGE.max, Math.max(RANGE.min, count[k] + +b.dataset.by!)); draw();
+      });
+      jobs.forEach((b, i) => b.addEventListener('click', () => { job = i; jobs.forEach((o) => o.setAttribute('aria-pressed', String(o === b))); draw(); }));
+      draw();
+    }
+  }
+  if (!customElements.get('qce-build-product')) customElements.define('qce-build-product', BuildProduct);
+</script>
+
+<style>
+  .cols, .side, .group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-content: start }
+  .group { gap: var(--s2) }
+  .side { gap: var(--s3); max-width: 26rem }
+  .plane { display: block; width: 100%; max-width: 24rem; margin-inline: auto }
+  .grid { fill: none; stroke: var(--rule); stroke-width: 1 }
+  .axis { stroke: var(--ink-2); stroke-width: 1.5 }
+  .plane :global(.arrow), .mini .arrow { fill: none; stroke-width: 3 }
+  .plane :global(.z), .mini .z { stroke: var(--signal) }
+  .plane :global(.iz), .mini .iz { stroke: var(--quantum); stroke-dasharray: 7 3 }
+  .tip.z { fill: var(--signal); stroke: none }
+  .tip.iz { fill: var(--quantum); stroke: none }
+  .ring { fill: none; stroke: var(--ink); stroke-width: 2.5 }
+  .here { fill: var(--ink) }
+  .presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr)); gap: var(--s2) }
+  button { min-height: 2.75rem; padding: 0; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem var(--sans); cursor: pointer }
+  button:hover { border-color: var(--ink) }
+  .presets [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+  .count { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) minmax(28px, 2.75rem) 1.4rem minmax(28px, 2.75rem); align-items: center; gap: var(--s1) }
+  .count button { font-size: 1.25rem }
+  .count b { font: 500 1.125rem var(--mono); text-align: center; white-space: nowrap }
+  .count [aria-disabled="true"] { color: var(--ink-2); border-style: dashed; cursor: default }
+  .mini { width: 100% }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s5); align-items: center } }
+</style>

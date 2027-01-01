@@ -1,23 +1,52 @@
 ---
 description: "Read wire diagrams in order, change the gate sequence, and see the whole circuit matrix."
-answer: "A quantum circuit is an ordered sequence of operations on labeled wires, with measurements where the diagram shows them."
+answer: "A quantum circuit is a list of steps in order, drawn on wires, one wire for each qubit. You read it from left to right, and a meter stands where a qubit is measured."
+hook: "A quantum program is drawn as lines with boxes on them. How do you read what it does?"
 myth:
   claim: "The order of gates does not matter."
-  truth: "Gates that share a wire can give another result in another order. From 00, H on the first qubit then CNOT makes an entangled pair. CNOT then H does not."
+  truth: "Gates on the same wire can give another result in another order. Start two qubits at 0. Run H on the first and then CNOT, and the two results always agree. Run CNOT and then H, and the second qubit stays 0."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
+import MakeTable from '../../components/tools/MakeTable.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import TwoWires from '../../drawings/two-wires.svg';
+import SwapOrder from '../../drawings/swap-order.svg';
 import { lab, guess } from '../../lib/sims/circuits.ts';
 
 <Depth level="kid">
 
-Imagine a set of tracks with instructions printed from left to right. An object on a track passes each instruction in order. Some instructions act on a single track; others link two tracks. A meter gives a recorded answer, either at the end or along the way. If two instructions use the same track, changing their order can change the answer, just as folding a piece of paper and then cutting it is different from cutting and then folding.
+<Idea title="Read a circuit from left to right" art={TwoWires}>
 
-On two tracks, try an instruction that creates a balanced wave on the first track, called H, then one that flips the second according to the first, called CNOT. From 00 this makes a linked pair whose recorded answers agree. Reverse the order and the second track stays 0. One circuit in the lab puts RZ between H and CNOT. RZ changes only how the parts of the wave line up, so here the chances of 00, 01, 10 and 11 stay the same. You can write what the whole circuit does as one table, with a column for each start: 00, 01, 10 and 11. To fill a column, follow that start through the instructions in order and write down the numbers that come out, called [amplitudes](/learn/superposition/), one for each of 00, 01, 10 and 11. The lab shows this table, which is called the matrix of the circuit. The lab writes 00 as |00⟩, with q0, the first track, on the left; such marks are [kets](/learn/dirac-notation/).
+Think of two train tracks with instructions painted on them. Each track is a qubit, and it is called a wire. You read from left to right, which is the order in time. Some instructions act on one wire and some link two. A meter writes down an answer, at the end or on the way.
 
-Quantum circuits draw qubits as tracks. The picture breaks because no little object is physically travelling along the printed wire. The wire shows which part of a joint quantum state each instruction acts on.
+</Idea>
+
+<Idea title="The order can change the answer" art={SwapOrder}>
+
+Fold a paper and then cut it, or cut it first and then fold it. You get two different shapes. Two instructions on the same wire can be like that: swap them and the result may change.
+
+</Idea>
+
+<Idea title="Two gates link two qubits">
+
+Use H on the first wire, which gives it an equal wave of 0 and 1. Then use CNOT, which flips the second qubit when the first is 1. Start both at 0, and the two answers always agree. Swap the two gates and the second qubit stays 0 every time.
+
+</Idea>
+
+<Idea title="A whole circuit fits in one table">
+
+The table has a column for each start: 00, 01, 10 and 11. Send one start through the gates and write down the four numbers that come out, called [amplitudes](/learn/superposition/). This table is the matrix of the circuit.
+
+</Idea>
+
+<Idea title="Nothing runs along the wire">
+
+A train runs along its track, but no little object travels along a printed wire. A wire shows which part of one shared quantum state each gate acts on.
+
+</Idea>
 
 </Depth>
 
@@ -25,15 +54,15 @@ Quantum circuits draw qubits as tracks. The picture breaks because no little obj
 
 Read a quantum circuit from left to right: that is the order in time. Each single horizontal line, called a wire, is a qubit. A double line carries a classical bit, such as a measurement result. A box represents a gate applied to that wire, and a connected control dot and target plus sign represent [CNOT](/learn/cnot/). A meter marks a measurement, whether at the end or during the circuit.
 
-Start with 00. H on q0 then CNOT makes a Bell pair; reversing the order leaves |+⟩|0⟩. In matrix notation the rightmost operation acts first: H then CNOT is CNOT·(H⊗I). Here H⊗I is the 4 by 4 matrix for H on q0 and nothing (the identity I) on q1. The columns of the product show what each start becomes. The column for 00 is (1, 0, 0, 1)/√2, in the order 00, 01, 10, 11: the Bell pair. The lab shows the matrix on a gate’s own wires and the full two-wire circuit matrix separately.
+Start with 00. H on q0 then CNOT makes a Bell pair; reversing the order leaves |+⟩|0⟩. In matrix notation the rightmost operation acts first: H then CNOT is CNOT·(H⊗I). Here H⊗I is the 4 by 4 matrix for H on q0 and nothing (the identity I) on q1. The columns of the product show what each start becomes. The column for 00 is (1, 0, 0, 1)/√2, in the order 00, 01, 10, 11: the Bell pair. The lab "Follow a circuit step by step" shows the matrix on a gate’s own wires and the full two-wire circuit matrix separately.
 
-Gates that share no wire can swap places without changing the result, and can often run at the same time. One circuit in the lab adds RZ(90°), a [rotation](/learn/rotations/) that changes only the phases of the amplitudes; here it leaves the chances of 00, 01, 10 and 11 as they were.
+Gates that share no wire can swap places without changing the result, and can often run at the same time. One circuit in that lab adds RZ(90°), a [rotation](/learn/rotations/) that changes only the phases of the amplitudes; here it leaves the chances of 00, 01, 10 and 11 as they were.
 
 </Depth>
 
 <Depth level="engineer">
 
-The diagram runs left to right; the matrix product runs right to left. With column vectors, chronological gates $U_1,\ldots,U_m$ give $U_m\cdots U_1|\psi\rangle$. Operations on disjoint subsystems commute, but overlapping ones need not. The lab uses the convention $|q_0q_1\rangle$, with q0 the most significant displayed bit. Measurement and classical control require more than a single unitary matrix.
+The diagram runs left to right; the matrix product runs right to left. With column vectors, chronological gates $U_1,\ldots,U_m$ give $U_m\cdots U_1|\psi\rangle$. Operations on disjoint subsystems commute, but overlapping ones need not. The labs on this page use the convention $|q_0q_1\rangle$, with q0 the most significant displayed bit. Measurement and classical control require more than a single unitary matrix.
 
 For example the whole-circuit matrix for [Hadamard](/learn/hadamard/) on q0 followed by CNOT is
 
@@ -45,7 +74,53 @@ with rows and columns in the order 00, 01, 10, 11. Another [bit order](/learn/mu
 
 </Depth>
 
-<Lab title="Follow the circuit" intro="Change the gate order and the input bits. Follow each step, then read the matrix of the whole circuit at the last step." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Build the circuit that makes this table" notShown="Complex amplitudes, measurements and noise." model={["Exact simulation"]}
+  goal={'Place gates until your table is the same as the given one. Then make the second table.'}
+  start={'Press "H on q0" and watch your table.'}
+  help={{
+    do: [
+      'Add gates with "H on q0", "H on q1" and "CNOT". "Take one back" removes the last one.',
+      'Compare your table with "Table 1", column by column.',
+      'When it fits, press "Table 2".',
+    ],
+    see: [
+      'Read a column from its top: it shows what one start becomes.',
+      'A bigger square is a bigger amplitude. An open square with a line is a minus.',
+      'A column of yours that fits is shaded.',
+    ],
+    learn: 'How a table of numbers shows what a circuit does.',
+    signs: [
+      'q0 is the top wire and q1 the one below. The start 10 means that q0 is 1 and q1 is 0.',
+      'H is the [Hadamard gate](/learn/hadamard/). The numbers in a column are [amplitudes](/learn/superposition/).',
+      'The sentence under the tool writes a column with [kets](/learn/dirac-notation/): 0.71|00⟩ + 0.71|11⟩ means about 0.71 for 00 and 0.71 for 11.',
+    ],
+    answer: 'Table 1 is H on q0, then CNOT. Table 2 uses the same two gates the other way round: CNOT, then H on q0.',
+  }}>
+  <MakeTable />
+</Lab>
+
+<Lab title="Follow a circuit step by step" model={["Exact simulation", "Sampled from ideal model"]}
+  goal={'Find out how the order of the gates changes what you can measure.'}
+  start={'Make a guess, then press "Next".'}
+  help={{
+    do: [
+      'Press "Next" to run one gate at a time.',
+      'Pick another "Circuit" or "Input bits" and go through it again.',
+      'At the last step, read the rows of the matrix for the whole circuit.',
+    ],
+    see: [
+      'q0 and q1 are the two wires. The shaded column is the gate you just ran.',
+      'Below are the four results with their chances, q0 first.',
+    ],
+    learn: 'How to read a circuit, and what the order does.',
+    signs: [
+      '|00⟩ is a [ket](/learn/dirac-notation/): both qubits are 0, with q0 on the left.',
+      'H is the Hadamard gate and CNOT flips q1 when q0 is 1. RZ is a turn that changes only how the parts of the wave line up.',
+      'An [amplitude](/learn/superposition/) is the number a result has. A matrix row is one row of the table of the circuit.',
+      'A number with i is a [complex number](/learn/complex-numbers/). i times i is −1.',
+    ],
+    answer: 'From 00, H then CNOT gives 00 or 11, half and half. CNOT then H leaves q1 at 0. With RZ in between, the chances of the four results stay as with H then CNOT.',
+  }}>
   <Guess {...guess} />
   <GateLab id="circuits" lab={lab} />
 </Lab>

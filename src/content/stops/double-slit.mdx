@@ -1,25 +1,53 @@
 ---
 description: "Sample simulated photon detections from the ideal two-slit model. Full which-path information removes interference."
-answer: "In the double-slit experiment, particles such as photons or electrons fly one at a time at a wall with two slits. Each lands as one dot, yet many dots build stripes, because, when the two paths stay in step (coherent) and nothing records which slit, their amplitudes add, and in places cancel; once anything fully records which slit each one took, the stripes vanish."
+answer: "In the double-slit experiment, particles such as photons or electrons fly one at a time at a wall with two slits. Each one lands as a single dot, yet many dots build stripes. This happens when the two paths stay in step (coherent) and nothing records which slit was used. Each path then has a number, called an amplitude, and the two numbers add, and in places cancel. Once anything fully records which slit each particle took, the stripes vanish."
+hook: "Electrons go at two tiny slits one by one, and each makes just one dot. So why do the dots end up in stripes?"
 myth:
   claim: "A conscious observer makes the stripes vanish."
-  truth: "A full record of which slit each particle took wipes out the stripes, even a record that nobody ever reads. A partial record fades them."
+  truth: "Let a marker at the slits fully record which one each particle took, and never read it. The stripes are gone all the same. A partial record only fades them."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/double-slit.ts';
 import Lab from '../../components/stop/Lab.astro';
 import DoubleSlit from '../../components/tools/DoubleSlit.astro';
+import SlitLamp from '../../components/tools/SlitLamp.astro';
+import Idea from '../../components/stop/Idea.astro';
+import SlitDots from '../../drawings/slit-dots.svg';
+import TwoRipples from '../../drawings/two-ripples.svg';
+import SlitNote from '../../drawings/slit-note.svg';
 
 <Depth level="kid">
 
-Drop two pebbles into a still pond, side by side. Their ripples spread and overlap. Where two high parts meet, the water rises higher. Where a high part meets an equally deep low part, they cancel and the water stays flat.
+<Idea title="Single dots slowly make stripes" art={SlitDots}>
 
-Light can do this too. Take light whose waves stay in step, called coherent light. Send it at a wall with two thin slits, one tiny bit of light (a photon) at a time. Each photon makes one dot on a screen. Dot by dot, bright and dark stripes appear. Slits closer together make wider stripes. Labs have done the same with electrons.
+In 2013 a team made two slits side by side, far too small to see. They sent electrons at them and caught the ones that got through, about one each second. Each made a single dot. Only after many dots did bright and dark stripes show. This is the double-slit experiment.
 
-Now add a marker that keeps a note of which slit each photon used. Nobody has to read the note. The stripes vanish.
+</Idea>
 
-Where the pond picture breaks: a ripple is spread out, but a photon always lands as one whole dot. The wave part sets the odds of where it lands. At each spot, each slit gives that wave a number called an [amplitude](/learn/superposition/). With no marker, the two numbers add or cancel, like the ripples.
+<Idea title="Light does it too">
+
+Light comes in tiny bits called photons, and you can send them one at a time as well. Use light whose waves stay in step, called coherent light. Each photon that gets through makes one dot, and the dots build stripes. Put the slits closer together and the stripes get wider.
+
+</Idea>
+
+<Idea title="Two sets of ripples can cancel" art={TwoRipples}>
+
+Drop two pebbles into still water, side by side. Their ripples spread and overlap. Where two high parts meet, the water rises higher. Where a high part meets an equally deep low part, they cancel and the water stays flat.
+
+</Idea>
+
+<Idea title="Each dot is whole, and a wave sets the odds">
+
+A water ripple is spread out. A photon or an electron always lands as one whole dot. Its wave sets the odds of where that dot will be. At each spot, each slit gives the wave a number called an [amplitude](/learn/superposition/). When nothing notes the slit, the two numbers add or cancel, like the ripples.
+
+</Idea>
+
+<Idea title="Note the slit and the stripes are gone" art={SlitNote}>
+
+Now add a marker that keeps a full note of which slit each photon or electron used. Nobody has to read the note. The stripes vanish.
+
+</Idea>
 
 </Depth>
 
@@ -63,7 +91,45 @@ The tool samples simulated detections conditional on landing in its window. It u
 
 </Depth>
 
-<Lab title="Sample detections, then mark the slit" intro="Let the simulated detections build stripes. Change the slit spacing or enable the ideal which-path marker, then sample again." model="Sampled from ideal model" notShown="Real photon data or paths; the plot samples detections conditional on the ideal screen window.">
+<Lab title="See what a marker at the slits does" model="Sampled from ideal model" notShown="Real photon data or paths; the plot samples detections conditional on the ideal screen window."
+  goal={'Find out what changes the stripes.'}
+  start={'Make a guess, then press "Sample 1,000 more".'}
+  help={{
+    do: [
+      'Watch the dots land until you see a picture. Press "Sample 1,000 more" for more dots.',
+      'Turn on "Mark which slit". Now an ideal marker records which slit each photon takes, and the dots start again.',
+      'Turn it off, move "Slit spacing", and see what the stripes do.',
+    ],
+    see: [
+      'Each dot is one simulated photon that lands on the screen. Only its place from left to right counts.',
+      'The bars below count the dots in each strip of the screen.',
+      'The line is what the Born rule predicts. The bars miss it a little, by chance.',
+    ],
+    learn: 'What the stripes depend on.',
+    answer: 'When nothing records the slit, you see bright stripes. Move the slits farther apart and the stripes get closer together. With the marker on, those stripes are gone, and you see a broad band with a faint band on each side.',
+    model: 'The light is green (500 nm). The slits are 0.020 mm wide, the screen is 1 m away, and you see 50 mm on each side of the center. The light at the two slits is equally strong and coherent, which means in step. The lab uses the far-field, small-angle formula and no real data. It draws each dot at random from this model and shows only dots that land in this window. How high a dot sits means nothing.',
+  }}>
   <Guess {...guess} />
   <DoubleSlit />
+</Lab>
+
+<Lab title="Put a lamp at the slits" model="Ideal probabilities" notShown="Slits of real width, more than one photon on an electron, real data."
+  goal={'Find out which light makes the stripes go away.'}
+  start={'Slide "Lamp wavelength" to the left.'}
+  help={{
+    do: [
+      'Slide "Lamp wavelength" to the left. The light gets a shorter wave, which is another color.',
+      'Watch the copper line, and read the stripe depth below the picture.',
+      'Slide it back to the right and compare.',
+    ],
+    see: [
+      'The lamp shines on every electron at the slits. The wave at the top is its light, and d is the gap between the slits.',
+      'The copper line and the band show where the electrons land on average. The stronger the color of the band, the more electrons. The dashed line is the same with the lamp off.',
+      'Stripe depth tells you how far the line drops between two stripes. With the lamp off it is 100%.',
+    ],
+    learn: 'What light at the slits does to the stripes.',
+    answer: 'In this lab every electron meets one photon. When the wave is 6 d or longer, at least 84% of the stripe depth is left. When it is 2 d or shorter, 17% or less is left, because a short wave tells much more about which slit the electron took. Nobody has to look at the light.',
+    model: 'The light really travels down, together with the electrons. The picture draws its wave sideways so you can compare its length with d. Each slit is very narrow.',
+  }}>
+  <SlitLamp />
 </Lab>

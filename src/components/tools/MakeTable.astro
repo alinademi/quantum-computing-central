@@ -1,0 +1,105 @@
+---
+// Place gates on two wires until the circuit's table equals the given one. A column is what one start becomes.
+import { room } from '../../lib/room.ts';
+import { GATES, MOST, NAMES, TARGETS, columns, first, reports, written } from '../../lib/learn/circuits.ts';
+const bits = ['00', '01', '10', '11'], slots = Array.from({ length: MOST }, (_, i) => i);
+const tables = [{ key: 'own', title: 'Your table', c: columns([]) }, { key: 'aim', title: 'Table 1', c: columns(TARGETS[0]) }];
+const spoken = (c: number[][]) => c.map((v, j) => `start ${bits[j]} becomes ${written(v)}`).join('; ');
+---
+<qce-make-table class="tool">
+  <div class="pick" role="group" aria-label="Table to make">{TARGETS.map((_, i) => <button type="button" data-target={i} aria-pressed={i === 0}>Table {i + 1}</button>)}</div>
+  <div class="cols">
+    <div class="side">
+      <svg viewBox="0 0 320 124" role="img" aria-label="Your circuit: no gates">
+        <path class="wire" d="M44 36H312M44 90H312" /><text class="q" x="6" y="41">q0</text><text class="q" x="6" y="95">q1</text>
+        {slots.map((i) => <g data-slot={i} data-gate="" transform={`translate(${76 + i * 64} 0)`}>
+          <g class="h0"><rect x="-17" y="19" width="34" height="34" /><text y="43">H</text></g>
+          <g class="h1"><rect x="-17" y="73" width="34" height="34" /><text y="97">H</text></g>
+          <g class="cx"><path d="M0 36V104M-14 90H14" /><circle class="dot" cy="36" r="6" /><circle class="plus" cy="90" r="14" /></g>
+        </g>)}
+      </svg>
+      <div class="gates" role="group" aria-label="Gates">
+        {GATES.map((g) => <button type="button" data-add={g}>{NAMES[g]}</button>)}
+        <button type="button" data-back>Take one back</button>
+      </div>
+    </div>
+    <div class="tables">{tables.map((t) => <div class="table">
+      <span class="label" data-title={t.key}>{t.title}</span>
+      <div class="grid" role="img" data-table={t.key} aria-label={spoken(t.c)}>
+        <span></span>{bits.map((b) => <span class="head">{b}</span>)}
+        {bits.map((b, i) => <Fragment><span class="head">{b}</span>{bits.map((_, j) => <span class="cell" data-col={j}><i style={`--a:${Math.abs(t.c[j][i])}`} data-sign={t.c[j][i] < -1e-9 ? '−' : ''}></i></span>)}</Fragment>)}
+      </div>
+    </div>)}</div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{first()}</p>
+</qce-make-table>
+
+<script>
+  import { MOST, NAMES, TARGETS, columns, matches, report, written, type Gate } from '../../lib/learn/circuits.ts';
+
+  class MakeTable extends HTMLElement {
+    connectedCallback() {
+      const all = <T extends Element>(s: string) => [...this.querySelectorAll<T>(s)], $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const bits = ['00', '01', '10', '11'], made = TARGETS.map(() => false);
+      let gates: Gate[] = [], target = 0;
+      const fill = (key: string, c: number[][]) => {
+        const table = $<HTMLElement>(`[data-table="${key}"]`);
+        table.setAttribute('aria-label', c.map((v, j) => `start ${bits[j]} becomes ${written(v)}`).join('; '));
+        table.querySelectorAll('i').forEach((box, k) => {
+          const v = c[k % 4][Math.floor(k / 4)];
+          box.style.setProperty('--a', String(Math.abs(v))); box.dataset.sign = v < -1e-9 ? '−' : '';
+        });
+      };
+      const draw = () => {
+        const fit = matches(gates, target);
+        if (fit.every(Boolean) && gates.length === 2) made[target] = true;
+        all<HTMLElement>('[data-target]').forEach((b, i) => b.setAttribute('aria-pressed', String(i === target)));
+        all<SVGElement>('[data-slot]').forEach((s, i) => { s.dataset.gate = gates[i] ?? ''; });
+        $('svg').setAttribute('aria-label', `Your circuit: ${gates.map((g) => NAMES[g]).join(', then ') || 'no gates'}`);
+        $('[data-title="aim"]').textContent = `Table ${target + 1}`;
+        fill('own', columns(gates)); fill('aim', columns(TARGETS[target]));
+        all<HTMLElement>('[data-table="own"] [data-col]').forEach((c) => c.classList.toggle('fits', fit[+c.dataset.col!]));
+        all('[data-add]').forEach((b) => b.setAttribute('aria-disabled', String(gates.length === MOST)));
+        $('[data-back]').setAttribute('aria-disabled', String(!gates.length));
+        $('.tool-readout').textContent = report(gates, target, made);
+      };
+      all<HTMLElement>('[data-add]').forEach((b) => b.addEventListener('click', () => { if (gates.length < MOST) { gates.push(b.dataset.add as Gate); draw(); } }));
+      $('[data-back]').addEventListener('click', () => { gates.pop(); draw(); });
+      all<HTMLElement>('[data-target]').forEach((b) => b.addEventListener('click', () => { target = +b.dataset.target!; gates = []; draw(); }));
+      draw();
+    }
+  }
+  if (!customElements.get('qce-make-table')) customElements.define('qce-make-table', MakeTable);
+</script>
+
+<style>
+  .cols, .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-content: start }
+  .side { gap: var(--s3) }
+  button { min-height: 2.75rem; padding: var(--s1) var(--s2); border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem/1.2 var(--sans); cursor: pointer }
+  button:hover { border-color: var(--ink) }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--paper) }
+  button[aria-disabled="true"] { border-style: dashed; color: var(--ink-2); cursor: default }
+  .pick, .gates, .tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2) }
+  .pick { max-width: 16rem }
+  .tables { gap: var(--s3) }
+  svg { display: block; width: 100%; max-width: 26rem; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r) }
+  .wire { stroke: var(--ink-2); stroke-width: 1.5 }
+  text { font: 500 20px var(--mono); fill: var(--ink); text-anchor: middle }
+  .q { font-size: 16px; text-anchor: start; fill: var(--ink-2) }
+  rect, .plus { fill: var(--plate); stroke: var(--ink); stroke-width: 2 }
+  .plus { fill: none }
+  .dot { fill: var(--ink) }
+  .cx path { stroke: var(--ink); stroke-width: 2 }
+  [data-slot] > g { display: none }
+  [data-gate="h0"] .h0, [data-gate="h1"] .h1, [data-gate="cx"] .cx { display: inline }
+  .table { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); align-content: start }
+  .grid { display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)); row-gap: 0; max-width: 16rem }
+  .head { font: 500 .8125rem/1.6 var(--mono); color: var(--ink-2); text-align: center; align-self: center; padding: 0 2px }
+  .cell { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid var(--rule) }
+  .fits { background: color-mix(in srgb, var(--quantum) 22%, transparent) }
+  i { display: grid; place-items: center; box-sizing: border-box; width: calc(var(--a) * 88%); aspect-ratio: 1; border-radius: 2px; background: var(--quantum) }
+  i[data-sign="−"] { background: none; border: 2px solid var(--quantum) }
+  i[data-sign="−"]::after { content: ''; width: 60%; height: 2px; background: var(--quantum) }
+  @media (forced-colors: active) { i { background: CanvasText } i[data-sign="−"]::after { background: CanvasText } }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: var(--s5) } }
+</style>

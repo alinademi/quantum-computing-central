@@ -1,27 +1,53 @@
 ---
 description: "Simulate ideal single-photon interference in a Mach–Zehnder interferometer. Tune its phase and compare detection odds with and without a path marker."
-answer: "A Mach-Zehnder interferometer splits a photon's path into two arms with a beam splitter and joins them at a second one. With two matched beam splitters, the right phase, paths that stay in step (coherent) and nothing that records which path, the two amplitudes to reach one detector cancel, so in an ideal device, with no light lost, every photon leaves by the other detector. Equal arms alone are not enough."
+answer: "A Mach-Zehnder interferometer splits a photon's path into two arms with a beam splitter, a half mirror, and joins them again at a second one. In an ideal device, with no light lost, one exit can stay dark. That needs two matched beam splitters, the right phase, paths that stay in step (coherent) and nothing that records which path the photon took. Then the two amplitudes for that exit cancel, and every photon leaves by the other one. Arms of equal length alone are not enough."
+hook: "A box gives light two paths and two exits. How can one exit stay completely dark?"
 myth:
   claim: "The photon really takes one arm. We just don't know which."
-  truth: "A particle that took one arm, with no wave, would reach each detector half the time. In an ideal tuned setup, when nothing records which path, D1 never clicks: the amplitudes from the two arms cancel there. Pilot-wave theory gives a particle a path too, but guides it with a wave in both arms."
+  truth: "Picture a marble that rolls down one arm or the other, with no wave. It would reach each detector half the time. In an ideal tuned setup where nothing records the path, D1 never clicks, because the amplitudes from the two arms cancel there. Pilot-wave theory does give a particle a path, but a wave in both arms guides it."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/mach-zehnder.ts';
 import Lab from '../../components/stop/Lab.astro';
 import MachZehnder from '../../components/tools/MachZehnder.astro';
+import ChooseLate from '../../components/tools/ChooseLate.astro';
+import Idea from '../../components/stop/Idea.astro';
+import TwoPaths from '../../drawings/half-mirrors.svg';
+import DarkDoor from '../../drawings/dark-door.svg';
+import WavesCancel from '../../drawings/waves-cancel.svg';
 
 <Depth level="kid">
 
-Light comes in tiny bits called photons. Send one photon into a special box. Inside, a half mirror gives it two ways to go. Two plain mirrors bring the two ways together again at a second half mirror. Then the photon comes out at one of two doors, D0 or D1.
+<Idea title="Two paths for light that meet again" art={TwoPaths}>
 
-You might guess each door gets half the photons. But when the box is built just right (two matching half mirrors, ways of matching length that stay in step, no light lost), every photon comes out at D0. Each way carries a wave-like number called an amplitude. At D1 the two amplitudes cancel, like a high wave meeting a low wave. At D0 they add up.
+In 2007 a team in France built a device 48 metres long, where light could take two separate paths that split apart and met again. They sent single photons, tiny bits of light, into it. As they slowly shifted one path against the other, the counts at the two exits rose and fell. A device like this is called a Mach-Zehnder interferometer.
 
-Now put a marker in the box that keeps a record of which way each photon went. Nobody has to read it. The canceling stops, and each door gets half.
+</Idea>
 
-In the lab, a half mirror is called a beam splitter (BS1 and BS2) and acts as a [Hadamard gate](/learn/hadamard/) (H). The two ways are the upper and the lower arm, and the doors are detectors. A phase shifter turns the amplitude in the lower arm by an angle, the phase φ. The squared sizes of the amplitudes set the odds. That is the Born rule.
+<Idea title="Half mirrors split the way and join it again">
 
-Where the wave picture breaks: a wave spreads out, but each photon comes out at just one door, as one whole dot.
+Here is the ideal version, as a box. A photon meets a half mirror that gives it two ways to go. Two plain mirrors bring the two ways together at a second half mirror. Then the photon comes out at one of two doors, D0 or D1.
+
+</Idea>
+
+<Idea title="One door can stay dark" art={DarkDoor}>
+
+You might guess that each door gets half the photons. But build the box just right, with two matching half mirrors, ways of matching length that stay in step and no light lost, and every photon comes out at D0. D1 never clicks.
+
+</Idea>
+
+<Idea title="At that door the two ways cancel" art={WavesCancel}>
+
+Each way carries a wave-like number called an amplitude. At D1 the two amplitudes cancel, like a high wave meeting a low wave. At D0 they add up. A wave spreads out, but each photon still comes out whole, at just one door.
+
+</Idea>
+
+<Idea title="A record of the path ends the canceling">
+
+Now put a marker in the box that keeps a full record of which way each photon went. Nobody has to read it. The canceling stops, and each door gets half.
+
+</Idea>
 
 </Depth>
 
@@ -62,7 +88,56 @@ The 50/50 split is what a classical particle that picks an arm, with no wave, wo
 
 </Depth>
 
-<Lab title="Send photons, then mark the path" intro="Turn the phase, or mark which path each photon takes, and see the odds change." model="Sampled from ideal model">
+<Lab title="Send photons, then mark the path" model="Sampled from ideal model"
+  goal={'Find out what decides how the photons are shared between D0 and D1.'}
+  start={'Make a guess, then press "0°".'}
+  help={{
+    do: [
+      'Press "0°", "90°" and "180°", and watch the two counts.',
+      'Move "Phase shift φ in the lower arm" to other angles.',
+      'Turn on "Mark which path" and try the same angles again.',
+    ],
+    see: [
+      'A source sends one photon at a time into BS1. Broken bars are beam splitters and solid bars are mirrors.',
+      'Each dot in a row is one photon that reached that detector. The short upright line is the predicted count.',
+      'With marking on, the ring on the lower arm is the marker.',
+    ],
+    learn: 'What decides which detector a photon reaches.',
+    signs: [
+      'A beam splitter is a half mirror. BS1 and BS2 each act as a [Hadamard gate](/learn/hadamard/), or H.',
+      'The two paths are the upper and the lower arm. D0 and D1 are the detectors.',
+      'φ is the phase. A phase shifter turns the amplitude in the lower arm by this angle.',
+      'An [amplitude](/learn/superposition/) is a number for each way. The squared sizes of the amplitudes set the odds. This is the Born rule.',
+    ],
+    answer: 'With no mark, 0° sends every photon to D0, 180° sends every photon to D1, and 90° splits them about half and half. With the mark on, each detector gets about half at every angle.',
+    model: 'The parts are ideal: no light is lost and both beam splitters match. Your browser draws the detector for each photon at random, with the Born rule odds. A new setting starts a new run.',
+  }}>
   <Guess {...guess} />
   <MachZehnder />
+</Lab>
+
+<Lab title="Choose the second splitter after the photon is in" model="Sampled from ideal model"
+  goal={'Find out if it is too late to change the odds once the photon is inside.'}
+  start={'Press "Send a photon".'}
+  help={{
+    do: [
+      'Press "Send a photon", then "Put BS2 in" or "Leave it out".',
+      'Press "200 more, coin picks" to add many photons at once.',
+      'Move "Phase φ in the lower arm" and do it again. Compare the dots and the squares.',
+    ],
+    see: [
+      'Round dots are for BS2 in, and squares are for BS2 out.',
+      'A mark is the share of D1 clicks at that φ among your photons. With few photons it strays.',
+      'Broken bars are the beam splitters BS1 and BS2, and solid bars are mirrors.',
+    ],
+    learn: 'What a choice made late can still change.',
+    signs: [
+      'BS2 is the second beam splitter, the half mirror where the two arms join.',
+      'D0 and D1 are the detectors. A click means that a detector caught the photon.',
+      'φ is the phase, the angle by which the lower arm is turned.',
+    ],
+    answer: 'It is not too late. With BS2 in, the share of D1 clicks follows φ. With BS2 out, each detector gets about half at every φ.',
+    model: 'The parts are ideal, and nothing before BS2 depends on your choice. Your browser draws each click at random, with the Born rule odds.',
+  }}>
+  <ChooseLate />
 </Lab>

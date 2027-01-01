@@ -36,8 +36,8 @@ test('every setting: titles, notes and rows of every step, written out by hand',
  for(const start of Object.keys(bell))for(const [decode,basis] of [['Prepare and decode','Z'],['Prepare and decode','X'],['Prepare only','Z'],['Prepare only','X']]){
   const [name,ket]=bell[start],from='Started as |'+start+'⟩',plain=': the state below is before measurement.',only=decode==='Prepare only';
   const odds={label:'Chance that the two outcomes agree in '+basis,value:agree[start][basis]};
-  const pair=[...m(cx),{label:'Bell state',value:name},{label:'Chance of 1 on q0 alone',value:'50%'},{label:'Chance of 1 on q1 alone',value:'50%'}];
-  const want:unknown[]=[['Start state',from+'. Qubit 0 is on the left.',undefined],['H on q0',from+', after H'+plain,m(h)],['CNOT on q0, q1',from+': H then CNOT gives '+name+' = '+ket+'.',only&&basis==='Z'?[...pair,odds]:pair]];
+  const pair=[...m(cx),{label:'Bell state',value:name},{label:name+' in |0⟩ and |1⟩',value:ket},{label:'Chance of 1 on q0 alone',value:'50%'},{label:'Chance of 1 on q1 alone',value:'50%'}];
+  const want:unknown[]=[['Start state',from+'. Qubit 0 is on the left.',undefined],['H on q0',from+', after H'+plain,m(h)],['CNOT on q0, q1',from+': H then CNOT gives '+name+'.',only&&basis==='Z'?[...pair,odds]:pair]];
   if(!only)want.push(['CNOT on q0, q1',from+', after CNOT'+plain,m(cx)],['H on q0',from+', after H: The circuit ran backwards, and the start bits are back.',m(h)]);
   else if(basis==='X')want.push(['H on q0',from+', after H'+plain,m(h)],['H on q1',from+', after H: H on each qubit is done. A 0/1 measurement now gives the result of an X measurement on the Bell state.',[...m(h),odds]]);
   assert.deepEqual(run('bell-states',{start,decode,basis}).map(s=>[s.title,s.note,s.rows]),want);
@@ -47,6 +47,6 @@ test('Guess: Ψ+ always agrees in X, the start screen does not show it, and the 
  assert.equal(guess.choices[guess.answer],'100%');
  assert.deepEqual(guess.choices,['0%','50%','100%']);
  assert.equal(guess.question,'Prepare the Bell state with label 01. In Z its two outcomes always disagree. Measure both qubits in X instead. What is the ideal chance that the outcomes agree?');
- assert.equal(guess.why,'Label 01 is Ψ+ = (|01⟩ + |10⟩)/√2. H on each qubit turns it into (|00⟩ − |11⟩)/√2, so the outcomes agree. In the lab, set "Bell label (start bits)" to 01, "Circuit" to Prepare only and "Measurement basis" to X, and go to the last step.');
+ assert.equal(guess.why,'Label 01 is Ψ+, and H on each qubit turns it into Φ−, whose outcomes agree. In the lab, set "Bell label (start bits)" to 01, "Circuit" to Prepare only and "Measurement basis" to X, and go to the last step.');
  assert.deepEqual(run('bell-states')[0].state,q.basis(2,0));
 });

@@ -1,23 +1,47 @@
 ---
 description: "Try equivalent gate sequences and a counterexample that agrees on one input but differs as a matrix."
-answer: "Circuit identities are replacements of gate sequences that implement the same operation, sometimes up to a stated global phase."
+answer: "A circuit identity is a rule for swapping one set of gates for another that does the same job on every input. Some pairs match only up to a global phase, one shared turn of the whole wave, and then that has to be said."
+hook: "A circuit has five gates. Can you swap them all for one, and how would you know that it does the same job?"
 myth:
   claim: "Two circuits that agree on one input are equivalent."
-  truth: "They must agree on a complete basis with one common global phase, not separate phases for different inputs. Even that phase matters if the operation is applied under quantum control."
+  truth: "From a start of 0, the gate Z and doing nothing give the same result, and they are still different gates. Two circuits must agree on a complete basis with one common global phase, not separate phases for different inputs. Even that phase matters if the operation is applied under quantum control."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import { lab, guess } from '../../lib/sims/circuit-identities.ts';
 import Guess from '../../components/stop/Guess.astro';
+import PushGate from '../../components/tools/PushGate.astro';
+import Idea from '../../components/stop/Idea.astro';
+import Cards from '../../drawings/circuit-identities-cards.svg';
+import Cancel from '../../drawings/circuit-identities-cancel.svg';
+import Turn from '../../drawings/circuit-identities-turn.svg';
 
 <Depth level="kid">
 
-Imagine two instruction cards for moving a toy. One says turn left twice and then right twice. The other says do nothing. The two cards always have the same effect if those turns undo each other. You can replace one card with the other and save work. In a quantum circuit, two equal controlled flips cancel. A wave sign change that acts when both labels are one works the same if you swap the labels. A mixing step on both wires before and after a controlled flip reverses its control arrow. Putting that mixing step before and after a plain flip makes a sign change instead. Two mixing steps also cancel.
+<Idea title="Two cards with the same effect" art={Cards}>
 
-In the lab, the two cards are the left and the right circuit. X is the plain flip, Z is the sign change, H is the mixing step, CNOT is the controlled flip, and CZ is the sign change that needs both labels to be one. A start of + is a wave with equal parts for 0 and 1; in − the 1 part is upside down, and in +i it is a quarter-turn ahead. These states are written as [kets](/learn/dirac-notation/), such as |+⟩. The menu "Identity" picks which two cards to compare. In "Z vs I", I is the gate that does nothing. The last step compares the cards. Fidelity 1 means that both give the same result for your start, apart from a sign or timing shared by the whole wave (a global phase), and 0 means completely different results. The "max amplitude difference" is the largest gap between the wave numbers of the two results, called [amplitudes](/learn/superposition/), and 0 means exactly the same result. "P(q0=1) after H" is the chance to read 1 on q0, the first wire, after one more mixing step. The matrix is the table of numbers that describes a whole card. If the largest difference between the two tables is 0, the cards agree for every start. For Z vs I this row is called "Counterexample difference", and it is not 0: these two cards differ.
+Take two instruction cards for moving a toy. One says to turn left twice and then right twice. The other says to do nothing. The turns undo each other, so both cards always end the same way, and you can swap one for the other to save work. A swap like this in a quantum circuit is called a circuit identity.
 
-But two different cards might happen to give the same answer for one toy position and not for another. Check every input, and for quantum instructions check the size and the timing of each wave too. The picture breaks because a real quantum circuit acts on a joint wave of possibilities, not just on a list of positions. Equal measured odds alone do not establish that two instructions are equivalent.
+</Idea>
+
+<Idea title="Some steps cancel or change into one" art={Cancel}>
+
+In a circuit, two equal controlled flips in a row cancel. So do two mixing steps. A mixing step before and after a plain flip acts as a sign change.
+
+</Idea>
+
+<Idea title="A flip can be turned around" art={Turn}>
+
+Put a mixing step on both wires before and after a controlled flip, and its arrow turns around. The wire that was in charge is now the one that flips. And a sign change that happens only when both wires read one stays the same if you swap the two wires.
+
+</Idea>
+
+<Idea title="One matching input is not enough">
+
+Two cards can end the same way from one toy position and differently from another. So check every input. A toy is in one position at a time, but a quantum circuit acts on a joint wave of possibilities. Check the size and the timing of each part of the wave too. Equal odds on their own do not show that two circuits are the same.
+
+</Idea>
 
 </Depth>
 
@@ -32,7 +56,7 @@ Circuit identities let us replace a sequence by another with the same operation.
 
 To prove a replacement, compare the complete matrices, not one selected input. For example Z and I agree exactly on |0⟩, but Z turns |+⟩ into |−⟩. Z and I give the same 0/1 odds on every input, yet are not the same gate. On |1⟩ they differ only by an invisible global sign. To tell the outputs apart on |+⟩, apply H and then measure.
 
-The last step of the lab compares the two sides. For your start, the fidelity is 1 if the outputs are equal up to a global phase, and 0 if they are orthogonal. The largest amplitude difference is 0 only if they are exactly equal. The largest entry difference compares the full matrices, so 0 there means equal for every input. For Z and I it is 2, and the lab calls it the counterexample difference.
+The last step of the lab "Compare two circuits step by step" compares the two sides. For your start, the fidelity is 1 if the outputs are equal up to a global phase, and 0 if they are orthogonal. The largest amplitude difference is 0 only if they are exactly equal. The largest entry difference compares the full matrices, so 0 there means equal for every input. For Z and I it is 2, and the lab calls it the counterexample difference.
 
 </Depth>
 
@@ -40,11 +64,60 @@ The last step of the lab compares the two sides. For your start, the fidelity is
 
 Use $HXH=Z$, $H^2=I$, $CX^2=I$. HXH to Z cuts three gates to one; two identical consecutive CNOTs cancel to nothing. In two-qubit notation, $HXH=Z$ gives $(I\otimes H)CX_{0,1}(I\otimes H)=CZ$. Since CZ is symmetric, $(H\otimes H)CX_{0,1}(H\otimes H)=(H\otimes I)CZ(H\otimes I)=CX_{1,0}$. Equality of all matrix entries establishes equality on arbitrary superpositions and entangled inputs. Equality only up to a global phase needs care if a subcircuit is controlled.
 
-For [controlled gates](/learn/controlled-gates/), CZ is diagonal with entries $(1,1,1,-1)$, so swapping its two wires leaves its matrix unchanged. The lab compares the complete matrices using the chronological ordering described in [reading a circuit](/learn/circuits/).
+For [controlled gates](/learn/controlled-gates/), CZ is diagonal with entries $(1,1,1,-1)$, so swapping its two wires leaves its matrix unchanged. That lab compares the complete matrices using the chronological ordering described in [reading a circuit](/learn/circuits/).
 
 </Depth>
 
-<Lab title="Test a circuit rewrite" intro="Compare gate counts and full matrices. For Z vs I, change q0 to 0, 1 and + to distinguish exact agreement from agreement up to phase." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Move a gate past a CNOT" model="Exact simulation"
+  goal={'One circuit has a gate before the CNOT. Put gates after the CNOT in yours until it does the same on every input.'}
+  start={'Tap a "+" box in the lower circuit.'}
+  help={{
+    do: [
+      'Pick a gate under "The gate to push".',
+      'Tap the "+" boxes. Each tap changes the box: X, then Z, then empty again.',
+      'Test all four under "Test an input (top bit first)". All four must say same.',
+    ],
+    see: [
+      'The dot joined to ⊕ is a CNOT: it flips the bottom bit when the top bit is 1.',
+      'After a test each circuit shows its result on the right. A minus sign counts.',
+    ],
+    wrong: 'One input says differ: the two circuits are not equal.',
+    learn: 'What an X or a Z turns into on the other side of a CNOT.',
+    signs: [
+      'X swaps 0 and 1. Z changes the sign of the part that is 1. A [CNOT](/learn/cnot/) is the controlled flip.',
+      'q0 is the top wire and q1 the bottom one. A result such as |10⟩ is a [ket](/learn/dirac-notation/), with the top bit written first.',
+    ],
+    model: 'Ideal gates, worked out exactly on the inputs 00, 01, 10 and 11.',
+    answer: 'An X on the top wire comes out as two X gates. An X on the bottom wire passes as it is. A Z on the top wire passes as it is. A Z on the bottom wire comes out as two Z gates.',
+  }}>
+  <PushGate />
+</Lab>
+
+<Lab title="Compare two circuits step by step" model={["Exact simulation", "Sampled from ideal model"]}
+  goal={'Find out when two different circuits do the same job.'}
+  start={'Make a guess, then press "Next".'}
+  help={{
+    do: [
+      'Press "Next" to run one gate at a time. The last step compares the two circuits.',
+      'Pick another pair under "Identity" and go to the last step again.',
+      'Pick "Z vs I", set "q0" to 0, 1 and +, and read the last step each time.',
+    ],
+    see: [
+      'The left circuit runs first, then the right one, from the same start.',
+      'The "max amplitude difference" is 0 when your start ends exactly the same.',
+      'The last row with "difference" compares the full matrices. 0 means equal for every input.',
+    ],
+    learn: 'How to check that two circuits are equal.',
+    signs: [
+      'X is the plain flip, Z the sign change, H the mixing step, [CNOT](/learn/cnot/) the controlled flip, and CZ the sign change that needs both wires to read 1. I does nothing.',
+      'A start of + is a wave with equal parts for 0 and 1. In − the 1 part is upside down, and in +i it is a quarter turn ahead. A [ket](/learn/dirac-notation/) such as |+⟩ writes such a start.',
+      'An [amplitude](/learn/superposition/) is one number of the wave. A matrix is the table of numbers that describes a whole circuit.',
+      'A number with i is a [complex number](/learn/complex-numbers/). i times i is −1.',
+      '"P(q0=1) after H" is the chance to read 1 on q0 after one more mixing step.',
+      'From Core on, a row gives the fidelity: 1 means the same result apart from a global phase, and 0 means completely different results.',
+    ],
+    answer: 'HXH, Reverse CNOT, CZ symmetry and Cancel CNOTs match: their matrices agree entry for entry. Z vs I does not. From 0 the two agree, and from + they end in completely different states.',
+  }}>
   <Guess {...guess} />
   <GateLab id="circuit-identities" lab={lab} />
 </Lab>

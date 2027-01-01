@@ -1,0 +1,89 @@
+---
+// A row of cards is cut again and again; each pile left stands in a new row, so the stack is as tall as the questions asked.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { LARGEST, PILES, START, report, reports } from '../../lib/learn/powers-and-logs.ts';
+const id = stableId('fq-', Astro.url.pathname);
+---
+<qce-few-questions class="tool">
+  <div class="cols">
+    <svg viewBox={`0 0 320 ${LARGEST * 24 + 22}`} aria-hidden="true">
+      <text x="0" y="12">Questions asked</text>
+      {Array.from({ length: LARGEST }, (_, q) => <><text x="4" y={36 + q * 24}>{q}</text><path d={`M24 ${31 + q * 24}H318`} /></>)}
+      <g data-rows></g>
+    </svg>
+    <div class="side">
+      <div class="group">
+        <span class="label" id={`${id}-p`}>Start with</span>
+        <div class="presets" role="group" aria-labelledby={`${id}-p`}>{PILES.map((p, i) => <button type="button" aria-pressed={i === START ? 'true' : 'false'} aria-label={`${p} cards`}>{p}</button>)}</div>
+      </div>
+      <div class="group">
+        <div class="row"><label for={`${id}-c`}>Cut after card</label><output for={`${id}-c`}></output></div>
+        <input id={`${id}-c`} name="cut" type="range" min="1" max={PILES[START] - 1} value="1" />
+      </div>
+      <button type="button" class="btn" data-ask>Which side?</button>
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(PILES[START], PILES[START], 0)}</p>
+</qce-few-questions>
+
+<script>
+  import { LARGEST, PILES, START, keep, report } from '../../lib/learn/powers-and-logs.ts';
+
+  const W = 292 / LARGEST;
+  class FewQuestions extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!, slider = $<HTMLInputElement>('input'), piles = [...this.querySelectorAll('.presets button')], ask = $<HTMLButtonElement>('[data-ask]');
+      let pile: number = PILES[START], trail = [{ from: 0, size: pile }];
+      const draw = () => {
+        const now = trail.at(-1)!, cut = Math.min(+slider.value, now.size - 1), done = now.size === 1;
+        $('[data-rows]').replaceChildren(...trail.map(({ from, size }, row) => {
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'), last = row === trail.length - 1;
+          for (let i = 0; i < size; i++) {
+            const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            const right = last && !done && i >= cut;
+            for (const [k, v] of Object.entries({ x: 26 + (from + i) * W + (right ? 5 : 1), y: 22 + row * 24, width: W - 6, height: 18, rx: 3 })) r.setAttribute(k, String(v));
+            r.setAttribute('class', !last ? 'old' : right ? 'right' : 'left');
+            g.append(r);
+          }
+          return g;
+        }));
+        $('output').textContent = done ? 'found' : `${cut} | ${now.size - cut}`;
+        slider.setAttribute('aria-valuetext', done ? 'found' : `${cut} left, ${now.size - cut} right`);
+        ask.setAttribute('aria-disabled', String(done)); slider.setAttribute('aria-disabled', String(done));
+        $('.tool-readout').textContent = report(pile, now.size, trail.length - 1);
+      };
+      const next = () => { slider.max = String(Math.max(1, trail.at(-1)!.size - 1)); slider.value = '1'; draw(); };
+      slider.addEventListener('input', draw);
+      ask.addEventListener('click', () => {
+        const now = trail.at(-1)!;
+        if (now.size === 1) return;
+        const { size, side } = keep(now.size, +slider.value);
+        trail = [...trail, { from: side === 'left' ? now.from : now.from + now.size - size, size }];
+        next();
+      });
+      piles.forEach((b, i) => b.addEventListener('click', () => { pile = PILES[i]; trail = [{ from: 0, size: pile }]; piles.forEach((o) => o.setAttribute('aria-pressed', String(o === b))); next(); }));
+      next();
+    }
+  }
+  if (!customElements.get('qce-few-questions')) customElements.define('qce-few-questions', FewQuestions);
+</script>
+
+<style>
+  .cols, .side, .group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-content: start }
+  .group { gap: var(--s2) }
+  svg { display: block; width: 100%; max-width: 30rem; margin-inline: auto }
+  text { font: 500 12px var(--sans); fill: var(--ink-2) }
+  path { stroke: var(--rule); stroke-width: 1.5; stroke-dasharray: 1 6; stroke-linecap: round }
+  svg :global(.old) { fill: var(--rule) }
+  svg :global(.left) { fill: var(--signal) }
+  svg :global(.right) { fill: var(--quantum) }
+  .presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); max-width: 24rem }
+  .presets button { min-height: 2.75rem; padding: 0; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem var(--mono); cursor: pointer }
+  .presets button:hover { border-color: var(--ink) }
+  .presets [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+  .row { display: flex; justify-content: space-between; gap: var(--s2) }
+  .btn { justify-self: start }
+  .btn[aria-disabled="true"] { opacity: .5; cursor: default }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s5) } }
+</style>

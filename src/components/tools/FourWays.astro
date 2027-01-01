@@ -52,7 +52,6 @@ const reports = Array.from({ length: 181 }, (_, d) => words(probZero(rotated(d))
     <p class="visually-hidden" aria-live="polite" data-live></p>
   </div>
 
-  <p class="note">The dots are one simulated batch of {DOTS} measurements, each on a fresh copy of the qubit. The simulator keeps one random number per dot, so moving the slider flips dots instead of re-rolling them. Amplitudes are rounded to two decimals. The slider reaches only states with real, non-negative amplitudes. States like |−⟩ are not on it. You meet the rotation gate (RY) and the Hadamard gate properly on the Circuit builder path.</p>
 </qce-four-ways>
 
 <script>
@@ -128,6 +127,5 @@ const reports = Array.from({ length: 181 }, (_, d) => words(probZero(rotated(d))
   .tool-readout span::before { content: ""; flex: none; width: .75rem; height: .75rem; border-radius: 50%; border: 1.5px solid var(--ink-2) }
   .tool-readout .z::before { background: var(--signal); border-color: var(--signal) }
   .tool-readout b { color: var(--ink) }
-  .note { max-width: var(--read); font-size: .9375rem; color: var(--ink-2) }
   @media (min-width: 40rem) { .views { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 </style>

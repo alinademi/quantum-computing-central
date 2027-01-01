@@ -1,33 +1,61 @@
 ---
 description: "How real quantum key distribution works: weak laser pulses, detectors, key rate against distance, and the steps that turn clicks into a key."
-answer: "Real quantum key distribution often sends very weak laser pulses to single-photon detectors. Extra decoy pulses let the two sides bound what a spy could learn from pulses with more than one photon. Loss and false clicks limit the distance. The raw bits are sifted, checked, corrected and shortened over an ordinary line that cannot be faked."
+answer: "Real quantum key distribution often sends very weak laser pulses to detectors that can notice a single photon. Extra decoy pulses let the two sides limit what a spy could learn from pulses with more than one photon. Lost light and false clicks limit the distance. Over an ordinary line that cannot be faked, the two sides then keep the useful clicks, check them, fix the mistakes and make the list shorter."
+hook: "Light fades in a glass fiber, and a spy may be tapping it. How far can a secret key still travel?"
 myth:
   claim: "Longer fiber only makes quantum key distribution slower."
-  truth: "Past some length the false clicks of the detectors make too large a share of the clicks wrong, and the security formulas promise no key at all. With the numbers of one older experiment, that happens beyond 40 km without decoy pulses and beyond 142 km with them. Better equipment moves that length farther."
+  truth: "Picture a very long fiber: hardly any flash gets through, but the detector still clicks on its own now and then. Past some length too large a share of the clicks is wrong, and the security formulas promise no key at all. With the numbers of one older experiment, that happens beyond 40 km without decoy pulses and beyond 142 km with them. Better equipment moves that length farther."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import FiberFlashes from '../../drawings/fiber-flashes.svg';
+import TwoInAFlash from '../../drawings/two-in-a-flash.svg';
+import DarkClicks from '../../drawings/dark-clicks.svg';
 import CalcLab from '../../components/tools/CalcLab.astro';
+import TimeWindow from '../../components/tools/TimeWindow.astro';
 import { mathLab, guess } from '../../lib/sims/qkd.ts';
 
 <Depth level="kid">
 
+<Idea title="Faint flashes of light carry the bits" art={FiberFlashes}>
+
 Ann and Ben want the same secret list of zeros and ones, so that they can lock messages later. Ann sends Ben very faint flashes of light down a glass fiber. The way each flash is set carries one bit.
 
-A spy cannot make a perfect copy of a single speck of light, a photon, without knowing how it was set up ([no-cloning](/learn/no-cloning/)). A spy who measures many of them causes mistakes that Ann and Ben can count. But the cheap way to make faint flashes is to dim a laser, and then a flash sometimes holds two specks. A spy with good enough tools could quietly keep one.
+A spy cannot make a perfect copy of a single speck of light, a photon, without knowing how it was set up ([no-cloning](/learn/no-cloning/)). A spy who measures many of them causes mistakes that Ann and Ben can count.
 
-So Ann makes some flashes brighter and some dimmer, and says which only afterwards. A spy cannot tell them apart while they pass. By comparing how often each kind arrives, Ann and Ben can work out how much of what arrived came from single specks. Only that part goes into the key. The lab calls a flash a pulse, and this trick of mixed strengths "decoys".
+</Idea>
 
-Ben's detector also clicks now and then with no light at all. On a long fiber very few flashes arrive, and the false clicks drown them. Then there is no key. The lab's "Fiber loss" is the light lost on the way, counted in decibels: a bigger number means that more is lost.
+<Idea title="A flash can hold two photons" art={TwoInAFlash}>
 
-After the flashes, Ann and Ben talk on an ordinary line. They keep only the useful clicks, count the mistakes, fix them, and then squeeze the list shorter, so that what a spy may know about it is gone. Nobody must be able to pretend to be Ann or Ben on that line. And the spy must not get inside their two boxes.
+The cheap way to make faint flashes is to dim a laser. Then a flash sometimes holds two photons, and a spy with good enough tools could quietly keep one. This is not like picking a marble out by hand. It takes special tools.
 
-**What has been tried.** Distance costs a lot of speed. In two lab tests on spools of fiber, reported in 2023 preprints, one team made [about 116 million key bits per second over 10 km](https://arxiv.org/pdf/2307.02364v1#page=9). Another, with a station in the middle, made [about one key bit every five minutes over 952 km](https://arxiv.org/pdf/2303.15795v1#page=10).
+So Ann makes some flashes brighter and some dimmer, and says which only afterwards. A spy cannot tell them apart while they pass. By comparing how often each kind arrives, Ann and Ben can work out how much of what arrived came from single photons. Only that part goes into the key.
 
-**What to use first.** Some state agencies, in the [UK](https://www.ncsc.gov.uk/paper/quantum-networking-technologies) and in [France, Germany, the Netherlands and Sweden](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.pdf?__blob=publicationFile&v=4#page=1), advise using other tools first, such as new math locks meant to resist quantum computers.
+</Idea>
 
-Where the picture breaks: a photon is not a marble that a spy picks out of a flash by hand, and no single flash shows a spy. The checks work only on counts over very many flashes.
+<Idea title="On a long fiber, false clicks take over" art={DarkClicks}>
+
+Ben's detector also clicks now and then with no light at all. On a long fiber very few flashes arrive, and the false clicks drown them. Then there is no key.
+
+Distance costs a lot of speed too. In two lab tests on spools of fiber, reported in 2023 preprints, one team made [about 116 million key bits per second over 10 km](https://arxiv.org/pdf/2307.02364v1#page=9). Another, with a station in the middle, made [about one key bit every five minutes over 952 km](https://arxiv.org/pdf/2303.15795v1#page=10).
+
+</Idea>
+
+<Idea title="Ann and Ben then talk to finish the key">
+
+They talk on an ordinary line. They keep only the useful clicks, count the mistakes, fix them, and then make the list shorter, so that what a spy may know about it is gone.
+
+Nobody must be able to pretend to be Ann or Ben on that line. And the spy must not get inside their two boxes. No single flash shows a spy: the checks work only on counts over very many flashes.
+
+</Idea>
+
+<Idea title="Some agencies say to use other tools first">
+
+Some state agencies, in the [UK](https://www.ncsc.gov.uk/paper/quantum-networking-technologies) and in [France, Germany, the Netherlands and Sweden](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.pdf?__blob=publicationFile&v=4#page=1), advise using other tools first, such as new math locks meant to resist quantum computers.
+
+</Idea>
 
 </Depth>
 
@@ -55,7 +83,7 @@ Every message in steps 3 to 6 goes over the authenticated line.
 
 **Detectors.** Two numbers matter most: how often an arriving photon is seen, and how often there is a click with no signal. A real detector can also be [steered](/learn/qkd-hacking/). In 2010, researchers used bright light to control the detectors of [two commercial systems of that time](https://arxiv.org/pdf/1008.4593v2#page=1), in a way that does not show up as errors. They write that they [told both makers first, that one had added countermeasures](https://arxiv.org/pdf/1008.4593v2#page=4), and that such defenses belong in the security proof.
 
-**Worked example.** Take the numbers of one older experiment, as [Ma and others](https://arxiv.org/pdf/quant-ph/0503005v5#page=7) print them: the fiber loses 0.21 dB per km, Bob sees 4.5 of every 100 photons that reach him, and there are 1.7 background clicks per million pulses. Over 100 km the fiber passes 1 photon in 126. With μ = 0.5 a click then comes about 1.8 times in 10,000 pulses, and about 1 click in 100 of those is background. But 9 pulses in 100 held two or more photons, 500 times more than the clicks. A spy with good enough tools and a line that loses nothing could make every click come from such a pulse, and know every bit. So without decoys there is no key here. With decoys, Ann and Ben can bound how many clicks came from single photons, and a small key remains.
+**Worked example.** Take the numbers of one older experiment, as [Ma and others](https://arxiv.org/pdf/quant-ph/0503005v5#page=7) print them: the fiber loses 0.21 dB per km, Ben sees 4.5 of every 100 photons that reach him, and there are 1.7 background clicks per million pulses. Over 100 km the fiber passes 1 photon in 126. With μ = 0.5 a click then comes about 1.8 times in 10,000 pulses, and about 1 click in 100 of those is background. But 9 pulses in 100 held two or more photons, 500 times more than the clicks. A spy with good enough tools and a line that loses nothing could make every click come from such a pulse, and know every bit. So without decoys there is no key here. With decoys, Ann and Ben can bound how many clicks came from single photons, and a small key remains.
 
 **One limit.** A [security proof](/learn/qkd-security-proofs/) is about a model. It does not certify a box.
 
@@ -63,7 +91,7 @@ Every message in steps 3 to 6 goes over the authenticated line.
 
 <Depth level="engineer">
 
-**Model.** Each pulse holds n photons with chance $p_n = e^{-\mu}\mu^n/n!$. Each photon gives a click with chance $\eta = \eta_B\,10^{-\alpha L/10}$ (Bob's efficiency, loss α per km, length L). A background click comes with chance $Y_0$, on its own. Then an n-photon pulse clicks with chance $Y_n = 1-(1-Y_0)(1-\eta)^n$. Since $\sum_n p_n(1-\eta)^n = e^{-\eta\mu}$, the chance of a click and the share of wrong bits are
+**Model.** Each pulse holds n photons with chance $p_n = e^{-\mu}\mu^n/n!$. Each photon gives a click with chance $\eta = \eta_B\,10^{-\alpha L/10}$ (Ben's efficiency, loss α per km, length L). A background click comes with chance $Y_0$, on its own. Then an n-photon pulse clicks with chance $Y_n = 1-(1-Y_0)(1-\eta)^n$. Since $\sum_n p_n(1-\eta)^n = e^{-\eta\mu}$, the chance of a click and the share of wrong bits are
 
 $$
 Q = 1-(1-Y_0)\,e^{-\eta\mu}, \qquad E\,Q = \tfrac12 Y_0 + e_d\,(1-e^{-\eta\mu}),
@@ -100,7 +128,52 @@ where $e_d$ is the chance that a signal hits the wrong detector. [Ma and others,
 
 </Depth>
 
-<Lab title="Key rate against distance" intro="Pick a source and a fiber length. See how often a click comes, how many are wrong and how much key these formulas promise per pulse." model="Math calculation" notShown="Runs of limited length, side channels, the pulse rate, any product, and estimating from real decoy counts: the lab takes that estimate as exact.">
+<Lab title="Choose which clicks count" model={["Ideal probabilities", "Math calculation"]} notShown="Weak laser pulses, short runs, and detectors that stay blind after a click."
+  goal={'Ben knows when a photon should arrive. Choose how long he listens around that moment, to get as much key as you can.'}
+  start={'Move the "Window" slider.'}
+  help={{
+    do: [
+      'Move "Window" until you get the most key bits.',
+      'Move "Fiber" to another length, and find the best "Window" again.',
+      'Try a very long fiber, and see if any window still gives a key.',
+    ],
+    see: [
+      'Teal: real photons. Copper: false clicks. Only clicks between the two thick lines count.',
+      'The picture is always as high as its highest point. So on a longer fiber the floor seems to rise.',
+    ],
+    learn: 'How wide the time window should be.',
+    signs: [
+      'A click is the detector saying that it saw light. ns is a nanosecond, a thousand millionth of a second.',
+      '"Billion" here means a thousand million.',
+    ],
+    answer: 'A wide window lets in many false clicks, and a narrow one loses real photons. A much longer fiber needs a narrower window, and in the end no window gives a key.',
+    model: 'The numbers use the lesson\'s older experiment with ideal single photons. The width of the hump, 0.5 ns at half its height, and how often a false click comes in 1 ns are our own round values.',
+  }}>
+  <TimeWindow />
+</Lab>
+
+<Lab title="See how fiber length changes the key" model="Math calculation" notShown="Runs of limited length, side channels, the pulse rate, any product, and estimating from real decoy counts: the lab takes that estimate as exact."
+  goal={'Pick a source and a fiber length. Find how much key the formulas promise for each pulse.'}
+  start={'Make a guess, then press "Calculate".'}
+  help={{
+    do: [
+      'Press "Calculate" and read "Longest fiber with a key, using one older experiment’s numbers".',
+      'Under "Source", pick "Weak laser pulses with decoys" and calculate again.',
+      'Change "Fiber length (km)" and watch "Key bits per pulse sent".',
+    ],
+    see: [
+      '"Fiber loss" is the light lost on the way, in decibels. A bigger number means more is lost.',
+      '"Clicks with a wrong bit" is the share of Ben\'s clicks that give the wrong bit.',
+      '"Share of clicks the spy may know everything about" is what the formula cannot count on.',
+    ],
+    learn: 'What decoy pulses and distance do to the key.',
+    signs: [
+      'The lab calls a flash a pulse. Decoys are the extra pulses of other strengths.',
+      '"Pulse strength" is the average number of photons in a pulse.',
+      'A number like 2.1 × 10^−4 means 2.1 divided by 10000.',
+    ],
+    answer: 'With the numbers of this older experiment, a key is promised up to 40 km without decoys and up to 142 km with them. Past that, the formulas promise none.',
+  }}>
 <Guess {...guess} />
 <CalcLab id="qkd" lab={mathLab} />
 </Lab>

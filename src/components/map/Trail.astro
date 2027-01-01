@@ -1,7 +1,7 @@
 ---
 // The lessons of one path, or of a topic's "More lessons" (`plain`). Under 64rem, and in a search: a list going down a line.
 // From 64rem a path is a trail of numbered dots that turns at the edge: a CSS grid, so it needs no script.
-// A lesson that is not out is no link: a press opens the page's "Coming soon" pop-up (#coming, map.astro).
+// A lesson that is not out is no link: a press opens the page's "Coming soon" pop-up (Coming.astro).
 import { isOpen, type Stop } from '../../lib/curriculum.ts';
 interface Props { stops: Stop[]; path?: number; group: string; plain?: boolean }
 const { stops, path, group, plain = false } = Astro.props;

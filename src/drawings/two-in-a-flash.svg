@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle class="teal" cx="32" cy="45" r="22"/><circle class="teal" cx="80" cy="45" r="22"/><circle class="teal" cx="128" cy="45" r="22"/>
+<circle class="copper fill" cx="32" cy="45" r="5"/><circle class="copper fill" cx="72" cy="45" r="5"/><circle class="copper fill" cx="88" cy="45" r="5"/>
+</svg>

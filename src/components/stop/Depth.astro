@@ -19,6 +19,8 @@ const { level } = Astro.props;
   :global(main:has([name="depth"][value="kid"]:checked)) [data-depth~="kid"],
   :global(main:has([name="depth"][value="student"]:checked)) [data-depth~="student"],
   :global(main:has([name="depth"][value="engineer"]:checked)) [data-depth~="engineer"] { display: block }
+  /* A line in a lab that only a formula reader needs: it shows from Core on. */
+  :global(main:has([name="depth"][value="kid"]:checked) :is(.from-core, .helped ~ * .sign-row)) { display: none !important }
 </style>
 
 <script>
@@ -36,9 +38,15 @@ const { level } = Astro.props;
       el.removeAttribute('aria-label');
     }
   };
-  const resize = new ResizeObserver(entries => entries.forEach(({ target }) => update(target as HTMLElement)));
+  // Two scroll boxes on one page are told apart by a number.
+  const name = () => {
+    const boxes = document.querySelectorAll('.depth .katex[role="region"]');
+    boxes.forEach((el, i) => el.setAttribute('aria-label', boxes.length > 1 ? `Scrollable equation ${i + 1}` : 'Scrollable equation'));
+  };
+  const resize = new ResizeObserver(entries => { entries.forEach(({ target }) => update(target as HTMLElement)); name(); });
   equations.forEach(el => { resize.observe(el); update(el); });
-  document.fonts.ready.then(() => equations.forEach(update));
+  name();
+  document.fonts.ready.then(() => { equations.forEach(update); name(); });
 
   // Safari has no baseline-source, so base.css gives an inline formula no scroll box there. One that ends past its line
   // gets .wide: a line of its own, where it scrolls like an equation. The others stay as they are.
@@ -55,11 +63,15 @@ const { level } = Astro.props;
       inline.forEach(el => el.classList.remove('wide'));
       inline.filter(past).forEach(el => el.classList.add('wide'));
       inline.forEach((el, i) => { update(el); el.scrollLeft = at[i]; });
+      name();
     };
     // A level that opens, a new window width and larger text each change the size of a level. The next frame, so that
     // the change made here is not measured while the observer is still reporting.
     const levels = new ResizeObserver(() => requestAnimationFrame(fit));
     document.querySelectorAll('.depth').forEach(el => levels.observe(el));
     document.fonts.ready.then(fit);
+    // A level the reader opens is marked at once, before it is first painted; so is the one open at the start.
+    addEventListener('change', e => { if ((e.target as HTMLInputElement).name === 'depth') fit(); });
+    fit();
   }
 </script>

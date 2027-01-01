@@ -37,9 +37,8 @@ const sides = [
       <button type="button" data-preset="same" aria-pressed="false">All at 0°</button>
     </div>
   </div>
-  <p class="tool-readout" aria-live="polite" data-room={room([longest('hidden', BEST)])}>{report('hidden', BEST, emptyTally())}</p>
-  <p class="key">Each dot is one round. The four boxes are the four question pairs, Alice's question first. In each box, the circle shows the two dials used for that pair (solid line: Alice, dotted line: Bob); the left pile holds rounds won, the right pile rounds lost. On the bottom line, from 0% to 100%, the dot is the share of rounds won and the ring is the exact prediction.</p>
-  <p class="key">A simulation of an ideal, noise-free pair, with no lost rounds. The pair is always (|00⟩ + |11⟩)/√2, and the dials turn in one plane only (real amplitudes, like the angle of a polarizing filter). For the entangled pair, your browser draws both answers in one place, so it sees both questions, which real players far apart cannot. The hidden plan's sides each answer from their own dial alone.</p>
+  <p class="tool-readout" aria-live="polite" data-room={room([longest('hidden', BEST)])}>{report('hidden', BEST, emptyTally())} Each round will add one dot to one of the four boxes above, one box for each pair of questions.</p>
+  <p class="key from-core">The pair is always (|00⟩ + |11⟩)/√2, and the dials turn in one plane only (real amplitudes, like the angle of a polarizing filter).</p>
 </qce-chsh-game>
 
 <script>
@@ -176,7 +175,7 @@ const sides = [
         drawMeter(g, col, mono);
       }
 
-      const say = () => tell(readout, report(model, d, tally, busy), busy);
+      const say = (held = false) => tell(readout, report(model, d, tally, busy, held), busy);
 
       function setControls() {
         ranges.forEach((r) => {
@@ -260,12 +259,15 @@ const sides = [
       };
 
       radios.forEach((r) => r.addEventListener('change', () => { if (r.checked) { model = r.value as Model; restart(); } }));
-      // While a slider moves, the readout gives the new dials' start; rounds wait for its release.
+      // While a slider moves, the readout gives the new dials' predictions; rounds wait for its release.
+      let waiting = false;
       ranges.forEach((r) => {
         quiet(r, readout);
-        r.addEventListener('input', () => { d[r.dataset.side as 'a' | 'b'][+r.dataset.q!] = +r.value; reset(); say(); });
-        r.addEventListener('change', () => { d[r.dataset.side as 'a' | 'b'][+r.dataset.q!] = +r.value; restart(); });
+        r.addEventListener('input', () => { waiting = true; d[r.dataset.side as 'a' | 'b'][+r.dataset.q!] = +r.value; reset(); say(true); });
+        r.addEventListener('change', () => { waiting = false; d[r.dataset.side as 'a' | 'b'][+r.dataset.q!] = +r.value; restart(); });
       });
+      // A dial dragged away and back to where it began sends no change when it is let go, maybe beside the slider.
+      for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => setTimeout(() => { if (waiting) { waiting = false; restart(); } }));
       presets.forEach((b) => b.addEventListener('click', () => { d = copy(b.dataset.preset === 'best' ? BEST : SAME); restart(); }));
       playBtn.addEventListener('click', () => play(BATCH));
 

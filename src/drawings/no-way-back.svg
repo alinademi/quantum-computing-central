@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<text x="26" y="17">off off</text><text x="26" y="39">off on</text><text x="26" y="61">on off</text><text x="26" y="83">on on</text>
+<path class="copper" d="M50 13C85 13 85 35 118 35M50 35H118M50 57C85 57 85 35 118 35"/>
+<path class="teal" d="M50 79H118"/>
+<rect class="copper" x="120" y="24" width="32" height="22" rx="4"/><text x="136" y="39">no</text>
+<rect class="teal" x="120" y="68" width="32" height="20" rx="4"/><text x="136" y="82">yes</text>
+</svg>

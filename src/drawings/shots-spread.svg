@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path d="M10 72H150"/>
+<path class="quiet" d="M80 12V72"/>
+<path class="teal" d="M16 72C50 72 56 46 80 46C104 46 110 72 144 72"/>
+<path class="copper" d="M50 72C64 72 68 16 80 16C92 16 96 72 110 72"/>
+<text x="118" y="22">400 shots</text><text x="36" y="50">100 shots</text>
+<text x="80" y="87">true share</text>
+</svg>

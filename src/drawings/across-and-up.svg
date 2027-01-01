@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path class="teal" d="M48 76H96V12"/>
+<path class="copper" d="M48 76L96 12M88.5 17L96 12L95 21"/>
+<circle class="fill" cx="48" cy="76" r="4"/>
+<text x="72" y="88">3</text><text x="107" y="48">4</text>
+</svg>

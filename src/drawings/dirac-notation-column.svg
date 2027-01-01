@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path d="M31 14H24V76H31M59 14H66V76H59M101 14H94V76H101M129 14H136V76H129"/>
+<text x="45" y="34">1</text><text x="45" y="66">0</text><text x="115" y="34">0</text><text x="115" y="66">1</text>
+<text x="45" y="88">zero</text><text x="115" y="88">one</text>
+</svg>

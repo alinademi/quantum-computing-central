@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle class="quiet" cx="80" cy="45" r="30"/>
+<path class="quiet" d="M50 45H110M65 60L95 30"/>
+<path class="copper" d="M80 45V17M74 24L80 16L86 24"/>
+<text x="80" y="11">up</text><text x="80" y="87">down</text><text x="30" y="49">left</text><text x="130" y="49">right</text>
+</svg>

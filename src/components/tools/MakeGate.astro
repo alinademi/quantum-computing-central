@@ -1,0 +1,133 @@
+---
+// The reader's own 2×2 table and where it sends the circle of real states. On the dashed circle, the total is 1.
+import { room } from '../../lib/room.ts';
+import { LABELS, START, STARTS, goals, goes, num, report, reports, total, word } from '../../lib/learn/gates.ts';
+const met = goals(START);
+const GOALS = ['Make a gate that sends 0 to 1', 'Make a gate that sends + to 0'];
+---
+<qce-make-gate class="tool">
+  <div class="cols">
+    <svg viewBox="-2.45 -2.45 4.9 4.9" role="img" aria-label="Where the table sends the circle of states. The list below gives the numbers.">
+      <path class="axis" d="M-2.2 0H2.2M0 -2.2V2.2" />
+      <circle class="unit" r="1" />
+      <path class="image" />
+      <g class="dots">{Array.from({ length: 24 }, () => <circle r="0.045" />)}</g>
+      <g class="named">{STARTS.map(() => <circle r="0.1" />)}</g>
+      <g class="names">{STARTS.map(() => <text />)}</g>
+      <text class="hint" x="2.2" y="-0.12" text-anchor="end">more 0</text>
+      <text class="hint" x="0.1" y="-2.2">more 1</text>
+    </svg>
+    <div class="side">
+      <table class="cells">
+        <caption class="label">Your table</caption>
+        <thead><tr><td></td><th scope="col">from 0</th><th scope="col">from 1</th></tr></thead>
+        <tbody>
+          {[0, 1].map((row) => (
+            <tr>
+              <th scope="row">to {row}</th>
+              {[0, 1].map((col) => (
+                <td><select aria-label={`to ${row} from ${col}`}>
+                  {LABELS.map((l, i) => <option value={i} selected={START[2 * row + col] === i}>{l}</option>)}
+                </select></td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <ul class="goals">
+        {GOALS.map((g, i) => <li data-met={String(met[i])}><span>{g}</span> <b>{met[i] ? 'done' : 'not yet'}</b></li>)}
+      </ul>
+    </div>
+  </div>
+  <table class="states">
+    <thead><tr><th scope="col">start</th><th scope="col">ends at (0, 1)</th><th scope="col">total</th></tr></thead>
+    <tbody>
+      {STARTS.map((s) => (
+        <tr data-word={word(total(START, s.state))}>
+          <th scope="row">{s.name}</th>
+          <td class="at">({goes(START, s.state).map(num).join(', ')})</td>
+          <td class="sum"><b>{num(total(START, s.state))}</b> <span>{word(total(START, s.state))}</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(START)}</p>
+</qce-make-gate>
+
+<script>
+  import { START, STARTS, VALUES, goals, goes, num, report, total, word, type Table } from '../../lib/learn/gates.ts';
+
+  class MakeGate extends HTMLElement {
+    connectedCallback() {
+      const selects = [...this.querySelectorAll('select')], words = this.querySelector('.tool-readout')!;
+      const image = this.querySelector('.image')!, dots = [...this.querySelectorAll('.dots circle')];
+      const named = [...this.querySelectorAll('.named circle')], names = [...this.querySelectorAll('.names text')];
+      const rows = [...this.querySelectorAll<HTMLElement>('.states tbody tr')], aims = [...this.querySelectorAll<HTMLElement>('.goals li')];
+      const at = (t: Table, deg: number) => { const [x, y] = goes(t, [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)]); return [x, -y] as const; };
+      const show = () => {
+        const t = selects.map((s) => +s.value) as unknown as Table;
+        image.setAttribute('d', 'M' + Array.from({ length: 73 }, (_, i) => at(t, i * 5).map((v) => v.toFixed(3)).join(' ')).join('L'));
+        dots.forEach((dot, i) => { const [x, y] = at(t, i * 15); dot.setAttribute('cx', String(x)); dot.setAttribute('cy', String(y)); });
+        // Names that would sit on each other share one label.
+        const groups: { x: number; y: number; name: string }[] = [];
+        STARTS.forEach((s, i) => {
+          const [x, up] = goes(t, s.state), y = -up;
+          named[i].setAttribute('cx', String(x)); named[i].setAttribute('cy', String(y));
+          const near = groups.find((g) => Math.hypot(g.x - x, g.y - y) < 0.45);
+          if (near) near.name += ` ${s.name}`; else groups.push({ x, y, name: s.name });
+          rows[i].dataset.word = word(total(t, s.state));
+          rows[i].querySelector('.at')!.textContent = `(${goes(t, s.state).map(num).join(', ')})`;
+          rows[i].querySelector('b')!.textContent = num(total(t, s.state));
+          rows[i].querySelector('span')!.textContent = word(total(t, s.state));
+        });
+        // A table that flattens the circle into a line: names go beside the line, not on it.
+        const [a, b, c, d] = t.map((i) => VALUES[i]), [dx, dy] = Math.hypot(a, c) >= Math.hypot(b, d) ? [a, -c] : [b, -d], long = Math.hypot(dx, dy);
+        const beside = long && Math.abs(a * d - b * c) < 1e-12 ? [-dy / long, dx / long].map((v) => (dx > 0 ? -v : v)) : null;
+        names.forEach((label, i) => {
+          const g = groups[i];
+          label.textContent = g?.name ?? '';
+          if (!g) return;
+          const r = Math.hypot(g.x, g.y), [ux, uy] = beside ?? (r > 0.05 ? [g.x / r, g.y / r] : [-0.7, 0.7]);
+          label.setAttribute('x', String(g.x + 0.3 * ux)); label.setAttribute('y', String(g.y + 0.3 * uy + 0.09));
+        });
+        const met = goals(t);
+        aims.forEach((aim, i) => { aim.dataset.met = String(met[i]); aim.querySelector('b')!.textContent = met[i] ? 'done' : 'not yet'; });
+        words.textContent = report(t);
+      };
+      selects.forEach((s) => s.addEventListener('change', show));
+      show();
+    }
+  }
+  if (!customElements.get('qce-make-gate')) customElements.define('qce-make-gate', MakeGate);
+</script>
+
+<style>
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-items: start }
+  svg { display: block; width: 100%; max-width: 20rem; margin-inline: auto }
+  .axis { stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke }
+  .unit { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke }
+  .image { fill: none; stroke: var(--signal); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke }
+  .dots, .named { fill: var(--signal) }
+  .names text { font: 600 0.28px var(--mono); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--plate); stroke-width: 0.08px }
+  .hint { font: 500 0.22px var(--sans); fill: var(--ink-2) }
+  .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-width: 0 }
+  table { border-collapse: collapse; margin-inline: auto; width: 100%; max-width: 24rem; table-layout: fixed; font-size: var(--text-s) }
+  th, td { padding: var(--s1) 2px; border: 0; text-align: center; font-weight: 500; color: var(--ink-2) }
+  caption { margin-bottom: var(--s1) }
+  .cells tr > :first-child { width: 22% }
+  select { width: 100%; min-width: 0; min-height: 2.75rem; padding: 0 .2rem; border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem var(--mono); text-align: center; cursor: pointer }
+  .goals { display: grid; gap: var(--s2); margin: 0; padding: 0; list-style: none; font-size: var(--text-s) }
+  .goals li { display: grid; grid-template-columns: minmax(0, 1fr) 5.5em; align-items: center; gap: var(--s2); margin: 0; padding: var(--s2); border: 1px solid var(--rule); border-radius: var(--r) }
+  .goals li[data-met="true"] { border: 2px solid var(--quantum) }
+  .goals b { text-align: right }
+  .states th, .states td { border-bottom: 1px solid var(--rule); color: var(--ink) }
+  .states thead th { color: var(--ink-2); font-size: var(--text-xs) }
+  .states tr > :first-child { width: 15% }
+  .states tr > :last-child { width: 29% }
+  .states .at { font-family: var(--mono); font-size: var(--text-xs) }
+  .states .sum b { font-family: var(--mono) }
+  .states .sum span { display: block; font-size: var(--text-xs); color: var(--ink-2) }
+  .states tr:not([data-word="stays 1"]) .sum span { color: var(--hot); font-weight: 600 }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s5) } }
+  @media (forced-colors: active) { .axis, .unit, .image { stroke: CanvasText } .dots, .named, .hint, .names text { fill: CanvasText } .names text { stroke: Canvas } select { border-color: CanvasText } }
+</style>

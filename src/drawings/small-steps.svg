@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path class="copper" d="M10 72C40 72 52 30 78 18"/><path class="copper" d="M70 18L78 18L74 25"/>
+<path class="teal" d="M90 72L96 64M96 72H104L110 64M110 72H118L124 64M124 72H132L138 64M138 72H150"/>
+<text x="34" y="30">no check</text><text x="120" y="30">checks</text>
+</svg>

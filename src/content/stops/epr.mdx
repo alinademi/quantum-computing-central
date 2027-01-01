@@ -1,27 +1,54 @@
 ---
 description: "Follow the 1935 EPR argument: linked particles far apart led Einstein, Podolsky and Rosen to call quantum theory incomplete."
-answer: "The EPR paradox is a 1935 argument by Einstein, Podolsky and Rosen that quantum theory is incomplete. For two ideally linked particles far apart, measuring one lets you predict the other's position, or its momentum, for sure; since the far particle is not disturbed, they argued, both values must be real, yet no quantum state gives both."
+answer: "The EPR paradox is a 1935 argument by Einstein, Podolsky and Rosen that quantum theory is incomplete. Take two ideally linked particles far apart. Measuring one lets you predict the other's position, or its momentum, for sure. The far particle is not disturbed, so, they argued, both values must be real. Yet no quantum state gives both."
+hook: "Measure one particle and you know what its far partner will answer. Was that answer there all along?"
 myth:
   claim: "Einstein, Podolsky and Rosen showed that quantum theory is wrong."
-  truth: "They did not dispute its predictions; their argument is built on them. They argued it is incomplete: by their test two values are real at once, yet no quantum state includes both."
+  truth: "They did not dispute what quantum theory predicts, and their argument is built on those predictions. What they argued is that the theory is incomplete: by their test two values are real at once, yet no quantum state includes both."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/epr.ts';
 import Lab from '../../components/stop/Lab.astro';
 import EprPairs from '../../components/tools/EprPairs.astro';
+import EprMomentum from '../../components/tools/EprMomentum.astro';
+import Idea from '../../components/stop/Idea.astro';
+import TwinPhotons from '../../drawings/twin-photons.svg';
+import TwoGloves from '../../drawings/two-gloves.svg';
+import SureAnswer from '../../drawings/sure-answer.svg';
+import HiddenCard from '../../drawings/hidden-card.svg';
 
 <Depth level="kid">
 
-Put a pair of gloves in two boxes and send them far apart. Open yours and find a left glove: you know the far one is right, without touching it.
+<Idea title="Two photons that matched in two ways" art={TwinPhotons}>
 
-Tiny particles can be paired like that. You can ask each one either of two questions: "up or down?" or "east or west?". Ask both the same question, and in the ideal case, with no errors, the answers always come out opposite. (Their 1935 paper asked a particle's position and momentum, which includes the direction of its motion. This up-or-down version, about a particle's spin, came later, from David Bohm in 1951.)
+In an experiment published in 2004, John Howell and colleagues shone a laser into a crystal, where single photons, particles of light, split into two. They measured where each photon of a pair started, and with a changed setup, which way it was heading. When one started in some spot, its partner started very close to it. When one veered one way, the partner veered the opposite way. The match was close, though not exact.
 
-In the lab, a quantum pair starts in one [entangled](/learn/entanglement/) state, the singlet. A pair with hidden answers starts with a card of set answers instead. "Up or down?" is called Z, and "east or west?" is called X. The lab writes the answers to X as up and down too: up is along the detector's arrow, here east. The numbers that set a state's odds are called [amplitudes](/learn/superposition/).
+</Idea>
 
-In 1935 Einstein, Podolsky and Rosen argued: if you can know the far answer for sure without touching that particle, it was real all along. They assumed your choice of question cannot change what is real at the far particle, so by their argument both answers are real at once. Yet quantum theory never gives a particle sure answers to both. So, they said, the theory leaves something out. One idea for the missing part, which their paper does not give: each particle carries hidden answers to both questions, called hidden variables.
+<Idea title="Opposite answers, a bit like gloves" art={TwoGloves}>
 
-The glove picture breaks here: a glove is left or right all along. Standard quantum theory does not give both answers definite values. Later [Bell tests](/learn/bell-test/), with other questions, showed that such hidden answers cannot explain all the results, if no signal can pass between the two sides and the questions are picked independently of the answers.
+Put a pair of gloves in two boxes and send them far apart. Open yours and find a left glove: you know the far one is right, without touching it. Tiny particles can be paired like that. You can ask each one either of two questions: "up or down?" or "east or west?". Ask both the same question, and in the ideal case, with no errors, the answers always come out opposite. This up-or-down version is about a particle's spin, and it came from David Bohm in 1951.
+
+</Idea>
+
+<Idea title="What Einstein and two colleagues argued" art={SureAnswer}>
+
+In 1935 Albert Einstein, Boris Podolsky and Nathan Rosen made an argument on paper. They asked about a particle's position, and its momentum, which includes which way it is heading. If you can know the far answer for sure without touching that particle, they said, it was real all along. They assumed your choice of question cannot change what is real at the far particle. So by their argument both answers are real at once.
+
+</Idea>
+
+<Idea title="Something seemed to be missing" art={HiddenCard}>
+
+Yet quantum theory never gives a particle sure answers to both. So, they said, the theory leaves something out. One idea for the missing part, which their paper does not give: each particle carries hidden answers to both questions, called hidden variables.
+
+</Idea>
+
+<Idea title="What later tests showed">
+
+A glove is left or right all along. Standard quantum theory does not give both answers definite values. With only these two questions, hidden answers can still give the same results. Later [Bell tests](/learn/bell-test/), with other questions, showed that such hidden answers cannot explain all the results, if no signal can pass between the two sides and the questions are picked independently of the answers.
+
+</Idea>
 
 </Depth>
 
@@ -63,7 +90,53 @@ EPR end with "We believe, however, that such a theory is possible", but propose 
 
 </Depth>
 
-<Lab title="Predict the far particle" intro="Pick what Alice and Bob each measure and send pairs: when does Alice's result tell her Bob's for sure? Then switch to hidden answers and compare the counts." model="Sampled from ideal model">
+<Lab title="Predict the far particle" model="Sampled from ideal model"
+  goal={'Find out when Alice\'s result tells you Bob\'s for sure.'}
+  start={'Make a guess, then choose "Z (upright)" under "Bob measures".'}
+  help={{
+    do: [
+      'Under "Bob measures", choose "Z (upright)", then press "Send 200 more pairs".',
+      'Give Alice and Bob different questions, send again and compare.',
+      'Choose "Hidden answers" and see whether the counts look different.',
+    ],
+    see: [
+      'Pairs fly apart, one particle to each side.',
+      'In the grid each dot is one pair, sorted by both results.',
+      'Up means along the detector\'s arrow.',
+    ],
+    learn: 'When one result lets you predict the other.',
+    signs: [
+      '"Up or down?" is called Z, and "east or west?" is called X. The lab writes the answers to X as up and down too: up is along the detector\'s arrow, here east.',
+      'A quantum pair starts in one [entangled](/learn/entanglement/) state, the singlet. A pair with hidden answers starts with a card of set answers instead, and Bob gets the opposite of Alice.',
+      'The numbers that set the odds of a state are called [amplitudes](/learn/superposition/). With more axes than these two, no such cards can match quantum theory at every angle, if no signal can pass between the two sides and the axes are picked independently of the cards: see the [Bell test](/learn/bell-test/).',
+    ],
+    answer: 'With the same question on both sides, Alice\'s result gives Bob\'s for sure: it is the opposite. With different questions his result is up or down with equal chance. With only Z and X, hidden answers give the same chances as quantum theory.',
+    model: 'This is Bohm\'s spin version of EPR, with ideal parts. The picture is not to scale. Each quantum result is drawn at random with the Born rule. The hidden cards are a model for comparison, also drawn at random.',
+  }}>
   <Guess {...guess} />
   <EprPairs />
+</Lab>
+
+<Lab title="Ask the 1935 questions with photons" model="Sampled from ideal model" notShown="The raw counts of the experiment. The dots are drawn anew from its two widths, as bell curves." source="https://arxiv.org/pdf/quant-ph/0309122v1#page=3"
+  goal={'See how well you can guess Bob\'s photon, and whether one pair can give you both answers.'}
+  start={'Press "Alice measures position".'}
+  help={{
+    do: [
+      'Press "Alice measures position", then "Alice measures momentum".',
+      'Press "Slit at Bob, then momentum" to find where his photon is first.',
+    ],
+    see: [
+      'A miss is how far Bob\'s result falls from the guess.',
+      'The guess: his position is Alice\'s, and his momentum is minus hers.',
+      'Shaded: up to 18.5 ħ per mm from the guess.',
+    ],
+    learn: 'How good the two guesses are.',
+    signs: [
+      'Position and momentum are the sideways ones, across the beam. ħ per mm is a unit of momentum.',
+      'A photon whose place is known to 0.027 mm has a momentum spread of at least 18.5 ħ per mm, the shaded part.',
+    ],
+    answer: 'Each guess is sharp: a typical miss of 0.027 mm in position, or 3.7 ħ per mm in momentum. But each pair answers only one question. After a slit at Bob finds where his photon is, Alice\'s momentum no longer gives a sharp guess.',
+    model: 'The 1935 paper was about position and momentum. Each press sends 20 new pairs. The widths of the dots come from the data source, Howell and others, page 3, an experiment with photon pairs. The slit row uses the smallest momentum spread that the slit allows.',
+  }}>
+  <EprMomentum />
 </Lab>

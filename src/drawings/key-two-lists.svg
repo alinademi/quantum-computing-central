@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle class="teal fill" cx="24" cy="28" r="9"/><circle class="teal" cx="52" cy="28" r="9"/><circle class="teal fill" cx="80" cy="28" r="9"/><circle class="teal fill" cx="108" cy="28" r="9"/><circle class="teal" cx="136" cy="28" r="9"/>
+<circle class="teal fill" cx="24" cy="62" r="9"/><circle class="teal" cx="52" cy="62" r="9"/><circle class="teal fill" cx="80" cy="62" r="9"/><circle class="teal" cx="108" cy="62" r="9"/><circle class="teal" cx="136" cy="62" r="9"/>
+<rect class="copper" x="93" y="12" width="30" height="66" rx="8"/>
+</svg>

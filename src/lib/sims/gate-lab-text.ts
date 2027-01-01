@@ -44,3 +44,6 @@ export const modelNote = (steps: Step[]) => ['This is an ideal mathematical mode
   'Each shot uses a freshly prepared copy.',
   steps.some(s=>s.condition) ? 'Conditional steps count only runs with the stated earlier result.' : '',
   'Change a setting or step to clear old counts.'].filter(Boolean).join(' ');
+
+/** A row whose name is a formula, such as "Unitary check, largest entry of U†U − I": a lab with help shows it from Core on. */
+export const signs = (label: string): boolean => /[†⟩]/.test(label);

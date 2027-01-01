@@ -263,8 +263,8 @@ test('same axis: "every time" is said only when no pair had equal results', () =
 
 // Given a new setting, then the line that stands while its pairs fly states that setting's own odds.
 test('the waiting line states the chance for its setting', () => {
-  assert.equal(e.intro('quantum', 'Z', 'Z'), 'Each pair starts in the singlet state. Alice measures Z and Bob measures Z. Quantum theory says their results are opposite 100% of the time.');
-  assert.match(e.intro('hidden', 'Z', 'X'), /^Each pair starts with a random card of set answers, Bob's the opposite of Alice's\. .* opposite 50% of the time\.$/);
+  assert.match(e.report('quantum', 'Z', 'Z', [0, 0, 0, 0]), /^Quantum theory: each pair started in the singlet state\. Alice measured Z, Bob measured Z, 0 pairs: opposite results 0 times \(none yet\), the same 0 times\. Theory: 100% opposite\./);
+  assert.match(e.report('hidden', 'Z', 'X', [0, 0, 0, 0]), /^Hidden answers: each pair started with a random card of set answers for Z and X, Bob's the opposite of Alice's\. .* Model: 50% opposite\./);
 });
 
 test('Given no pair has arrived yet, then the report has its whole shape and claims nothing from no pairs', () => {

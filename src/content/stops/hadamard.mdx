@@ -1,25 +1,52 @@
 ---
 description: "What does the Hadamard gate do? It turns |0⟩ into |+⟩ and back, and swaps the Z and X bases. Try it on a qubit and measure the result."
-answer: "The Hadamard gate (H) is a one-qubit gate that turns |0⟩ into |+⟩ and |1⟩ into |−⟩, and turns them back. It swaps the Z basis (0 or 1) with the X basis (+ or −), so a Z measurement after H gives the odds an X measurement would have given before it."
+answer: "The Hadamard gate, H, is a gate for one qubit. A qubit that is sure to read 0 or 1 comes out of it reading 0 or 1 with equal chance, and a second H brings the old qubit back. H swaps the question 0 or 1 with the question plus or minus."
+hook: "A sure 0 goes into a gate and comes out as half 0, half 1. Is the sure 0 lost?"
 myth:
-  claim: "A Hadamard gate just makes a qubit random, like a coin flip."
-  truth: "A gate is reversible. Started as 0, one H gives equal amplitudes for 0 and 1, so a measurement gives either with equal chance, but applying a second H without measuring in between gives 0 every time. Two independent fair coin flips do not have this property."
+  claim: "A Hadamard gate just tosses a coin."
+  truth: "Start a qubit at 0, use H once and measure: you get 0 or 1, half and half. Now start again and use H twice before you measure: you get 0 every time. Toss a coin twice and it is still half and half."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import HadamardMirror from '../../components/tools/HadamardMirror.astro';
+import HadamardPaths from '../../components/tools/HadamardPaths.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import TwoAsks from '../../drawings/two-asks.svg';
+import SlantedMirror from '../../drawings/slanted-mirror.svg';
 import { guess } from '../../lib/sims/hadamard.ts';
 
 <Depth level="kid">
 
-Picture a qubit as an arrow. Up means |0⟩, down means |1⟩, right means |+⟩ and left means |−⟩. A qubit that started as 0 points up.
+<Idea title="An arrow you can ask two questions" art={TwoAsks}>
 
-You can ask an arrow two questions: "up or down?" and "left or right?". The up arrow answers "up" every time. Asked "left or right?", it gives either answer with equal chance.
+Draw a qubit as an arrow on a clock face. It points up for 0 and down for 1. It points right for plus and left for minus. You can ask it "up or down?" or "left or right?". An arrow that points up always says up. Ask it "left or right?" and you get either one, half and half.
 
-For arrows in this flat circle, a Hadamard gate (H) flips the arrow over a diagonal mirror. In the full three-dimensional picture it is a half turn about that diagonal. Up goes to right, down goes to left, and the other way back. So the qubit that started as 0 now answers "right" every time, and "up or down?" gives either answer with equal chance. H swaps the two questions. (The lab calls "up or down?" the Z measurement and "left or right?" the X measurement. This flat drawing looks at the arrow from the side. The lessons on [bases](/learn/bases/) and [Pauli gates](/learn/pauli/) draw the whole ball: there |+⟩ is in front and |−⟩ at the back.) Flip again without measuring in between and the arrow points up once more. In the lab, each fresh copy that is measured is called a [shot](/learn/shots/).
+</Idea>
 
-The picture breaks here: the arrow need not be a direction in the space around you. It draws two [amplitudes](/learn/superposition/), and H adds and subtracts them. Amplitudes can cancel, which an arrow cannot show.
+<Idea title="The Hadamard gate works like a slanted mirror" art={SlantedMirror}>
+
+The Hadamard gate, H for short, flips this flat circle over a slanted mirror. Up goes to right and right goes to up. Down goes to left and left goes to down. In the full picture, which is a ball, H is a half turn around that slanted line. On that ball, plus is in front and minus is at the back. This flat drawing looks at the ball from the side.
+
+</Idea>
+
+<Idea title="H swaps the two questions">
+
+Take the arrow that points up and use H. Now it points right. "Left or right?" gives right every time, and "up or down?" is half and half. The sure question and the open question have changed places.
+
+</Idea>
+
+<Idea title="Use H twice and you are back">
+
+Use H a second time, with no measurement in between, and the arrow points up again. So the sure answer was kept all along.
+
+</Idea>
+
+<Idea title="The arrow stands for two numbers">
+
+They are called [amplitudes](/learn/superposition/), and H adds and subtracts them. The arrow need not be a direction in your room. Amplitudes can cancel each other out, and one arrow cannot show that happening.
+
+</Idea>
 
 </Depth>
 
@@ -57,7 +84,52 @@ On the [Bloch sphere](/learn/bloch/), H sends $(x, y, z)$ to $(z, -y, x)$, becau
 
 </Depth>
 
-<Lab title="Turn a qubit with H" intro="Pick a start state, then compare the Z and X piles before and after one Hadamard gate, and look for the swap." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Turn a qubit with H" model={["Exact simulation", "Sampled from ideal model"]}
+  goal={'Find out what one H does to the two questions you can ask a qubit.'}
+  start={'Make a guess, then press "New batch of shots".'}
+  help={{
+    do: [
+      'Press a start state, such as "|+⟩", or move "Start state: angle on the circle".',
+      'Compare the two piles before the gate with the two after it.',
+      'Press "New batch of shots" to measure fresh copies again.',
+    ],
+    see: [
+      'Circle: the ring is the start, the solid dot is after one H, and the small dot is after two.',
+      'Piles: left dots gave the first answer, right dots the second. The dashed line is what to expect.',
+    ],
+    learn: 'How one H changes what the two measurements give.',
+    signs: [
+      '|0⟩ is a [ket](/learn/dirac-notation/), a way to write a state. On the circle, |0⟩ is up, |1⟩ down, |+⟩ right and |−⟩ left.',
+      'Z is the question 0 or 1, and X is the question + or −. One fresh copy that is measured is a [shot](/learn/shots/).',
+      'The circle is a slice of the [Bloch sphere](/learn/bloch/), seen from the side. The lessons on [bases](/learn/bases/) and [Pauli gates](/learn/pauli/) draw the whole ball: there |+⟩ is in front and |−⟩ at the back.',
+    ],
+    model: 'The circle is a picture of the qubit, not something you can measure. The higher a point, the likelier a 0 in a Z measurement. The further right, the likelier a + in an X measurement. This tool reaches only states with real amplitudes, which sit on this circle. H works on every state: it sends the Bloch point (x, y, z) to (z, −y, x), which on this circle is a flip across the mirror line. Each dot is a simulated measurement on one fresh ideal qubit, with Born rule odds. The percentages and amplitudes shown are rounded. Each copy keeps its own random draw, so a dot changes sides only when the odds pass it. Each pile is its own batch of fresh copies, so two piles with the same odds can still differ in their counts.',
+    answer: 'H flips the circle over the mirror line, so the chances of the two measurements change places. A state that lies on the mirror line stays as it is.',
+  }}>
   <Guess {...guess} />
   <HadamardMirror />
+</Lab>
+
+<Lab title="Cancel the paths" model="Math calculation" notShown="More than two H gates, and signs that are not plus or minus."
+  goal={'A qubit starts as 0 and goes through H twice. Cross out the two paths that undo each other.'}
+  start={'Tap a path that says "ends 1".'}
+  help={{
+    do: [
+      'Tap two paths with the same end and opposite signs.',
+      'Press "Z" under "Between the two H gates". Tap a pair again, or press "Show me".',
+      'Press "A look" and try once more.',
+    ],
+    see: [
+      'Each H splits a path into 0 and 1. Only a step from 1 to 1 flips the sign (−).',
+      'Each path is worth +½ or −½. Add the paths with the same end, then square: that is the chance.',
+      'After a look, square each path on its own, then add.',
+    ],
+    learn: 'How a qubit that went through H twice ends up where it does.',
+    signs: [
+      'H is the Hadamard gate. Z is the [Z gate](/learn/pauli/), which flips the sign of a path that stands at 1.',
+      '"A look" means a measurement between the two gates. The number a path carries is part of an [amplitude](/learn/superposition/).',
+    ],
+    answer: 'With nothing between the gates, the two paths to 1 cancel and you always get 0. With Z, the paths to 0 cancel and you always get 1. After a look nothing cancels: 0 and 1 are half and half.',
+  }}>
+  <HadamardPaths />
 </Lab>

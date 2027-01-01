@@ -1,31 +1,60 @@
 ---
 description: "Grow a shared secret key with qubits in two bases. With ideal devices, a spy who learns from the qubits has some chance of causing errors."
 answer: "BB84 lets two people grow a shared secret key. One sends qubits in two bases, the other measures each in a randomly picked one of the two, and they keep the bits where the bases match. With ideal devices, a spy who learns anything about what was sent from the qubits themselves must have some chance of causing errors, which comparing a sample of bits can show. It needs an authenticated classical channel, usually set up with a short shared secret."
+hook: "Alice and Bob need a secret key, and a spy is listening. How do they make one?"
 myth:
   claim: "A spy on a BB84 line is always caught."
-  truth: "Errors come only by chance. A weak spy may leave none in the compared bits, and noise causes errors too. So Alice and Bob do not just ask whether an error showed up. They estimate the error rate, stop if it is too high, and otherwise shorten the key to remove what a spy may know."
+  truth: "Errors come by chance, so a weak spy may leave none in the bits that Alice and Bob compare. Noise causes errors too. Alice and Bob estimate the error rate and stop if it is too high. If it is low enough, they make the key shorter to remove what a spy may know."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Idea from '../../components/stop/Idea.astro';
+import TwoWays from '../../drawings/two-ways.svg';
+import KeepMatching from '../../drawings/keep-matching.svg';
+import CompareBits from '../../drawings/compare-bits.svg';
+import SecretGrows from '../../drawings/secret-grows.svg';
 import Guess from '../../components/stop/Guess.astro';
 import CalcLab from '../../components/tools/CalcLab.astro';
+import WhenToSpeak from '../../components/tools/WhenToSpeak.astro';
 import { mathLab, guess } from '../../lib/sims/bb84.ts';
 
 <Depth level="kid">
 
-Alice and Bob want a shared secret: a row of 0s and 1s that only they know. Later they can use it to hide messages.
+<Idea title="Alice writes each bit in one of two ways" art={TwoWays}>
 
-Alice sends Bob quantum bits, one at a time. She writes each bit in one of two ways, straight or slanted, and picks the way at random. Bob does not know which she picked. For each quantum bit he picks a way of reading at random. If he reads the same way she wrote, he gets her bit. If not, he gets a coin flip.
+Alice and Bob want a row of 0s and 1s that only they know. Later they use it to hide their messages.
 
-Afterwards they tell each other, over an ordinary line, which ways they used, but not the bits. They keep only the bits where the two ways match. That is about half.
+Alice sends quantum bits, called [qubits](/learn/qubit/), one at a time. She writes each bit straight or slanted, and she picks the way at random.
 
-A spy on the line does not know the ways either. With perfect equipment, if she learns something from the quantum bits, she has a chance of changing some. So Alice and Bob say a few of their kept bits out loud, check that they agree, and throw those away. If too many differ, they drop everything.
+</Idea>
 
-The writing picture breaks in two places. You can look at real writing without changing it, but looking at a quantum bit can change it. And the spy is not always caught: a spy who looks only a little may leave no mistake in the few bits they check.
+<Idea title="Bob picks a way to read it">
 
-Alice and Bob must also be sure that the ordinary line really joins the two of them. Usually they start with a short secret for that. So this trick makes a short secret grow. It does not make one from nothing.
+Bob does not know which way Alice picked, so he picks one at random too. If he picks the same way, he reads her bit. If he picks the other way, he gets 0 or 1 by chance, like a coin flip.
 
-The lab calls straight and slanted the 0/1 and +/− [bases](/learn/bases/). A [CNOT](/learn/cnot/) is a gate that can copy a 0 or a 1 onto a second qubit.
+</Idea>
+
+<Idea title="They keep the bits where both picked the same way" art={KeepMatching}>
+
+When Bob has measured all the bits, they talk over an ordinary line. They tell each other which way they used for each bit, but not the bit itself. Then they throw away every bit where the ways are different. About half of the bits are left.
+
+</Idea>
+
+<Idea title="How they notice a spy" art={CompareBits}>
+
+The spy does not know the ways either. You can read a note on paper and it stays the same, but reading a quantum bit can change it. With perfect equipment, a spy who learns something from the quantum bits has a chance of changing some of them.
+
+So Alice and Bob read a few of their kept bits out loud and compare. They throw those few away after that. If too many are different, they drop everything.
+
+This does not catch every spy. One who looks only a little may leave no mistake in the few bits they compare.
+
+</Idea>
+
+<Idea title="They need a short secret to start" art={SecretGrows}>
+
+Alice and Bob must also be sure that the ordinary line really joins the two of them. For that they usually use a short secret they already share. BB84 makes this short secret grow into a longer one. It cannot make a secret from nothing.
+
+</Idea>
 
 </Depth>
 
@@ -67,7 +96,51 @@ Alice sends $|0\rangle$, $|1\rangle$, $|{+}\rangle$ or $|{-}\rangle$, each with 
 
 </Depth>
 
-<Lab title="Grow a key, with or without a spy" intro="Choose Alice's bits, both lists of bases, how much the spy copies and how many bits are compared. See which bits are kept, which may be wrong, and how often the spy stays unseen." model="Exact simulation" notShown="Photon loss, noise, real light sources and detectors, error correction, privacy amplification, authentication, attacks on many qubits together and sampled measurement shots.">
+<Lab title="When may Alice speak?" model={["Sampled from ideal model", "Classical demo"]} notShown="Photons read in different bases, noise, and other spies, such as one who copies weakly."
+  goal={'Alice must say her bases, and the spy hears them too. Find the moment that stops even a spy who can wait.'}
+  start={'Press "Before the spy has them".'}
+  help={{
+    do: [
+      'Press each of the three moments, and read the rows of Alice, the spy and Bob.',
+      'Press "Let the spy wait" and try all three moments. Now she can keep the photons and measure later, but only until Bob must get them.',
+    ],
+    see: [
+      'Each press sends 10 new photons that Alice and Bob keep.',
+      'A number in the spy\'s row is a bit she is sure of once the bases are out. A ? is a bit she is not sure of.',
+      'A framed bit in Bob\'s row is an error.',
+    ],
+    wrong: 'The spy is sure of all 10 bits and Bob has no error. Nobody can notice her, so try another moment.',
+    learn: 'When it is safe for Alice to say her bases.',
+    signs: [
+      'A basis is a way to write or read a bit, straight or slanted. "Bases" is the word for more than one.',
+    ],
+    answer: 'Alice says her bases after Bob has measured. Now even a spy who can wait has to guess every basis. She gets about half of them right, and each wrong guess can give Bob an error.',
+    model: 'The devices are ideal. You see only the photons that Bob reads the same way Alice wrote them. The lab shows one simple spy, and other spies can do other things.',
+  }}>
+  <WhenToSpeak />
+</Lab>
+
+<Lab title="Grow a key, with or without a spy" model="Exact simulation" notShown="Photon loss, noise, real light sources and detectors, error correction, privacy amplification, authentication, attacks on many qubits together and sampled measurement shots."
+  goal={'Find out which of the kept bits can be wrong, and how often nobody notices the spy.'}
+  start={'Make a guess, then change "What the spy does to every qubit".'}
+  help={{
+    do: [
+      'Open "What the spy does to every qubit", pick a copy, and press "Calculate".',
+      'Pick a stronger copy and calculate again. Compare the average chance that a kept bit is wrong.',
+      'Change "Alice’s bases", "Bob’s bases" or "Kept bits compared in a long run", and calculate once more.',
+    ],
+    see: [
+      'Alice and Bob keep a position when their two bases there are the same.',
+      'A ? in Bob\'s kept bits is a bit that may be wrong.',
+      'The percentages are ideal chances. Nothing is drawn at random here.',
+    ],
+    learn: 'How much a spy can learn, and how often she causes errors.',
+    signs: [
+      'Straight and slanted are called the 0/1 and +/− [bases](/learn/bases/).',
+      'A [CNOT](/learn/cnot/) is a gate that can copy a 0 or a 1 onto a second qubit.',
+    ],
+    answer: 'A stronger copy tells the spy more, and a kept bit is wrong more often. A weak copy is hard to notice: 20 compared bits show no error about two times out of three.',
+  }}>
   <Guess {...guess} />
   <CalcLab id="bb84" lab={mathLab} />
 </Lab>

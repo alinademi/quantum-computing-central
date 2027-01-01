@@ -1,0 +1,109 @@
+---
+// Turn one onto the other: both arrows of state A turn together. Can they be laid on the arrows of state B?
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { PAIRS, STEP, report, reports } from '../../lib/learn/phase.ts';
+const id = stableId('to-', Astro.url.pathname);
+// The ring is size 1; every arrow here has size 1/√2. Right is +1, up is +i.
+const R = 62, len = R / Math.SQRT2, Y = 82;
+const clocks = [0, 1].map((i) => ({ i, x: 80 + 160 * i }));
+const tip = (x: number, deg: number) => ({ x2: x + len * Math.cos((deg * Math.PI) / 180), y2: Y - len * Math.sin((deg * Math.PI) / 180) });
+---
+<qce-turn-onto class="tool">
+  <div class="pick">
+    <span class="label" id={`${id}-p`}>Pair of states</span>
+    <div class="presets" role="group" aria-labelledby={`${id}-p`}>
+      {PAIRS.map((_, i) => <button type="button" data-pair={i} aria-pressed={i === 0 ? 'true' : 'false'}>{i + 1}</button>)}
+    </div>
+  </div>
+  <svg viewBox="0 0 320 190" aria-hidden="true">
+    {clocks.map(({ i, x }) => <g>
+      <circle class="ring" cx={x} cy={Y} r={R} />
+      <line class="b" data-b={i} x1={x} y1={Y} {...tip(x, PAIRS[0].b[i])} />
+      <line class="a" data-a={i} x1={x} y1={Y} {...tip(x, PAIRS[0].a[i])} />
+      <circle class="hub" cx={x} cy={Y} r="3" />
+      <text x={x} y="163">arrow of {i}</text>
+      <text class="fit" data-fit={i} x={x} y="180">not on B</text>
+    </g>)}
+  </svg>
+  <p class="kets">
+    <span><i class="ka" aria-hidden="true"></i>A<span class="from-core"> = <code data-ket="a">{PAIRS[0].aKet}</code></span></span>
+    <span><i class="kb" aria-hidden="true"></i>B<span class="from-core"> = <code data-ket="b">{PAIRS[0].bKet}</code></span></span>
+  </p>
+  <div class="slider">
+    <div class="row"><label for={`${id}-g`}>Turn both arrows of A</label><output for={`${id}-g`}>0°</output></div>
+    <input id={`${id}-g`} type="range" min="0" max={360 - STEP} step={STEP} value="0" aria-valuetext="0 degrees" />
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(0, 0)}</p>
+</qce-turn-onto>
+
+<script>
+  import { PAIRS, matches, report } from '../../lib/learn/phase.ts';
+  import { quiet } from '../../lib/quiet.ts';
+
+  const Y = 82, len = 62 / Math.SQRT2;
+
+  class TurnOnto extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-pair]')];
+      const slider = $<HTMLInputElement>('input'), words = $('.tool-readout');
+      let pair = 0;
+      const draw = () => {
+        const g = +slider.value, p = PAIRS[pair], fit = matches(p, g);
+        $('output').textContent = `${g}°`;
+        slider.setAttribute('aria-valuetext', `${g} degrees`);
+        for (const i of [0, 1]) {
+          for (const [key, deg] of [['a', p.a[i] + g], ['b', p.b[i]]] as const) {
+            const line = $(`[data-${key}="${i}"]`), t = (deg * Math.PI) / 180;
+            line.setAttribute('x2', String(80 + 160 * i + len * Math.cos(t)));
+            line.setAttribute('y2', String(Y - len * Math.sin(t)));
+          }
+          const word = $(`[data-fit="${i}"]`);
+          word.textContent = fit[i] ? 'A lies on B' : 'not on B';
+          word.classList.toggle('on', fit[i]);
+        }
+        $('[data-ket="a"]').textContent = p.aKet;
+        $('[data-ket="b"]').textContent = p.bKet;
+        words.textContent = report(pair, g);
+      };
+      buttons.forEach((b, i) => b.addEventListener('click', () => {
+        pair = i;
+        slider.value = '0';
+        buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        draw();
+      }));
+      quiet(slider, words);
+      slider.addEventListener('input', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('qce-turn-onto')) customElements.define('qce-turn-onto', TurnOnto);
+</script>
+
+<style>
+  svg { width: 100%; max-width: 28rem; height: auto; justify-self: center; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r) }
+  .ring { fill: none; stroke: var(--rule); stroke-width: 1.5 }
+  .hub { fill: var(--ink) }
+  .b { stroke: var(--quantum); stroke-width: 9; stroke-linecap: round; opacity: .45 }
+  .a { stroke: var(--signal); stroke-width: 3; stroke-linecap: round }
+  text { fill: var(--ink-2); font: 500 13px var(--sans); text-anchor: middle }
+  .fit.on { fill: var(--ink); font-weight: 700 }
+  .pick { display: grid; gap: var(--s2); justify-items: center }
+  .presets { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) }
+  .presets button { min-width: 3.25rem; min-height: 2.75rem; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem var(--mono); cursor: pointer }
+  .presets button:hover { border-color: var(--ink) }
+  .presets button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+  .kets { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s1) var(--s4); min-width: 0 }
+  .kets > span { display: flex; align-items: center; gap: var(--s1); min-width: 0 }
+  .kets code { overflow-wrap: anywhere; min-width: 0 }
+  .ka, .kb { width: 1rem; border-radius: 2px }
+  .ka { height: 3px; background: var(--signal) }
+  .kb { height: 9px; background: var(--quantum); opacity: .45 }
+  .slider { display: grid; gap: var(--s1); min-width: 0; width: 100%; max-width: 28rem; justify-self: center }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s2) }
+  @media (forced-colors: active) {
+    .ring, .a, .b { stroke: CanvasText }
+    .ka, .kb { forced-color-adjust: none; background: CanvasText }
+  }
+</style>

@@ -1,0 +1,113 @@
+---
+// A crate of bombs, live or dud. The reader sends one photon at a time and proves what they can, then opens the crate.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { pct } from '../../lib/draw.ts';
+import { BOMBS, SHARES, reports, startText } from '../../lib/learn/bomb-tester.ts';
+const id = stableId('bk-', Astro.url.pathname);
+---
+<qce-bomb-crate class="tool">
+  <div class="shares">
+    <span class="label" id={`${id}-s`}>Chance that a photon sets a live bomb off</span>
+    <div class="presets" role="group" aria-labelledby={`${id}-s`}>
+      {SHARES.map((r, i) => <button type="button" data-share={r} aria-pressed={i === 0 ? "true" : "false"}>{pct(r)}</button>)}
+    </div>
+  </div>
+  <div class="crate" role="group" aria-label="The crate: press a bomb to send one photon">
+    {Array.from({ length: BOMBS }, (_, i) => (
+      <button type="button" data-bomb={i} data-state="whole" aria-label={`Bomb ${i + 1}: ${pct(0.5)} likely live`}>
+        <svg viewBox="0 0 40 44" aria-hidden="true">
+          <clipPath id={`${id}-${i}`}><circle cx="18" cy="27" r="14" /></clipPath>
+          <rect class="fill" x="4" y="27" width="28" height="14" clip-path={`url(#${id}-${i})`} />
+          <circle class="body" cx="18" cy="27" r="14" />
+          <path class="fuse" d="M27 16l4-5q3-4 6-1" />
+          <path class="burst" d="M20 3l4 12 11-6-6 11 10 5-11 3 5 12-11-7-5 11-3-12-12 4 8-10-7-9 12 3z" />
+        </svg>
+        <span data-word>{pct(0.5)}</span>
+      </button>
+    ))}
+  </div>
+  <p class="go"><button type="button" class="btn btn-sm" data-open data-wide={'Open the crate\nTake a new crate'}>Open the crate</button></p>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{startText}</p>
+</qce-bomb-crate>
+
+<script>
+  import { SHARES, chance, clickText, crate, openText, send, startText, tally, type Crate } from '../../lib/learn/bomb-tester.ts';
+  import { pct } from '../../lib/draw.ts';
+
+  class BombCrate extends HTMLElement {
+    connectedCallback() {
+      const bombs = [...this.querySelectorAll<HTMLButtonElement>('[data-bomb]')], shares = [...this.querySelectorAll<HTMLButtonElement>('[data-share]')];
+      const open = this.querySelector<HTMLButtonElement>('[data-open]')!, words = this.querySelector('.tool-readout')!;
+      let r: number = SHARES[0], number = 1, box: Crate = crate(number), opened = false;
+      const tried = new Set<number>();
+      const draw = () => bombs.forEach((button, i) => {
+        const b = box.bombs[i], p = chance(b, r);
+        const state = b.end === 'boom' ? 'boom' : b.end === 'dark' ? 'proven' : opened ? (b.live ? 'live' : 'dud') : 'whole';
+        const word = { boom: 'boom', proven: 'live ✓', live: 'live', dud: 'dud', whole: pct(p) }[state];
+        button.dataset.state = state;
+        button.setAttribute('aria-disabled', String(opened || !!b.end));
+        button.querySelector('[data-word]')!.textContent = word;
+        // The bomb fills from below with the chance that it is live.
+        const h = 28 * (state === 'dud' ? 0 : state === 'whole' ? p : 1);
+        const fill = button.querySelector('.fill')!;
+        fill.setAttribute('y', String(41 - h));
+        fill.setAttribute('height', String(h));
+        button.setAttribute('aria-label', `Bomb ${i + 1}: ${{ boom: 'blown up', proven: 'proven live and whole', live: `was live, ${pct(p)} likely by its clicks`, dud: 'was a dud', whole: `${word} likely live` }[state]}`);
+      });
+      const fresh = () => {
+        box = crate(++number); opened = false;
+        open.textContent = 'Open the crate';
+        words.textContent = startText;
+        draw();
+      };
+      bombs.forEach((button, i) => button.addEventListener('click', () => {
+        if (opened) return;
+        const click = send(box, i, r);
+        if (!click) return;
+        words.textContent = clickText(click, i, chance(box.bombs[i], r));
+        draw();
+      }));
+      shares.forEach((button) => button.addEventListener('click', () => {
+        if (+button.dataset.share! === r) return;
+        r = +button.dataset.share!;
+        shares.forEach((o) => o.setAttribute('aria-pressed', String(o === button)));
+        fresh();
+      }));
+      open.addEventListener('click', () => {
+        if (opened) return fresh();
+        opened = true;
+        open.textContent = 'Take a new crate';
+        if (tally(box).sent) tried.add(r);
+        words.textContent = openText(box, r, tried.size > 1);
+        draw();
+      });
+    }
+  }
+  if (!customElements.get('qce-bomb-crate')) customElements.define('qce-bomb-crate', BombCrate);
+</script>
+
+<style>
+  .shares { display: grid; gap: var(--s2); justify-items: center; text-align: center }
+  .presets { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) }
+  .presets button { min-width: 3.5rem; min-height: 2.75rem; padding: 0 var(--s2); border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem var(--mono); cursor: pointer }
+  .presets button:hover { border-color: var(--ink) }
+  .presets button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+  .crate { display: grid; grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr)); gap: var(--s2); width: 100%; max-width: 30rem; margin-inline: auto; padding: var(--s2); border: 2px solid var(--rule); border-radius: var(--r); background: var(--plate) }
+  .crate button { display: grid; justify-items: center; gap: var(--s1); min-width: 0; padding: var(--s2) 0; border: 2px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 var(--text-s)/1.3 var(--mono); cursor: pointer }
+  .crate button:hover { border-color: var(--ink) }
+  .crate button[aria-disabled="true"] { cursor: default }
+  .crate button[data-state="proven"] { border-color: var(--quantum); font-weight: 700 }
+  .crate button[data-state="boom"] { border-style: dashed; border-color: var(--hot) }
+  .crate svg { width: 2.75rem; overflow: visible }
+  .fill { fill: var(--signal) }
+  [data-state="proven"] .fill { fill: var(--quantum) }
+  .body { fill: none; stroke: var(--ink); stroke-width: 1.5 }
+  .fuse { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round }
+  [data-state="dud"] :is(.body, .fuse) { stroke: var(--ink-2); stroke-dasharray: 3 3 }
+  .burst { display: none; fill: var(--hot) }
+  [data-state="boom"] :is(.fill, .body, .fuse) { display: none }
+  [data-state="boom"] .burst { display: inline }
+  .go { display: flex; justify-content: center; margin: 0 }
+  @media (forced-colors: active) { .body, .fuse, [data-state="dud"] :is(.body, .fuse) { stroke: CanvasText } .fill, .burst, [data-state="proven"] .fill { fill: CanvasText } }
+</style>

@@ -7,7 +7,7 @@ import { wordDocs } from '../lib/words.ts';
 import { listed, loadWords } from '../lib/word-pages.ts';
 import { siteFaq } from '../lib/faq.ts';
 import { events } from '../lib/timeline.ts';
-import { headerLinks } from '../components/site/nav.ts';
+import { sitePages } from '../components/site/nav.ts';
 import { buildIndex, plainText, type Doc } from '../lib/search.ts';
 import type { PathDoc, TopicDoc } from '../lib/search-paths.ts';
 
@@ -32,8 +32,8 @@ export const GET: APIRoute = async () => {
     '/faq/': siteFaq.map((i) => `${i.q} ${i.a}`).join(' '),
     '/tools/': 'Four views of a state: words, ket, density matrix and circuit. Gate golf: reach a target state with the fewest gates.',
   };
-  // The pages the header links to (the footer links some of them), but not the search page itself or the start lesson (it is listed as a lesson).
-  const site: Doc[] = headerLinks.filter((n) => !n.start && n.href !== '/search/').map((n) => ({ url: n.href, title: n.label, kind: 'page', text: pageText[n.href] }));
+  // The site's pages, but not the search page itself or the start lesson (it is listed as a lesson).
+  const site: Doc[] = sitePages.filter((n) => !n.start && n.href !== '/search/').map((n) => ({ url: n.href, title: n.label, kind: 'page', text: pageText[n.href] }));
 
   const blog: Doc[] = posts.map((p) => ({ url: `/blog/${p.id}/`, title: p.data.title, kind: 'blog', id: p.id, text: `${p.data.description} ${plainText(p.body!)}` }));
 

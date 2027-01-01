@@ -8,6 +8,8 @@ const stops = defineCollection({
   schema: z.object({
     description: z.string().max(160),
     answer: z.string(),
+    // One or two sentences that open with a question: the lesson top shows it at Overview instead of `answer`.
+    hook: z.string().optional(),
     myth: z.object({ claim: z.string(), truth: z.string() }),
   }),
 });

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle cx="80" cy="45" r="36"/>
+<path class="quiet" d="M80 45V9M80 45L111 63M80 45L49 63"/>
+<circle class="copper fill" cx="80" cy="17" r="6"/><circle class="teal" cx="106" cy="33" r="8"/>
+<text x="30" y="22">cup</text><text x="138" y="22">spot</text>
+<path class="quiet" d="M41 20L72 17M126 22L115 29"/>
+</svg>

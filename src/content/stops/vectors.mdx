@@ -1,25 +1,54 @@
 ---
 description: "Write a vector as a column, add and scale vectors, and use their entries to find their length."
-answer: "In a finite coordinate space, a vector is a column of real or complex numbers. Addition and scaling work entry by entry; length is the square root of the sum of the squared entry sizes."
+answer: "A vector is a column with a fixed number of entries, each a real or a complex number. You add vectors and stretch them entry by entry. To get the length, square the size of each entry, add the squares and take the square root."
+hook: "You cross a room, stop, and cross it again another way. How far are you from where you began?"
 myth:
-  claim: "The vector (1, i) has length √(1² + i²) = 0."
-  truth: "For complex entries, square their magnitudes, not the entries themselves. The length is √2."
+  claim: "To get the length of a list with i in it, square each entry and add them up."
+  truth: "Take the list 1 and i. Their squares are 1 and −1, which add to 0, as if a list that is not all zeros had no length. Square the size of each entry instead: 1 and 1. The length is the square root of 2."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import AcrossAndUp from '../../drawings/across-and-up.svg';
+import TipToTail from '../../drawings/tip-to-tail.svg';
 import MathLab from '../../components/tools/MathLab.astro';
+import TurnSecond from '../../components/tools/TurnSecond.astro';
 import { mathLab, guess } from '../../lib/sims/vectors.ts';
 
 <Depth level="kid">
 
-Imagine arrows on a floor with a square grid. Each arrow starts at the same mark. Write how far it goes across, then how far up, in a column. These numbers form a vector.
+<Idea title="Two numbers can hold a trip" art={AcrossAndUp}>
 
-Add arrows by placing the start of the next one at the tip of the first. Add 3 across and 4 up to 1 across and 2 up: you end 4 across and 6 up. Stretch the first arrow by 2, a number the lab calls a scalar, and it goes 6 across and 8 up. Only the change in position between the ends matters, not where the arrow starts.
+Draw an arrow on a floor with square tiles. Write down how many tiles it goes across, and under that how many it goes up. These two numbers, written as a column, are a vector.
 
-The length of the first arrow is 5, from the square rule for a right triangle. An arrow that goes nowhere has length zero. The picture breaks for longer lists, and for complex numbers, where each entry is itself made of two ordinary numbers. You can still add and stretch the lists, and find their length by adding the square of each entry's size, then taking the square root.
+Only the step from the start of the arrow to its tip counts. An arrow that begins somewhere else and goes the same way is the same vector.
 
-In the lab, (3, 4)ᵀ is a short way to write the column with 3 above 4.
+</Idea>
+
+<Idea title="Add arrows by joining them end to end" art={TipToTail}>
+
+To add two vectors, start the second arrow at the tip of the first. Go 3 across and 4 up, then 1 across and 2 up. You end 4 across and 6 up.
+
+</Idea>
+
+<Idea title="One number can stretch an arrow">
+
+Make the first arrow twice as long. It now goes 6 across and 8 up, so both numbers in the column doubled. The number you multiply by is called a scalar.
+
+</Idea>
+
+<Idea title="The length comes from a right triangle">
+
+The arrow that goes 3 across and 4 up is 5 long. The two moves and the arrow make a right triangle, and 3 × 3 plus 4 × 4 equals 5 × 5. An arrow that goes nowhere has length zero.
+
+</Idea>
+
+<Idea title="A vector can have more numbers than a floor has directions">
+
+A list of ten numbers is a vector too, though nobody can draw it on a floor. Its entries may also be complex numbers, which are made of two ordinary numbers each. You still add and stretch entry by entry. For the length, square the size of each entry, add, and take the square root.
+
+</Idea>
 
 </Depth>
 
@@ -47,9 +76,49 @@ Here $|z|$ is ordinary absolute value over $\mathbb{R}$ or complex modulus over 
 
 </Depth>
 
-Used in [Qubits](/learn/qubit/): a pure state is represented by a complex vector with length one, up to an overall phase.
+You meet this again in [qubits](/learn/qubit/), where a vector of length 1 holds the amplitudes of a pure state.
 
-<Lab title="Add and stretch vectors" intro="Enter your own vectors and scalar. See the sum, scaled vector and exact lengths. All coordinates in this lab are integers or complex numbers with integer parts." model="Math calculation">
+<Lab title="Turn the second arrow" model="Math calculation" notShown="Arrows of different lengths, and complex entries."
+  goal={'Turn the second arrow until the sum is exactly as long as one arrow.'}
+  start={'Drag "Turn the second arrow" to the right.'}
+  help={{
+    do: [
+      'Drag "Turn the second arrow" and watch the sum.',
+      'Read the length below, and look for the turn where the sum is as long as one arrow.',
+      'Turn all the way to the right end, and read the length again.',
+    ],
+    see: [
+      'Each of the two arrows is 5 long. The wide arrow is their sum, from the start of the first to the tip of the second.',
+      'The chart keeps a point for each turn you try: how long the sum was.',
+    ],
+    learn: 'How the direction of an arrow changes the length of a sum.',
+    model: 'The second arrow turns in steps of 15 degrees.',
+    answer: 'Turn it 120 degrees. The two arrows and their sum then make a triangle with equal sides. From 0 to 180 degrees the sum shrinks from 10 to 0.',
+  }}>
+  <TurnSecond />
+</Lab>
+
+<Lab title="Add and stretch vectors" model="Math calculation"
+  goal={'Find out what adding and stretching do to a column of numbers and to its length.'}
+  start={'Make a guess, then press "Calculate".'}
+  help={{
+    do: [
+      'Press "Calculate" and read the columns and the lengths.',
+      'Change "Scalar s" to 3, calculate, and compare "Length of v (exact)" with "Length of s v (exact)".',
+      'Type 1, i into "First vector v", calculate, and read its length. "Reset" brings the first values back.',
+    ],
+    see: [
+      '"v + w" is the sum, and "s v" is v stretched by s.',
+      '[3, 4]ᵀ is the column with 3 above 4.',
+    ],
+    learn: 'How adding, stretching and length work on columns of numbers.',
+    signs: [
+      'v and w are names for two vectors, and s is the scalar. The small ᵀ turns a row into a column.',
+      '√2 is the square root of 2. i is the number with i times i equal to −1.',
+    ],
+    model: 'Entries are whole numbers, or complex numbers with whole-number parts. Lengths are exact.',
+    answer: 'With the first values, v + w is [4, 6]ᵀ and 2v is [6, 8]ᵀ, and the length goes from 5 to 10. The list 1, i has length √2.',
+  }}>
   <Guess {...guess} />
   <MathLab id="vectors" lab={mathLab} />
 </Lab>

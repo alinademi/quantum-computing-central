@@ -1,23 +1,50 @@
 ---
 description: "Count the patterns in a row of bits and use base-two logs to find how many bits are needed."
-answer: "A row of n unrestricted bits has 2^n possible strings, including one empty string at n = 0. For a positive integer count M of distinct labels, round log base 2 of M up to get the fewest fixed-length bits. The base-two logarithm of y > 0 is the exponent x with 2^x = y."
+answer: "Every bit you add doubles the number of patterns. A base-two log runs this backwards: the log of 8 is 3, because three doublings of 1 give 8. To give a number of things their own codes, all of one length, take its log and round up."
+hook: "One lamp can show two patterns, off and on. How many patterns can ten lamps show?"
 myth:
-  claim: "For five different labels, round the base-two log down to get the number of bits."
-  truth: "Two bits give only four patterns, not five. Three bits give eight patterns, so three is the minimum."
+  claim: "The base-two log of 5 is about 2.3, so 2 bits can name 5 things."
+  truth: "Picture two lamps and five boxes. Two lamps show only four patterns, so one box gets no code. Three lamps show eight patterns, so three lamps are the fewest."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import DoubleTree from '../../drawings/double-tree.svg';
+import DoubleSteps from '../../drawings/double-steps.svg';
 import MathLab from '../../components/tools/MathLab.astro';
+import FewQuestions from '../../components/tools/FewQuestions.astro';
 import { mathLab, guess } from '../../lib/sims/powers-and-logs.ts';
 
 <Depth level="kid">
 
-Start with an empty row of lamps. There is one way to have nothing there: the empty row. Add one lamp and each old pattern can end with the lamp off or on. The number of patterns doubles each time. Two lamps offer four patterns; three offer eight; four offer sixteen.
+<Idea title="Each new lamp doubles the patterns" art={DoubleTree}>
 
-A log is a way to undo repeated doubling. To get eight patterns from one, double three times, so the base-two log of eight is three, written log₂(8) = 3. If you want five labels, two lamps are not enough but three are. The log of five lies between two and three. You need to round up, because you cannot add part of a lamp to label a pattern. The lamp picture counts only whole patterns, while real powers and logs also work with fractions. A real base-two log needs a number greater than zero.
+With one lamp you can show two patterns: off and on. A computer calls such an off or on choice a [bit](/learn/binary/). Add a second lamp. Each of the two old patterns can go with the new lamp off or on, so now there are four. Three lamps give eight patterns, four give sixteen, and ten already give 1,024.
 
-The lab calls the number of patterns you can make the capacity. 2^3 means 2 × 2 × 2, a power of 2.
+With no lamps at all there is just one pattern, the empty row.
+
+</Idea>
+
+<Idea title="Doubling gives the powers of 2">
+
+Start at 1 and double three times: 2 × 2 × 2 = 8. The numbers you get by doubling like this, such as 2, 4, 8 and 16, are called powers of 2. With lamps, you double once for each lamp.
+
+</Idea>
+
+<Idea title="A log counts the doublings" art={DoubleSteps}>
+
+Now go the other way. You want 8 patterns. How many times must you double, starting at 1? Three times. That answer is called the base-two log of 8. Base two means that each step doubles.
+
+</Idea>
+
+<Idea title="When doubling jumps past your number, round up">
+
+Say each of five boxes needs its own code made of lamps. Two lamps give only four codes, so one box gets none. Three lamps give eight codes. The log of 5 lies between 2 and 3, and you cannot add part of a lamp, so you round up.
+
+Lamps count only whole steps. Powers and logs also work with fractions, and the log of 5 is about 2.32. A log of this kind exists only for numbers above zero.
+
+</Idea>
 
 </Depth>
 
@@ -41,9 +68,54 @@ For an integer count $M\ge1$, the least integer $n\ge0$ satisfying $2^n\ge M$ is
 
 </Depth>
 
-Used in [multi-qubit states](/learn/multi-qubit/), where each extra qubit doubles the number of amplitudes, and in [classical simulation](/learn/classical-simulation/), where this determines the cost of storing a full state vector.
+You meet this again in [many qubits](/learn/multi-qubit/), where each extra qubit doubles how many amplitudes you need, and in [classical simulation](/learn/classical-simulation/), where storing them all is what makes a full simulation so costly.
 
-<Lab title="Count patterns and undo doubling" intro="Choose a number of bits and a positive number of labels. See the exact capacity, its inverse log bound, and the minimum whole bits needed." model="Math calculation">
+<Lab title="Find the secret card with few questions" model="Math calculation"
+  goal={'Choose your cuts so that you need as few questions as you can.'}
+  start={'Move "Cut after card", then press "Which side?".'}
+  help={{
+    do: [
+      'Move "Cut after card" to choose where to cut, and press "Which side?".',
+      'Cut the cards that are left, again and again, until one card remains.',
+      'Pick another number under "Start with", and try to find the best cuts.',
+    ],
+    see: [
+      'Each row shows the cards that are left after that many questions.',
+      'The two colors show your next cut: left and right. You always get the unlucky answer, so the secret card is on the larger side.',
+      'With equal sides, the left one stays.',
+    ],
+    learn: 'How to find one card in a row by cutting the row.',
+    signs: [
+      '"log₂ 9" is the base-two log of 9. "≈" means about.',
+    ],
+    model: 'The lab does not pick a card at the start. After each question it keeps the larger side.',
+    answer: 'Cut what is left into halves, as equal as you can. Then 4 cards take 2 questions, 5 or 8 cards take 3, and 9 cards take 4. That is the base-two log of the number of cards, rounded up.',
+  }}>
+  <FewQuestions />
+</Lab>
+
+<Lab title="Count patterns and undo doubling" model="Math calculation"
+  goal={'Find out how many patterns a row of bits makes, and how many bits you need to label a number of patterns.'}
+  start={'Make a guess, then press "Calculate".'}
+  help={{
+    do: [
+      'Press "Calculate" and read the five lines of the result.',
+      'Type another "Number of bits", calculate again, and watch the first line.',
+      'Now change "Number of patterns to label". Try 8, then 9. "Reset" brings the first values back.',
+    ],
+    see: [
+      'The first line counts the patterns of your row of bits. The other four are about the number of patterns you want to label.',
+      '"Exact log bound" puts the log of that number between two whole numbers, or names it exactly.',
+    ],
+    learn: 'How the number of bits and the number of patterns depend on each other.',
+    signs: [
+      'The capacity is the number of patterns that your bits can make.',
+      '"2^256" means 256 twos multiplied together. "log₂(5)" is the base-two log of 5.',
+      '"≈" means about, and "<" means "is less than".',
+    ],
+    model: 'Powers and bit counts are exact. A log that is not a whole number is shown to six decimal places, within 0.000001.',
+    answer: 'With the first values, 3 bits make 8 patterns. To label 5 patterns you need 3 bits, because 2 bits give only 4.',
+  }}>
   <Guess {...guess} />
   <MathLab id="powers-and-logs" lab={mathLab} />
 </Lab>

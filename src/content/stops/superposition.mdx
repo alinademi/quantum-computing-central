@@ -1,27 +1,53 @@
 ---
 description: "What is superposition? A qubit has two amplitudes that set the odds of 0 and 1 and can cancel out. Turn a qubit and run 1,000 shots."
-answer: "A qubit in a pure superposition of 0 and 1 has two amplitudes, one for 0 and one for 1 and neither of them zero, that set the odds of each result of a 0/1 measurement. Unlike odds, amplitudes can be negative or complex and can cancel out, and a measurement still gives just one answer."
+answer: "In a superposition of 0 and 1, a qubit in a pure state, its simplest kind, has an amplitude for 0 and an amplitude for 1, and neither is zero. They set the chances of what you get when you measure it as 0 or 1. Unlike chances, amplitudes can be negative or complex, so they can cancel each other out. Each measurement still gives just one answer."
+hook: "Some say a qubit is 0 and 1 at the same time. Then why do you only ever get one of them?"
 myth:
   claim: "A qubit is 0 and 1 at the same time."
-  truth: "Not quite: it holds two amplitudes, one for 0 and one for 1, that set the odds and can cancel out. It is not two bits at once, and not the same as a plain mix of 0 and 1; measure it and you get one answer."
+  truth: "Measure a qubit that is in an equal superposition and you get 0 or 1, one answer and never both. Before that it holds two amplitudes, one for 0 and one for 1. They set the chances and can cancel each other out, which a qubit that is just 0 or 1 by chance cannot do."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/superposition.ts';
 import Lab from '../../components/stop/Lab.astro';
-import TrySteps from '../../components/stop/TrySteps.astro';
+import Idea from '../../components/stop/Idea.astro';
+import SpinningCoin from '../../drawings/spinning-coin.svg';
+import PartsCancel from '../../drawings/parts-cancel.svg';
 import FourWays from '../../components/tools/FourWays.astro';
 import GuessRun from '../../components/tools/GuessRun.astro';
+import SureQuestion from '../../components/tools/SureQuestion.astro';
 
 <Depth level="kid">
 
-Picture a coin spinning on a table. It is not heads or tails yet. When it stops, it lands on one side.
+<Idea title="A coin that is still spinning" art={SpinningCoin}>
 
-A qubit is a bit like that coin, but you can tilt the odds before it lands. In a pure state, its simplest kind, it keeps two numbers called amplitudes, one for 0 and one for 1, and they set the odds. When neither number is zero, we say the qubit is in a superposition of 0 and 1. Start an ideal qubit, one with no errors, as 0 and send it through a step called a [Hadamard gate](/learn/hadamard/). Measure many copies, and about half give 0 and half give 1. Each measurement gives just one answer.
+Picture a coin spinning on a table. It is not heads and it is not tails yet. When it stops, it lands on one side. A qubit in a superposition is a bit like that: when you measure it, you get just one answer, 0 or 1.
 
-Here the coin picture breaks. An amplitude can be negative, or even a complex number, which is made of two ordinary numbers. So amplitudes can cancel out, and odds never do. Send the qubit through a second Hadamard gate and the two parts that lead to 1 cancel: it gives 0 every time. If its state after the first gate was just an equal mix, 0 half the time and 1 half the time, it would still give half and half.
+</Idea>
 
-The lab writes states as [kets](/learn/dirac-notation/): in an ideal measurement |0⟩ always reads 0 and |1⟩ always reads 1. |+⟩ has equal amplitudes for 0 and 1. |−⟩ has the same, but with a minus sign on the one for 1. |ψ⟩ is the state you have set. The "Vector" view writes its two amplitudes as a column, a [vector](/learn/vectors/).
+<Idea title="The qubit keeps two numbers">
+
+In its simplest kind of state, a qubit keeps an amplitude for 0 and an amplitude for 1. These two numbers set the chances. When neither one is zero, we say the qubit is in a superposition of 0 and 1.
+
+</Idea>
+
+<Idea title="One gate gives half and half">
+
+A [Hadamard gate](/learn/hadamard/) is a step you can apply to a qubit. Start an ideal qubit, one with no errors, as 0 and send it through this gate. Measure many fresh copies, and about half give 0 and half give 1.
+
+</Idea>
+
+<Idea title="Use the gate twice and 1 never comes" art={PartsCancel}>
+
+Now send the qubit through two Hadamard gates before you measure. You get 0 every time. A fair coin that you spin again is still half and half. An amplitude can be negative, and the two parts that lead to 1 are equal and opposite, so they cancel. An amplitude can even be a complex number, which is made of two ordinary numbers. A chance is never negative, so chances cannot cancel.
+
+</Idea>
+
+<Idea title="A hidden 0 or 1 would not do this">
+
+Say the first gate only left the qubit as 0 half of the time and as 1 half of the time, like a coin under a cup. A second gate would then still give half and half. So a superposition is different from a mix of 0 and 1.
+
+</Idea>
 
 </Depth>
 
@@ -55,16 +81,74 @@ Global phase, both amplitudes turned by the same angle $\gamma$, cannot be seen:
 
 </Depth>
 
-<Lab title="See one state, four ways" intro="Move the slider to rotate a qubit that starts as 0, and see that all four views show the same state." model={["Exact simulation", "Sampled from ideal model"]} notShown="Negative or complex amplitudes, and the canceling after a second Hadamard gate. The slider has only amplitudes from 0 to 1.">
+<Lab title="See one state, four ways" model={["Exact simulation", "Sampled from ideal model"]} notShown="Negative or complex amplitudes, and the canceling after a second Hadamard gate. The slider has only amplitudes from 0 to 1."
+  goal={'A qubit starts as 0 and you can turn it. Find out if four ways of writing its state tell the same story.'}
+  start={'Make a guess, then move the "Rotate the qubit" slider.'}
+  help={{
+    do: [
+      'Move "Rotate the qubit" all the way right and read "Words". Then move it all the way left.',
+      'Move it to the middle, 90°. Do "Words", "Ket", "Vector" and "Circuit" tell the same story?',
+    ],
+    see: [
+      'At 180°, "Words" says Always 1. At 0° it says Always 0.',
+      'The dots are one batch of 100 measurements, each on a fresh copy. Moving the slider changes some dots, without a new batch.',
+      'Amplitudes are rounded to two decimals.',
+    ],
+    learn: 'How words, kets, vectors and circuits describe the same qubit.',
+    signs: [
+      'A [ket](/learn/dirac-notation/) is a way to write a state. An ideal measurement always reads |0⟩ as 0 and |1⟩ as 1.',
+      '|+⟩ has equal amplitudes for 0 and 1. |−⟩ has the same, but with a minus sign on the one for 1. |ψ⟩ is the state you have set.',
+      'The "Vector" view writes the two amplitudes as a column, a [vector](/learn/vectors/).',
+      'RY is the gate that turns the qubit. You meet it, and the Hadamard gate, on the Circuit builder path.',
+    ],
+    model: 'One ideal qubit, simulated. The slider reaches only states with amplitudes that are real and not negative, so |−⟩ is not on it. The simulator keeps one random number for each dot, so the batch stays the same batch.',
+    answer: 'The four views agree at every angle. At 90° the two amplitudes are equal, about 0.71 each, and the chances are 50% and 50%.',
+  }}>
   <Guess {...guess} />
-  <TrySteps steps={[
-    'Move "Rotate the qubit" all the way to the right (180°). "Words" now says Always 1.',
-    'Move it all the way to the left (0°). "Words" now says Always 0.',
-    'Move it to the middle. Do "Words", "Ket", "Vector" and "Circuit" tell the same story?',
-  ]} />
   <FourWays />
 </Lab>
 
-<Lab title="Guess, then run" intro="Pick how many of 1,000 runs give 0, then run them and see where your guess lands." model="Sampled from ideal model">
+<Lab title="Find the question with a sure answer" model="Ideal probabilities" notShown="Complex amplitudes, and errors."
+  goal={'A box of qubits gives 50/50 when you ask "0 or 1?". Find a question that it answers the same way every time.'}
+  start={'Move the "Turn the question" slider.'}
+  help={{
+    do: [
+      'Move "Turn the question" until one answer comes every time.',
+      'Press "|−⟩" and turn again. Then press "0 or 1, by coin" and turn the question.',
+    ],
+    see: [
+      'A flat picture of the two amplitudes: right is 0, up is 1.',
+      'The thick arrow is the state. Two dashed arrows mean the box holds either one, half of each.',
+      'A question has two answers, A and B. An answer is sure when the arrow lies along its line, on either side.',
+    ],
+    learn: 'What the question you ask does to the chances.',
+    signs: [
+      '|+⟩ and |−⟩ are two states with equal amplitudes for 0 and 1. In |−⟩ the one for 1 has a minus sign.',
+      'In "0 or 1, by coin", a coin picks each qubit to be plain 0 or plain 1.',
+    ],
+    model: 'Ideal chances, with amplitudes that are real numbers. The question turns from 0° to 175° in steps of 5°. At 0° it asks "0 or 1?".',
+    answer: 'Turned to 45°, the |+⟩ box gives answer A every time and the |−⟩ box gives answer B every time. The coin box gives 50/50 at every turn. So a superposition is not a hidden 0 or 1.',
+  }}>
+  <SureQuestion />
+</Lab>
+
+<Lab title="Guess how many runs give 0" model="Sampled from ideal model"
+  goal={'Find out how 1,000 measurements of a qubit split between 0 and 1.'}
+  start={'Pick a guess, then press "Run 1,000 shots".'}
+  help={{
+    do: [
+      'Pick how many of the 1,000 runs you think will give 0.',
+      'Press "Run 1,000 shots" and watch the two columns fill.',
+      'Run it once more and compare the numbers.',
+    ],
+    see: [
+      'Each dot is one run: a fresh qubit that goes through a Hadamard gate and is measured once.',
+      'The dashed line marks your guess.',
+    ],
+    learn: 'How chances show up when you run something many times.',
+    signs: ['A run, also called a shot, is one measurement of one fresh copy of the qubit.'],
+    model: 'The simulator draws each result at random with the ideal chances. There is no noise.',
+    answer: 'About 500 runs give 0 and about 500 give 1. The exact count changes from one batch to the next, because each result is by chance.',
+  }}>
   <GuessRun />
 </Lab>

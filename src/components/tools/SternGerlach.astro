@@ -47,7 +47,6 @@ const start = screenUp(predict(chain('one', 0, 'up')))!;
   </div>
 
   <p class="tool-readout" aria-live="polite" data-room={room([longest('one', 0, 'up', 400)])}>One magnet (Z): theory says {pct(start)} up, {pct(1 - start)} down, and nothing in between.</p>
-  <p class="note">A picture, not to scale. Each dot is one atom. Its path at each magnet is drawn at random with the Born rule; in Classical guess, each atom gets a random direction instead. The size of each spot is only for looks. Up means spin along that magnet's arrow. In the row, each magnet's up beam is drawn on top. The screen shows where atoms land in this ideal model.</p>
 </qce-stern-gerlach>
 
 <script>
@@ -338,7 +337,6 @@ const start = screenUp(predict(chain('one', 0, 'up')))!;
   figure { display: grid; gap: var(--s2); margin: 0; min-width: 0 }
   [data-chain] { height: 11rem }
   [data-screen] { height: 15rem }
-  .note { max-width: var(--read); font-size: .9375rem; color: var(--ink-2) }
 
   .tool-controls { display: grid; gap: var(--s4); align-items: start }
   fieldset { display: grid; gap: var(--s2); min-width: 0; margin: 0; padding: 0; border: 0 }

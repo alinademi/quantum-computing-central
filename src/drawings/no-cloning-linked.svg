@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<rect class="copper" x="10" y="10" width="62" height="54" rx="8"/><rect class="teal" x="88" y="10" width="62" height="54" rx="8"/>
+<text x="41" y="34">00</text><text x="41" y="52">11</text>
+<text x="119" y="34">00  01</text><text x="119" y="52">10  11</text>
+<text x="41" y="82">linked</text><text x="119" y="82">true copies</text>
+</svg>

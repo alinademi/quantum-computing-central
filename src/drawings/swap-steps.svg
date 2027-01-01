@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle class="teal fill" cx="20" cy="26" r="9"/>
+<circle class="teal" cx="20" cy="54" r="9"/>
+<text x="20" y="82">start</text>
+<path d="M35 40h10m-4 -4l4 4l-4 4"/>
+<circle class="teal fill" cx="60" cy="26" r="9"/>
+<circle class="teal fill" cx="60" cy="54" r="9"/>
+<text x="60" y="82">1</text>
+<path d="M75 40h10m-4 -4l4 4l-4 4"/>
+<circle class="teal" cx="100" cy="26" r="9"/>
+<circle class="teal fill" cx="100" cy="54" r="9"/>
+<text x="100" y="82">2</text>
+<path d="M115 40h10m-4 -4l4 4l-4 4"/>
+<circle class="teal" cx="140" cy="26" r="9"/>
+<circle class="teal fill" cx="140" cy="54" r="9"/>
+<text x="140" y="82">3</text>
+</svg>

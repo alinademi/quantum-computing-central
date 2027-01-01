@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<text x="42" y="84">needles</text><text x="118" y="84">atoms</text>
+<rect x="18" y="8" width="48" height="60" rx="6"/><rect x="94" y="8" width="48" height="60" rx="6"/>
+<path class="copper" d="M42 16V60"/>
+<circle class="teal fill" cx="118" cy="21" r="5"/><circle class="teal fill" cx="118" cy="55" r="5"/>
+</svg>

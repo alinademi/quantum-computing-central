@@ -1,0 +1,102 @@
+---
+// A's state on the rows, B's on the columns, their products in the cells. Can the products make the wanted table?
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { ANGLE, PAIRS, START, ket, num, one, product, report, reports } from '../../lib/learn/entanglement.ts';
+const id = stableId('sp-', Astro.url.pathname);
+const a = one(START.a), b = one(START.b), made = product(START.a, START.b), want = PAIRS[START.pair].table;
+const box = (x: number) => { const s = 92 * Math.abs(x); return { x: -s / 2, y: -s / 2, width: s, height: s }; };
+---
+<qce-split-pair class="tool">
+  <div class="cols">
+    <table>
+      <caption class="visually-hidden">A's number times B's number in each cell</caption>
+      <thead><tr><td></td>{[0, 1].map((k) => <th scope="col">B {k}<b data-b={k}>{num(b[k])}</b></th>)}</tr></thead>
+      <tbody>
+        {[0, 1].map((j) => (
+          <tr>
+            <th scope="row">A {j}<b data-a={j}>{num(a[j])}</b></th>
+            {[0, 1].map((k) => { const i = 2 * j + k; return (
+              <td data-i={i} data-minus={String(num(made[i]).startsWith('−'))}>
+                <svg viewBox="-50 -50 100 100" aria-hidden="true"><rect class="made" {...box(made[i])} /><rect class="want" {...box(want[i])} /><path class="bar" d="M-9 0H9" /></svg>
+                <b data-made>{num(made[i])}</b> <span data-want>wanted {num(want[i])}</span>
+              </td>
+            ); })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <div class="side">
+      <div class="group">
+        <span class="label" id={`${id}-p`}>The wanted pair</span>
+        <div class="presets" role="group" aria-labelledby={`${id}-p`}>
+          {PAIRS.map((_, i) => <button type="button" aria-pressed={i === START.pair ? 'true' : 'false'}>Pair {i + 1}</button>)}
+        </div>
+      </div>
+      {(['a', 'b'] as const).map((n) => (
+        <div class="group">
+          <div class="row"><label for={`${id}-${n}`}>{n.toUpperCase()}'s state</label><output for={`${id}-${n}`}>{ket(START[n])}</output></div>
+          <input id={`${id}-${n}`} name={n} type="range" {...ANGLE} value={START[n]} aria-valuetext={ket(START[n])} />
+        </div>
+      ))}
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(START.pair, START.a, START.b)}</p>
+</qce-split-pair>
+
+<script>
+  import { PAIRS, START, ket, num, one, product, report } from '../../lib/learn/entanglement.ts';
+
+  class SplitPair extends HTMLElement {
+    connectedCallback() {
+      const pairs = [...this.querySelectorAll<HTMLButtonElement>('.presets button')], words = this.querySelector('.tool-readout')!;
+      const input = (n: string) => this.querySelector<HTMLInputElement>(`[name="${n}"]`)!, a = input('a'), b = input('b');
+      const cells = [...this.querySelectorAll<HTMLElement>('td[data-i]')];
+      let pair: number = START.pair;
+      const tried = new Set<string>();
+      const size = (r: Element, x: number) => { const s = 92 * Math.abs(x); for (const [k, v] of Object.entries({ x: -s / 2, y: -s / 2, width: s, height: s })) r.setAttribute(k, String(v)); };
+      const show = () => {
+        const made = product(+a.value, +b.value), want = PAIRS[pair].table;
+        for (const s of [a, b]) {
+          s.setAttribute('aria-valuetext', ket(+s.value));
+          s.parentElement!.querySelector('output')!.textContent = ket(+s.value);
+          one(+s.value).forEach((x, i) => { this.querySelector(`[data-${s.name}="${i}"]`)!.textContent = num(x); });
+        }
+        cells.forEach((cell, i) => {
+          cell.dataset.minus = String(num(made[i]).startsWith('−'));
+          size(cell.querySelector('.made')!, made[i]); size(cell.querySelector('.want')!, want[i]);
+          cell.querySelector('[data-made]')!.textContent = num(made[i]);
+          cell.querySelector('[data-want]')!.textContent = `wanted ${num(want[i])}`;
+        });
+        words.textContent = report(pair, +a.value, +b.value, tried.size);
+      };
+      pairs.forEach((p, i) => p.addEventListener('click', () => { pair = i; tried.clear(); pairs.forEach((o) => o.setAttribute('aria-pressed', String(o === p))); show(); }));
+      for (const s of [a, b]) s.addEventListener('input', () => { tried.add(`${a.value} ${b.value}`); show(); });
+      show();
+    }
+  }
+  if (!customElements.get('qce-split-pair')) customElements.define('qce-split-pair', SplitPair);
+</script>
+
+<style>
+  .cols, .side { display: grid; gap: var(--s4); min-width: 0; align-content: start }
+  table { width: 100%; max-width: 25rem; margin: 0 auto; border-collapse: separate; border-spacing: var(--s1); table-layout: fixed; font-size: var(--text-xs) }
+  tr > :first-child { width: 3.25rem }
+  th, td { padding: 0; border: 0; text-align: center; font-weight: 500; color: var(--ink-2) }
+  th b, td b { display: block; font: 500 1rem var(--mono); color: var(--ink) }
+  tbody td { padding: var(--s2) 0; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper) }
+  td span { font-family: var(--mono) }
+  svg { display: block; width: 74%; margin: 0 auto var(--s1) }
+  .made { fill: var(--signal) }
+  .want { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke }
+  .bar { stroke: var(--paper); stroke-width: 5; visibility: hidden }
+  [data-minus="true"] .made { fill: var(--quantum) }
+  [data-minus="true"] .bar { visibility: visible }
+  .group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); min-width: 0 }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--s2) }
+  .presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.6rem, 1fr)); gap: var(--s2); max-width: 24rem }
+  .presets button { min-height: 2.75rem; padding: 0; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem var(--sans); cursor: pointer }
+  .presets button:hover { border-color: var(--ink) }
+  .presets button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s5) } }
+</style>

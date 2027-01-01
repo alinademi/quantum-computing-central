@@ -1,6 +1,7 @@
 ---
 description: "Learn how a qubit measurement makes random bits, compare ideal odds with two classical generators, and learn what real quantum generators need."
-answer: "A quantum coin flip makes a random bit by measuring a qubit in the state |+⟩, which has equal amplitudes for 0 and 1, so each result has probability 1/2. Standard quantum theory gives only the odds for one result, while a deterministic generator with no reseeding repeats from the same seed. Neither the appearance nor statistics of bits alone certify a quantum source."
+answer: "A quantum coin flip measures a qubit that has equal amplitudes for 0 and 1, so it gives 0 or 1 with equal chance. Standard quantum theory gives only the chances, with no rule that picks the result. A program that follows a fixed rule gives the same bits again from the same starting number, unless new input is mixed in. And a list of bits alone cannot prove that it came from a quantum source."
+hook: "A program gives you a list of 0s and 1s that looks completely random. Could you ever work out the next one?"
 myth:
   claim: "If the bits look random, they are random."
   truth: "A good pseudo-random program makes bits that pass common tests, yet anyone who knows its rule and seed can predict every one. No list of bits proves by its looks how it was made."
@@ -9,18 +10,37 @@ import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/quantum-random.ts';
 import Lab from '../../components/stop/Lab.astro';
-import TrySteps from '../../components/stop/TrySteps.astro';
+import Idea from '../../components/stop/Idea.astro';
+import SeedRecipe from '../../drawings/seed-recipe.svg';
+import TwoLists from '../../drawings/two-lists.svg';
 import QuantumCoins from '../../components/tools/QuantumCoins.astro';
+import CatchSeed from '../../components/tools/CatchSeed.astro';
 
 <Depth level="kid">
 
-Flip a coin: heads or tails. Computer programs often use a recipe instead. It starts from a number called the seed and repeats the same steps. The answers look jumbled, but the same seed always gives the same list. Know the recipe and the seed, and you can work out every answer. Bits made this way are called pseudo-random.
+<Idea title="A recipe can look like a coin" art={SeedRecipe}>
 
-An ideal qubit, one with no errors, can flip a quantum coin. Start it as 0, then a [Hadamard gate](/learn/hadamard/) gives it equal [amplitudes](/learn/superposition/) for 0 and 1. This state is called |+⟩ (say "ket plus"), a [ket](/learn/dirac-notation/). Measure it to get one bit: 0 and 1 have equal chances. That follows from the Born rule, the [rule that gives each result its chance](/learn/measurement/). Standard quantum theory has no seed or recipe that picks which bit.
+Computer programs often make their coin flips with a recipe. It starts from a number called the seed and repeats the same steps. The answers look jumbled, yet the same seed always gives the same list. If you know the recipe and the seed, you can work out every answer. Bits made this way are called pseudo-random.
 
-The coin picture breaks here. A tossed coin only seems random: if you knew exactly how it was thrown, you could work out how it lands. Quantum theory gives only the odds for one result. Some views add hidden detail, but in their usual form the odds stay the same.
+</Idea>
 
-The lab compares two kinds of computer-made bits, from programs it calls classical generators. One comes from a recipe that shows you its seed. The other keeps its inner numbers hidden. Neither uses a qubit, so the lab cannot show quantum randomness. "Weak LCG" is a very simple recipe: multiply the last number, add, divide, and keep the remainder. "Browser crypto" is your browser's maker of hard-to-guess bits, meant for secrets.
+<Idea title="A qubit can flip a coin too">
+
+Start an ideal qubit, one with no errors, as 0 and send it through a [Hadamard gate](/learn/hadamard/). Now it has equal [amplitudes](/learn/superposition/) for 0 and 1, and we call this the plus state. Measure it, and you get one bit. By the [Born rule](/learn/measurement/), 0 and 1 have equal chances.
+
+</Idea>
+
+<Idea title="Quantum theory gives only the chances">
+
+A tossed coin only seems random. If you knew exactly how it was thrown, you could work out how it lands. Standard quantum theory has no seed and no recipe that picks the bit, so it gives you only the chances. Some views add hidden detail, but in their usual form the chances stay the same.
+
+</Idea>
+
+<Idea title="Looks do not show how a list was made" art={TwoLists}>
+
+Two lists of bits can look equally jumbled, even when one came from a recipe and one from a qubit. You cannot prove which is which from the lists alone. A weak program can still be caught: if it has only a few seeds, you can try each one.
+
+</Idea>
 
 </Depth>
 
@@ -60,11 +80,50 @@ Here each outcome compares a browser cryptographic random number with the ideal 
 
 </Depth>
 
-<Lab title="Compare two classical generators" intro="Generate bits in both rows, then generate again and compare each row with what it showed before." model={["Classical demo", "Sampled from ideal model"]} notShown="Quantum hardware or entropy certification; both streams are classical software, with hidden versus exposed state.">
+<Lab title="Make bits twice and compare" model={["Classical demo", "Sampled from ideal model"]} notShown="Quantum hardware or entropy certification; both streams are classical software, with hidden versus exposed state."
+  goal={'Two programs make random-looking bits, and one of them shows its seed. Find out what each gives when it runs again.'}
+  start={'Make a guess, then press "Generate 32 more bits".'}
+  help={{
+    do: [
+      'Press "Generate 32 more bits". Each row gets 32 more dots.',
+      'Press "Generate again". Compare each row with what it showed before. Which row changed?',
+      'Move "Exposed LCG seed" and watch the bottom row.',
+    ],
+    see: [
+      'The top row comes from your browser. The bottom row comes from a simple recipe with the seed you see.',
+      'A filled dot is 1 and a ring is 0. A bar under a dot means it changed since the last run.',
+      'Neither row uses a qubit, so this lab cannot show quantum randomness.',
+    ],
+    learn: 'What a seed does to a list of random-looking bits.',
+    signs: [
+      '"Weak LCG" is a very simple recipe: multiply the last number, add, divide, and keep the remainder. LCG is short for linear congruential generator.',
+      '"Browser crypto" is your browser\'s maker of hard-to-guess bits, meant for secrets. It keeps its inner numbers hidden. A program like these two is called a classical generator.',
+      'The plus state of a qubit is written |+⟩, a [ket](/learn/dirac-notation/).',
+    ],
+    model: 'No quantum device is used. The browser\'s generator gives each bit the same chances as a measurement of the plus state, and the weak LCG starts again from the seed you see. This compares two programs, and it says nothing about quantum and classical randomness. A strong program with hidden numbers can also make bits that you cannot predict. Each row holds up to 128 bits.',
+    answer: 'Run again from the same seed, and the weak LCG gives exactly the same bits. The browser row changes, and typically about half of its bits match the ones before.',
+  }}>
   <Guess {...guess} />
-  <TrySteps steps={[
-    'Press "Generate 32 more bits". Each row gets 32 more dots.',
-    'Press "Generate again". Compare each row with what it showed before. Which row changed?',
-  ]} />
   <QuantumCoins />
+</Lab>
+
+<Lab title="Catch the seed" model="Classical demo" notShown="Stronger generators, quantum devices and security proofs."
+  goal={'A program makes bits from one of 100 hidden seeds. Find out what the bits you have seen tell you about the next ones.'}
+  start={'Press "Guess 0" or "Guess 1".'}
+  help={{
+    do: [
+      'Press "Guess 0" or "Guess 1" and watch which seeds are crossed out. Go on guessing.',
+      'Press "Browser bits" and guess again. Now another program makes the bits.',
+      'Press "Start again" for a new hidden seed.',
+    ],
+    see: [
+      'Each square is one seed. A cross means that this seed would have made other bits.',
+      'Real programs have far more seeds. That makes this search more work, but it does not make a program safe.',
+    ],
+    learn: 'Whether the bits a program has shown let you predict the next ones.',
+    signs: ['The seed is the number that a program starts from. This program is the weak recipe from the lab above, called Weak LCG.'],
+    model: 'The program is the weak LCG with a hidden seed from 1 to 100. "Browser bits" come from your browser\'s secret generator, which none of these seeds runs.',
+    answer: 'After at most 12 bits only one seed fits, and then you know every bit to come. With browser bits, almost always every seed drops out, so this search does not catch them. That proves nothing about their source.',
+  }}>
+  <CatchSeed />
 </Lab>

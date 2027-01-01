@@ -35,7 +35,7 @@ const presets = [
         <span class="n" data-b0>{fmt(v[0])}</span><span class="t">chance of 0</span>
         <span class="n" data-b1>{fmt(v[1])}</span><span class="t">chance of 1</span>
       </div>
-      <p><code data-bket>{ket(v)}</code></p>
+      <p class="from-core"><code data-bket>{ket(v)}</code></p>
     </div>
     <div class="box">
       <p class="label">Last flip, after you look</p>
@@ -45,7 +45,7 @@ const presets = [
           <span class="n" data-a0>&nbsp;</span><span class="t">chance of 0</span>
           <span class="n" data-a1>&nbsp;</span><span class="t">chance of 1</span>
         </div>
-        <p><code data-aket>&nbsp;</code></p>
+        <p class="from-core"><code data-aket>&nbsp;</code></p>
       </div>
     </div>
   </div>
@@ -62,7 +62,6 @@ const presets = [
       <p>Gave 0 <b class="doto" data-n0>0</b></p>
       <p>Gave 1 <b class="doto" data-n1>0</b></p>
     </div>
-    <p class="key">Each dot is one flip of a fresh coin with this vector; the ringed dot is the last one. The dashed line in each pile is chance × flips: the count the vector predicts.</p>
   </div>
 
   <p class="tool-readout" aria-live="polite">No flips yet. Each flip is a new coin with vector {pair(v)}.</p>
@@ -215,7 +214,6 @@ const presets = [
   canvas { height: 13rem }
   .piles { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s3); text-align: center; font: 500 .9375rem var(--mono); color: var(--ink-2) }
   .piles b { display: block; font-size: 1.75rem; line-height: 1.1; color: var(--ink) }
-  .key { color: var(--ink-2); font-size: .875rem; max-width: var(--read) }
 
   @media (min-width: 40rem) {
     canvas { height: 15rem }

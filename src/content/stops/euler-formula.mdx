@@ -1,27 +1,56 @@
 ---
 description: "Write a complex number using its size and angle, and use Euler's formula to see why multiplying adds angles."
-answer: "Euler's formula says e to the power iθ equals cos θ + i sin θ for every real angle θ in radians. It writes any nonzero complex number as its positive size times this unit-length number. Multiplying nonzero complex numbers multiplies their sizes and adds their angles modulo a full turn."
+answer: "Every complex number except zero can be written by its size and its angle. Euler's formula writes the arrow of length 1 at any angle, with the number e and the cosine and sine of the angle. To multiply two of them, multiply their sizes and add their angles. A full turn more or less changes nothing."
+hook: "To say where a boat is, you can tell how far away it is and in which direction. Why does that make multiplying numbers easy?"
 myth:
-  claim: "The angles of a complex product always add as ordinary numbers, without any wrapping."
-  truth: "The product of −1 and −1 is 1. Their principal angles are both π, but the principal angle of the product is 0, not 2π. Angles agree modulo 2π."
+  claim: "The angle of a product is always just the two angles added up."
+  truth: "Take −1 times −1. Each −1 is a half turn, and two half turns make a full turn. The product is 1, whose principal angle is 0, not a full turn. Angles that differ by full turns point the same way."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import HowFarWhichWay from '../../drawings/how-far-which-way.svg';
+import QuarterMore from '../../drawings/quarter-more.svg';
 import MathLab from '../../components/tools/MathLab.astro';
+import EulerWalk from '../../components/tools/EulerWalk.astro';
 import { mathLab, guess } from '../../lib/sims/euler-formula.ts';
 
 <Depth level="kid">
 
-An arrow from the center of a grid has a size and, unless it has zero size, a direction. We can describe a complex number that way instead of giving its across and up parts.
+<Idea title="Say how far and which way" art={HowFarWhichWay}>
 
-Euler's formula gives a short way to write an arrow of length one, turned counterclockwise by an angle $\theta$ from pointing right. The angle is in [radians](/learn/trigonometry/): a full turn is $2\pi$. The arrow's across part is $\cos\theta$, the cosine of the angle, and its up part is $\sin\theta$, the sine. Here $e$ is the fixed number about 2.718, and $i^2=-1$: $e^{i\theta}=\cos\theta+i\sin\theta$. Multiply it by the size $r$ to get $re^{i\theta}$, the same arrow at the right length.
+A boat leaves a harbor. You can say how far east and how far north it is now. You can also say how far away it is, and how much to turn to face it.
 
-To multiply two nonzero complex numbers, multiply their sizes and add their turns. For example, the arrow $2i$ points straight up. The arrow $i$ has size one and points up too. Multiplying by $i$ makes a quarter turn: the up arrow turns to the left. The turns add and the new arrow has size two, so it is $-2$.
+A complex number can be named in both ways. Naming it by its size and its angle is called polar form. The angle starts from pointing right and grows counterclockwise.
 
-A full extra turn gives the same arrow, so the angle is not unique. At zero there is no direction at all. These arrows are pictures of numbers, not hands on a real clock.
+</Idea>
 
-In the lab, radians are written rad, and $r$ is called the modulus (plural: moduli). The principal angle is the one angle for the arrow that is above $-\pi$ and at most $\pi$. Writing a number by its size and angle is called its polar form. A complex integer is a complex number whose two parts are whole numbers.
+<Idea title="Multiply the sizes and add the turns" art={QuarterMore}>
+
+The arrow 2i points straight up and is 2 long. The arrow i points up too and is 1 long. Multiply the lengths: 2 times 1 is 2. Add the turns: a quarter turn and another quarter turn make a half turn.
+
+The result is 2 long and points left, so it is −2. This rule works for any two numbers except zero.
+
+</Idea>
+
+<Idea title="One arrow has many angles">
+
+Turn all the way round and you face the same way again. So one number has many angles, a full turn apart. People often pick the one that goes no more than half a turn either way, and call it the principal angle. For an arrow that points left, they take the half turn that goes up first.
+
+</Idea>
+
+<Idea title="Euler's formula writes the arrow">
+
+An arrow of length 1 at any angle reaches a certain way across and a certain way up. These are the cosine and the sine of the angle. Euler's formula puts both into one short expression, with a fixed number called e. The formula itself is in Core.
+
+</Idea>
+
+<Idea title="Zero has no angle">
+
+The number zero is an arrow of length 0. It points nowhere, so it has no angle at all. The arrows here are pictures of numbers, and no clock hand turns when you multiply.
+
+</Idea>
 
 </Depth>
 
@@ -33,7 +62,7 @@ $$
 z=r(\cos\theta+i\sin\theta)=re^{i\theta}.
 $$
 
-Adding a full turn changes the angle but not the number. Multiply two unit arrows and use $i^2=-1$:
+Here $e$ is the fixed number about 2.718. Adding a full turn, which is $2\pi$ radians, changes the angle but not the number. Multiply two unit arrows and use $i^2=-1$:
 
 $$
 \begin{aligned}
@@ -81,9 +110,55 @@ See OpenStax Precalculus 2e, sections 7.2 (addition formulas) and 8.5, and Aaron
 
 </Depth>
 
-Used in [phase](/learn/phase/) for amplitude direction, and the [quantum Fourier transform](/learn/qft/) for complex numbers on the unit circle.
+You meet this again in [phase](/learn/phase/), the angle of an amplitude, and in the [quantum Fourier transform](/learn/qft/), which uses numbers on the circle of radius 1.
 
-<Lab title="Multiply sizes and add angles" intro="Enter two complex numbers with integer parts. Compare exact multiplication with multiplication in polar form, including angles that wrap around." model="Math calculation">
+<Lab title="Reach the circle with sideways steps" model="Math calculation"
+  goal={'End your walk close to the circle, at the dashed ray.'}
+  start={'Press "Step" a few times.'}
+  help={{
+    do: [
+      'Press "Step" a few times, then press "Walk all".',
+      'Move "Number of steps", walk again, and compare the two misses.',
+      'Move "Angle θ" to another angle and try to reach the dashed ray there.',
+    ],
+    see: [
+      'The circle holds every point at distance 1. The dashed ray shows the angle θ.',
+      'Orange is your arrow. The dashed line is your next step, at a right angle to the arrow.',
+      'The picture zooms out to fit the whole walk.',
+    ],
+    learn: 'Where small sideways steps take you.',
+    signs: [
+      'θ is the angle, in [radians](/learn/trigonometry/). π is a half turn.',
+      '"e^(iθ)" is how Euler\'s formula writes the point at angle θ on the circle.',
+    ],
+    model: 'Each step is as long as the angle divided by the number of steps, times the length of your arrow.',
+    answer: 'Take many small steps. Then you end close to the circle at the dashed ray, and with enough steps as close as you like. That point is the one that Euler\'s formula writes.',
+  }}>
+  <EulerWalk />
+</Lab>
+
+<Lab title="Multiply sizes and add angles" model="Math calculation"
+  goal={'Multiply two numbers in two ways and see if both give the same result.'}
+  start={'Make a guess, then press "Calculate".'}
+  help={{
+    do: [
+      'Press "Calculate". Compare "Product from the polar formula" with "Product from exact arithmetic".',
+      'Type -1 into "Complex number z" and "Complex number w". Calculate, and compare "Add the angles" with "Product principal angle".',
+      'Try 0 as one number. "Reset" brings the first numbers back.',
+    ],
+    see: [
+      'The lines give the size and the principal angle of each number, and then of the product.',
+      '"rad" means radians. A full turn is about 6.28 rad.',
+    ],
+    learn: 'What size and angle do when you multiply.',
+    signs: [
+      'The modulus is the size of the number, the length of its arrow. Moduli is the plural.',
+      'The principal angle is the one angle above −π and at most π.',
+      'A complex integer is a complex number whose two parts are whole numbers.',
+    ],
+    model: 'Both parts must be whole numbers from −100 to 100. Numbers that are not exact are rounded to 10 decimal places.',
+    answer: 'With the first numbers, the sizes multiply to 2 and two quarter turns make a half turn, so the product is −2. With −1 and −1 the angles add to a full turn, about 6.28 rad, while the principal angle of the product is 0.',
+  }}>
   <Guess {...guess} />
   <MathLab id="euler-formula" lab={mathLab} />
 </Lab>

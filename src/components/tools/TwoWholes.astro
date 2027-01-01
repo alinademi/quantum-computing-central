@@ -1,0 +1,90 @@
+---
+// A square of area 1, cut into the four labels. The same piece is read as a share of two wholes.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { RANGE, START, report, reports } from '../../lib/learn/probability.ts';
+const id = stableId('tw-', Astro.url.pathname);
+const cuts = [['first', 'First bit is 1'], ['when0', 'Second bit is 1, if the first is 0']] as const;
+const parts = [['both', 'both bits 1'], ['onlyFirst', 'only first 1'], ['onlySecond', 'only second 1'], ['none', 'both 0']] as const;
+const wholes = [['down', 'If the first bit is 1, the second is too', 'onlyFirst'], ['back', 'If the second bit is 1, the first is too', 'onlySecond']] as const;
+const fill = { both: 'var(--signal)', onlyFirst: `url(#${id}-f)`, onlySecond: `url(#${id}-s)`, none: 'none' };
+---
+<qce-two-wholes class="tool">
+  <div class="cols">
+    <div class="side">
+      <svg class="square" viewBox="-1 -1 202 202" aria-hidden="true">
+        <defs>
+          <pattern id={`${id}-f`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="var(--signal)" stroke-width="5" /></pattern>
+          <pattern id={`${id}-s`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V8" stroke="var(--quantum)" stroke-width="3" /></pattern>
+        </defs>
+        {parts.map(([k]) => <rect data-part={k} style={`fill:${fill[k]}`} />)}
+        <rect class="frame" width="200" height="200" />
+      </svg>
+      <ul class="parts">
+        {parts.map(([k, text]) => <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" style={`fill:${fill[k]}`} /></svg><span>{text}</span> <b data-area={k}></b></li>)}
+      </ul>
+    </div>
+    <div class="side">
+      {wholes.map(([k, text, rest]) => (
+        <div class="group">
+          <div class="row"><span>{text}</span><b data-chance={k}></b></div>
+          <svg class="bar" viewBox="-1 -1 302 26" aria-hidden="true"><rect height="24" style={`fill:${fill.both}`} data-full={k} /><rect height="24" style={`fill:${fill[rest]}`} data-rest={k} /><rect class="frame" width="300" height="24" /></svg>
+        </div>
+      ))}
+      {cuts.map(([n, text]) => (
+        <div class="group">
+          <div class="row"><label for={`${id}-${n}`}>{text}</label><output for={`${id}-${n}`}>{START[n]}%</output></div>
+          <input id={`${id}-${n}`} name={n} type="range" {...RANGE} value={START[n]} aria-valuetext={`${START[n]}%`} />
+        </div>
+      ))}
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(START)}</p>
+</qce-two-wholes>
+
+<script>
+  import { WHEN1, areas, chances, report, show, type Cuts } from '../../lib/learn/probability.ts';
+
+  class TwoWholes extends HTMLElement {
+    connectedCallback() {
+      const sliders = [...this.querySelectorAll<HTMLInputElement>('input')], words = this.querySelector('.tool-readout')!;
+      const set = (s: string, box: Record<string, number>) => { for (const [k, v] of Object.entries(box)) this.querySelector(s)!.setAttribute(k, String(v)); };
+      const say = (s: string, text: string) => { this.querySelector(s)!.textContent = text; };
+      const draw = () => {
+        for (const s of sliders) { s.setAttribute('aria-valuetext', `${s.value}%`); s.parentElement!.querySelector('output')!.textContent = `${s.value}%`; }
+        const cuts = Object.fromEntries(sliders.map((s) => [s.name, +s.value])) as Cuts;
+        const x = 2 * cuts.first, one = 2 * WHEN1, zero = 2 * cuts.when0;
+        set('[data-part="both"]', { x: 0, y: 200 - one, width: x, height: one });
+        set('[data-part="onlyFirst"]', { x: 0, y: 0, width: x, height: 200 - one });
+        set('[data-part="onlySecond"]', { x, y: 200 - zero, width: 200 - x, height: zero });
+        set('[data-part="none"]', { x, y: 0, width: 200 - x, height: 200 - zero });
+        for (const [k, v] of Object.entries(areas(cuts))) say(`[data-area="${k}"]`, show(v / 10_000));
+        for (const [k, p] of Object.entries(chances(cuts))) {
+          say(`[data-chance="${k}"]`, show(p));
+          set(`[data-full="${k}"]`, { x: 0, width: 300 * p });
+          set(`[data-rest="${k}"]`, { x: 300 * p, width: 300 * (1 - p) });
+        }
+        words.textContent = report(cuts);
+      };
+      for (const s of sliders) s.addEventListener('input', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('qce-two-wholes')) customElements.define('qce-two-wholes', TwoWholes);
+</script>
+
+<style>
+  .cols, .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-content: start }
+  .square { display: block; width: 100%; max-width: 20rem; margin-inline: auto }
+  .square rect, .bar rect { stroke: var(--ink); stroke-width: 1 }
+  .frame { fill: none }
+  .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--s1) var(--s3); width: 100%; max-width: 24rem; margin: 0 auto; padding: 0; list-style: none; font-size: var(--text-xs); color: var(--ink-2) }
+  .parts li { display: grid; grid-template-columns: 1rem minmax(0, 1fr) 3.2rem; gap: var(--s2); align-items: center; margin: 0 }
+  .parts svg { width: 1rem; border: 1px solid var(--ink) }
+  b { font: 500 1em var(--mono); color: var(--ink); text-align: right }
+  .group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1) }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 4rem; align-items: baseline; gap: var(--s2) }
+  .row output { text-align: right }
+  .bar { display: block; width: 100% }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s5) } }
+</style>

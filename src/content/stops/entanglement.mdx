@@ -1,27 +1,59 @@
 ---
 description: "A pure entangled pair has one state that cannot be split into one state per qubit. See linked results, and a second test that coin-picked qubits fail."
-answer: "Two qubits are entangled when their joint state is not one state for each qubit, nor a chance mix of such pairs. The Bell state Φ+ = (|00⟩ + |11⟩)/√2 is entangled. In the ideal case its two results agree every time when you measure both qubits, and also when each qubit goes through a Hadamard gate first. No pair of qubits without entanglement always agrees in both tests."
+answer: "Two qubits are entangled when their joint state is not one state for each qubit, nor a chance mix of such pairs. The Bell pair called Φ+ is one example. With ideal qubits its two results agree every time when you measure both, and also when each qubit goes through a Hadamard gate first. No pair of qubits without entanglement always agrees in both tests."
+hook: "Two qubits can give matching results every time. So can two socks. How do you tell them apart?"
 myth:
   claim: "Entangled just means the two results are linked."
-  truth: "A coin that sets two qubits to 00 or 11 links the results too, but that pair is not entangled. Put a Hadamard gate on each qubit first: the coin pair now agrees half the time, the Bell pair Φ+ still every time. No pair of qubits without entanglement always agrees in both tests. Boxes that carry answers fixed in advance could fake both; a Bell test checks for that."
+  truth: "A coin can set two qubits, both to 0 or both to 1. Their results are linked too, and they are not entangled. Send each qubit through a Hadamard gate first and you see the difference: the coin pair matches half of the time, and the Bell pair Φ+ still matches every time. No pair of qubits without entanglement matches every time in both tests. Boxes with answers written inside in advance can pass both tests too, and a Bell test checks for that."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/entanglement.ts';
 import Lab from '../../components/stop/Lab.astro';
+import Idea from '../../components/stop/Idea.astro';
+import CoinBoxes from '../../drawings/coin-boxes.svg';
+import TwoQuestions from '../../drawings/two-questions.svg';
+import OneState from '../../drawings/one-state.svg';
 import LinkedPairs from '../../components/tools/LinkedPairs.astro';
+import SplitPair from '../../components/tools/SplitPair.astro';
 
 <Depth level="kid">
 
-Flip a coin. On heads, put a red sock in each of two boxes; on tails, a blue sock in each. Open the boxes, and the colors always match. The coin set up that link in advance. That is not entanglement.
+<Idea title="Two socks that always match" art={CoinBoxes}>
 
-Now start two ideal qubits, with no errors, as 00 and use two gates to make the Bell pair Φ+. Measure both: you get 00 or 11, never 01 or 10. Qubits set to 00 or 11 by a coin flip match too. The difference shows in a second test: put each qubit through a [Hadamard gate](/learn/hadamard/), then measure. The Bell pair still matches every time. The coin pair matches only half the time.
+Flip a coin. If it lands on heads, put a red sock in each of two boxes. If it lands on tails, put a blue sock in each. Now give one box to a friend and open yours. You see red, so you know your friend has red too.
 
-A Bell pair is in one shared state that cannot be split into a state for each qubit. That makes it entangled.
+The coin picked the color before anyone opened a box. These socks match, and they are not entangled.
 
-The lab calls these the 0/1 test and the +/− test, and the qubits A and B. It writes states as [kets](/learn/dirac-notation/): |00⟩ is both qubits at 0, and |+⟩ and |−⟩ are the two states that the +/− test tells apart. The two gates are a Hadamard gate on A, then a CNOT, which flips B when A is 1. For an uneven pair, an RY gate, which turns A by a set angle, takes the place of the Hadamard gate. At p = 0% the lab uses no gates, and the pair stays 00. The split test is for a pair in one state, which the lab calls |ψ⟩. Such a state has a number called an [amplitude](/learn/superposition/) for each of 00, 01, 10 and 11, and its squared size is the chance of that result in the 0/1 test (the Born rule). The state splits exactly when the amplitude of 00 times that of 11 equals the amplitude of 01 times that of 10. The score adds the chances that the results agree in each test.
+</Idea>
 
-The sock picture breaks here: socks have no second test. Could secret notes with answers for both tests fake this? For these two tests, yes. The [Bell test](/learn/bell-test/) can rule out such notes, if no signal can pass between the two sides and the questions are picked independently of the notes.
+<Idea title="Qubits can match like this too">
+
+A qubit gives you 0 or 1 when you measure it. Take two qubits that both start at 0. Two gates turn them into a pair called a Bell pair. Measure both, and you get two zeros or two ones. Ideal qubits, with no errors, never give you one of each.
+
+You can also flip a coin and set both qubits to 0 or both to 1, the way you did with the socks. Measure that pair and it matches every time as well. So far you see no difference.
+
+</Idea>
+
+<Idea title="Now measure them another way" art={TwoQuestions}>
+
+Send each qubit through a [Hadamard gate](/learn/hadamard/) first, and then measure it. The pair set by the coin now matches only half of the time. The Bell pair still matches every time.
+
+</Idea>
+
+<Idea title="What entangled means" art={OneState}>
+
+The two qubits of a Bell pair share one state. You cannot split it into one state for the first qubit and one for the second. Qubits like these are called entangled.
+
+</Idea>
+
+<Idea title="Can a hidden note explain it?">
+
+A sock has a color and nothing else to check, so the sock story stops here.
+
+Maybe each qubit carries a hidden note with its answer for both ways of measuring. Notes like that pass the two tests you just saw. To rule them out, people use a [Bell test](/learn/bell-test/). It works if no signal can pass between the two sides and if the questions are picked independently of the notes.
+
+</Idea>
 
 </Depth>
 
@@ -57,7 +89,53 @@ This is an entanglement witness for the Φ+ correlations, not a Bell inequality.
 
 </Depth>
 
-<Lab title="Tell entanglement from a shared coin" intro="Make quantum pairs and coin pairs, measure each in the 0/1 test or the +/− test, and find the test the coin pair fails." model="Sampled from ideal model">
+<Lab title="Tell entanglement from a shared coin" model="Sampled from ideal model"
+  goal={'Two gates make one kind of pair, and a coin sets the other. Find the test that tells them apart.'}
+  start={'Make a guess, then press "Make 100 pairs".'}
+  help={{
+    do: [
+      'Press "Make 100 pairs". Below the dots, read how often the two qubits agreed in each test.',
+      'Choose "A coin pair" and press "Make 100 pairs" again. Compare the two numbers with the ones you had.',
+      'Go back to the quantum pair, move "p, the chance of 11 in the 0/1 test", and make new pairs.',
+    ],
+    see: [
+      'Two dots in one column are one pair, with qubit A on top and qubit B below. A box around them means they did not agree.',
+      'Half of the new pairs go to the 0/1 test and half to the +/− test.',
+    ],
+    learn: 'How to tell a Bell pair from a pair that a coin set.',
+    signs: [
+      'A and B are the two qubits. A [ket](/learn/dirac-notation/) is a way to write a state: |00⟩ means that both qubits are 0.',
+      'In the 0/1 test you measure both qubits. In the +/− test each qubit goes through a Hadamard gate first. That gate turns |+⟩ into |0⟩ and |−⟩ into |1⟩, so this test tells |+⟩ from |−⟩.',
+      'To make a Bell pair, the lab uses a Hadamard gate on A and then a CNOT, which flips B when A is 1. The Bell pair is also written Φ+. For an uneven pair, an RY gate, which turns A by a set angle, takes the place of the Hadamard gate. At p = 0% the lab uses no gates, and the pair stays 00.',
+      'At Core and Deep dive a box shows the state. |ψ⟩ is the name of the state of a quantum pair. It has a number for each of 00, 01, 10 and 11, called an [amplitude](/learn/superposition/). Square the size of that number and you get the chance of that result in the 0/1 test. This is the Born rule.',
+      'In that box, the split test tells you if one state for A and one for B can make the quantum pair. Multiply the amplitude of 00 by that of 11. Then multiply the amplitude of 01 by that of 10. If the two answers are equal, the pair splits. If they are different, it does not.',
+      'The score adds how often the results agree in the two tests.',
+    ],
+    answer: 'With ideal qubits, both pairs agree every time in the 0/1 test. In the +/− test the Bell pair still agrees every time, and the coin pair agrees only about half of the time.',
+    model: 'This is a simulation of ideal qubits with no noise. Your browser draws each result at random, with the chance that the Born rule gives. For a coin pair it first flips a coin to pick |00⟩ or |11⟩, and then measures that state. The lab makes quantum pairs √(1−p)|00⟩ + √p|11⟩, with real amplitudes that are never negative, and coin pairs of |00⟩ and |11⟩. A Born rule score over 150% proves that a pair is entangled. A lower score proves nothing, because some entangled pairs, like (|01⟩ + |10⟩)/√2, score 150% or less. The score also trusts that both tests measure the qubits as described. A Bell test does not need that trust. It assumes that no signal can pass between the two sides, that the questions are picked independently of any hidden notes, and that every round is counted. When you change the pair, the lab clears both panels.',
+  }}>
   <Guess {...guess} />
   <LinkedPairs />
+</Lab>
+
+<Lab title="Which pairs split?" model="Ideal probabilities" notShown="States with complex numbers. They do not get further with these four pairs."
+  goal={'You set one state for A and one for B. Find the two pairs you can make this way.'}
+  start={'Move the "A\'s state" slider.'}
+  help={{
+    do: [
+      'Move "A\'s state" and "B\'s state", and watch the match below. Try to bring it to 100%.',
+      'Do the same with "Pair 2", "Pair 3" and "Pair 4". Two of the four pairs never get there.',
+    ],
+    see: [
+      'The picture has four cells. Each one shows A\'s number times B\'s number.',
+      'The full square is what you made. The dashed square is what the pair needs, and its area is the chance of that result. A bar means a minus sign.',
+      'The match is the chance that a test for the wanted pair says yes. All numbers are rounded.',
+    ],
+    learn: 'Which pairs you can make from one state for A and one for B.',
+    signs: [
+      'A state is written as a [ket](/learn/dirac-notation/), with a number in front of |0⟩ and a number in front of |1⟩. Each of these numbers is called an [amplitude](/learn/superposition/).',
+    ],
+    answer: 'You can make pairs 1 and 3. In those pairs A and B each have a state of their own. Pairs 2 and 4 never reach 100%, however you turn A and B. Those two are entangled.',
+  }}>
+  <SplitPair />
 </Lab>

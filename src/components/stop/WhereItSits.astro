@@ -12,23 +12,17 @@ const deeper = stop.deeper.map(get).filter((s) => isOpen(s.id));
 const hasNext = stop.lines.some((i) => lines[i].stops.at(-1) !== stop.id);
 ---
 <section class="near lesson-part stack" aria-labelledby="near-title">
-  <h2 id="near-title">Where this lesson sits</h2>
+  <h2 id="near-title">Before and after this lesson</h2>
   <ol>
-    <li><span class="label">Learn first</span>{needs.length ? <LinkFold stops={needs} pills /> : <p>No prerequisites.</p>}</li>
+    <li><span class="label">Learn first</span>{needs.length ? <LinkFold stops={needs} /> : <p>No prerequisites.</p>}</li>
     <li><span class="label">This lesson</span><b>{stop.name}</b></li>
-    {(leads.length > 0 || !hasNext) && <li><span class="label">Leads to</span>{leads.length ? <LinkFold stops={leads} pills /> : <p>The end of this path, for now.</p>}</li>}
+    {(leads.length > 0 || !hasNext) && <li><span class="label">Leads to</span>{leads.length ? <LinkFold stops={leads} /> : <p>The end of this path, for now.</p>}</li>}
   </ol>
-  {deeper.length > 0 && <div class="deeper"><span class="label">Go deeper</span><LinkFold stops={deeper} pills /></div>}
+  {deeper.length > 0 && <div class="deeper"><span class="label">Go deeper</span><LinkFold stops={deeper} /></div>}
 </section>
 
 <style>
-  ol { display: grid; gap: var(--s3); align-items: start }
-  li, .deeper { display: grid; gap: .35rem; min-width: 0 }
-  b { justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; border-radius: var(--r); background: var(--fill); color: var(--on-brand); font-weight: 600 }
-  @media (min-width: 64rem) {
-    /* Three in a row, one under the other when a long lesson name or large text leaves no room. */
-    ol { display: flex; flex-wrap: wrap }
-    li { flex: 1 1 0; min-width: min-content }
-    li:nth-child(2) { flex: 0 1 auto; justify-items: center }
-  }
+  ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--s4) var(--s5); align-items: start }
+  li, .deeper { display: grid; gap: var(--s2); min-width: 0 }
+  b { padding-block: .3rem; font-weight: 600 }
 </style>

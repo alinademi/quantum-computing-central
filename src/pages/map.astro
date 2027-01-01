@@ -3,6 +3,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageTop from '../components/site/PageTop.astro';
 import SearchBox from '../components/site/SearchBox.astro';
+import Coming from '../components/site/Coming.astro';
 import DotLine from '../components/site/DotLine.astro';
 import PathView from '../components/map/PathView.astro';
 import { regions, stops, lines, stop, isOpen } from '../lib/curriculum.ts';
@@ -46,7 +47,7 @@ const description = all
       <p>No lesson matches.</p>
       <p>Looking for a term? Try the <a href="/words/">Glossary</a>.</p>
     </div>
-    <p id="coming" popover>Coming soon. Stay tuned.</p>
+    <Coming />
   </div>
 </Layout>
 
@@ -124,9 +125,4 @@ const description = all
   .empty { margin-block: var(--s5) }
   .empty > * + * { margin-top: var(--s3) }
   :global(main .off) { display: none !important }
-  /* The "Coming soon" pop-up. It opens under the pressed lesson where the browser can anchor it, else in the middle of the screen. */
-  #coming { padding: .75rem 1.125rem; border: 0; border-radius: var(--r); background: var(--ink); color: var(--paper); font-weight: 600; box-shadow: 0 10px 28px var(--shade) }
-  @supports (position-area: block-end) {
-    #coming { position-area: block-end; inset: auto; margin: .5rem; position-try-fallbacks: flip-block }
-  }
 </style>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path class="copper" d="M10 26Q20 10 30 26T50 26T70 26"/><path class="teal" d="M10 46Q20 30 30 46T50 46T70 46"/><path class="quiet" d="M10 70Q20 44 30 70T50 70T70 70"/>
+<path class="copper" d="M90 26Q100 10 110 26T130 26T150 26"/><path class="teal" d="M90 46Q100 62 110 46T130 46T150 46"/><path class="quiet" d="M90 70H150"/>
+</svg>

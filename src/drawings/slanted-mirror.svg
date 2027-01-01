@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle class="quiet" cx="80" cy="45" r="32"/>
+<path class="quiet" d="M55 70L105 20"/>
+<path class="teal" d="M80 45V15m-4 7l4 -7l4 7"/>
+<path class="copper" d="M80 45H110m-7 -4l7 4l-7 4"/>
+<path d="M88 20a26 26 0 0 1 17 17m0 0l1 -8m-1 8l-8 -2"/>
+<circle class="copper fill" cx="80" cy="45" r="2.5"/>
+<text x="124" y="18">mirror</text>
+</svg>

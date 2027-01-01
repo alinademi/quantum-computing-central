@@ -1,26 +1,52 @@
 ---
 description: "What is a qubit? A quantum system described by a two-dimensional state space. See how it differs from a bit, and try a half flip no coin can copy."
-answer: "A qubit is a system described by a two-dimensional quantum state space, which can be encoded in two levels of a larger device. A standard-basis measurement gives 0 or 1; other measurements can have other outcomes. A pure state has two amplitudes."
+answer: "A qubit is the quantum version of a bit, a system built on two basic states, called 0 and 1. It can be two levels of a larger system, such as two energy levels of an atom. The usual way of reading it gives 0 or 1, though other measurements can have other outcomes. In a pure state, its simplest kind, it has two numbers called amplitudes, one for 0 and one for 1."
+hook: "Toss a coin twice and the result is still by chance. A qubit has a step that looks like a coin toss once, but not twice. How can that be?"
 myth:
   claim: "A qubit can store endless information, because its state can be anything between 0 and 1."
-  truth: "Its state can take endless values, but a standard reading gives one bit, 0 or 1. Holevo's theorem says that from one qubit, with no entanglement shared beforehand and no other side information that depends on how it was set, any measurement gives at most one bit of information on average (mutual information) about how it was set."
+  truth: "Say a friend sets a qubit in one of endless ways and hands it to you. You read it the usual way and get one bit, 0 or 1. Holevo's theorem says that no way of reading it tells you more than one bit, on average, about how your friend set it. This holds when that one qubit is all you get, with nothing shared beforehand."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/qubit.ts';
 import Lab from '../../components/stop/Lab.astro';
-import TrySteps from '../../components/stop/TrySteps.astro';
+import Idea from '../../components/stop/Idea.astro';
+import TwoLevels from '../../drawings/two-levels.svg';
+import HalfTwice from '../../drawings/half-twice.svg';
 import QubitVsBit from '../../components/tools/QubitVsBit.astro';
+import TwoBits from '../../components/tools/TwoBits.astro';
 
 <Depth level="kid">
 
-A bit is like a light switch: off or on, 0 or 1. Check it as often as you like, and it stays the same.
+<Idea title="A qubit has a 0 and a 1" art={TwoLevels}>
 
-A qubit has a 0 and a 1 too. But it can also be in other states, called superpositions of 0 and 1, that are neither plain 0 nor plain 1. A qubit could be an atom with a low and a high energy state. Read a qubit the usual way, and you also get just 0 or 1.
+A light switch is a good picture of a bit: off is 0 and on is 1. Look at it as often as you like, and it stays as it is. A qubit, the quantum kind of bit, has a 0 and a 1 too. One way to build it is with an atom: its low energy state is 0, and a high one is 1.
 
-Here is the twist. An ideal qubit, one with no errors, can take a half flip. Start at 0 and do it once: the reading is 0 or 1 at random, like a coin toss. Do it twice, with no reading in between: you get 1 every time. A coin tossed twice is still random. So the coin picture breaks here: a qubit is more than a coin hiding 0 or 1. The lab also calls this half flip a square root of NOT: NOT swaps 0 and 1, and two half flips make one NOT.
+</Idea>
 
-The lab shows two numbers called [amplitudes](/learn/superposition/), one for 0 and one for 1. They set the odds.
+<Idea title="It has many other states">
+
+A switch has two settings, and that is all. A qubit has many more states, called superpositions. Each one is built from 0 and 1, and is neither plain 0 nor plain 1. Still, when you read a qubit the usual way, you get just 0 or 1.
+
+</Idea>
+
+<Idea title="Two numbers set the chances">
+
+In its simplest kind of state, a qubit has a number for 0 and a number for 1. These two numbers are called [amplitudes](/learn/superposition/). They set the chance of reading 0 and the chance of reading 1.
+
+</Idea>
+
+<Idea title="You can flip a qubit halfway">
+
+NOT is a step that swaps 0 and 1. A qubit can take half of that step. Start an ideal qubit, one with no errors, at 0 and do the half flip once. Read it, and you get 0 or 1 by chance, like a coin toss. Two half flips make one NOT, so this step is also called a square root of NOT.
+
+</Idea>
+
+<Idea title="Do it twice and the chance is gone" art={HalfTwice}>
+
+Start at 0 again and do the half flip twice, without reading in between. Now you get 1 every time. Toss a coin twice and the result is still by chance. So a qubit is more than a coin that hides a 0 or a 1.
+
+</Idea>
 
 </Depth>
 
@@ -66,11 +92,52 @@ Bits can also be copied; an arbitrary unknown qubit state cannot ([no-cloning](/
 
 </Depth>
 
-<Lab title="Half flip a bit and a qubit" intro="Both start at 0. Press Half flip twice, and compare what each one reads." model={["Exact simulation", "Sampled from ideal model", "Classical demo"]}>
+<Lab title="Half flip a bit and a qubit" model={["Exact simulation", "Sampled from ideal model", "Classical demo"]}
+  goal={'A bit and a qubit both start at 0 and get the same steps. Find out what two half flips give for each.'}
+  start={'Make a guess, then press "Half flip".'}
+  help={{
+    do: [
+      'Press "Half flip". Look at the dots and at "Odds", for the bit and for the qubit.',
+      'Press "Half flip" again. Are the bit and the qubit still the same? Look at "Odds" and the dots.',
+    ],
+    see: [
+      'Each dot is one fresh copy. It starts at 0, takes the steps, and is then read once.',
+      '"Odds" are the chances of reading 0 and 1. The dashed line marks the count they predict.',
+    ],
+    learn: 'What a half flip does to a bit and to a qubit.',
+    signs: [
+      'On the bit, a half flip is a coin toss: it flips the bit with a 50% chance. On the qubit it is a quantum step, a square root of NOT. "Flip" is NOT on both.',
+      'From Core on, the lab also shows the qubit\'s [amplitudes](/learn/superposition/). A number with i, such as 0.5+0.5i, is a complex number. It is made of two ordinary numbers, and i times i is −1.',
+    ],
+    model: 'The qubit is worked out exactly, with no errors. The bit is a classical demo, and its half flip is a fair coin toss. That is the only step on a bit that gives 50/50 from both 0 and 1. Each dot is drawn at random with the ideal chance. The lab takes 8 steps at most.',
+    answer: 'After one half flip both read 0 or 1 by chance. After two, with no reading in between, the qubit reads 1 every time and the bit still reads by chance. On the qubit, two half flips make one full flip.',
+  }}>
   <Guess {...guess} />
-  <TrySteps steps={[
-    'Press "Half flip". The Bit and the Qubit show the same odds.',
-    'Press "Half flip" again. Are the Bit and the Qubit still the same? Look at "Odds" and the dots.',
-  ]} />
   <QubitVsBit />
+</Lab>
+
+<Lab title="Pack two bits into one qubit" model="Ideal probabilities" notShown="Single shots, noise, and other ways to read the qubit."
+  goal={'You have two bits to send and only one qubit. Set a state for each of the four messages, so that the other side reads the bit it asks for as often as you can.'}
+  start={'Press "10", then move the "Turn its state" slider.'}
+  help={{
+    do: [
+      'Press a message, such as "10", and move "Turn its state" to place it on the circle.',
+      'Place all four messages, and watch "Right answers".',
+      'A plain bit can get 75%, the line on the bar. Can you go above it?',
+    ],
+    see: [
+      'Each place on the circle is a state of one qubit.',
+      'To read bit 1, the other side asks "top or bottom?". To read bit 2, it asks "right or left?".',
+      'The bar counts both questions, for all four messages.',
+    ],
+    learn: 'How well one qubit can carry two bits, when only one of them is asked for.',
+    signs: [
+      'A message is two bits. In 10, bit 1 is 1 and bit 2 is 0.',
+      'The circle is a slice of a ball of states, called the [Bloch sphere](/learn/bloch/). The slider turns a state by an angle, in degrees.',
+      '"At the weakest" is the message and question where you are right least often.',
+    ],
+    model: 'These are ideal chances with no errors. The four messages are equally likely, and each question is asked half of the time. The two sides share nothing beforehand.',
+    answer: 'The best is about 85.4% on average, with the four states on the four diagonals. One plain bit gets 75% at most. Still, one qubit does not hold two bits you can read: reading one changes the qubit.',
+  }}>
+  <TwoBits />
 </Lab>

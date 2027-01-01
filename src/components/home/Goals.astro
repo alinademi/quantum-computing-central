@@ -1,5 +1,5 @@
 ---
-// "Then choose where to go": the paths worth picking next, each looked up by name, so the build stops if one is renamed. A card shows only when its whole path is out. Counts and dots are the path's own.
+// "Then choose where to go": the paths worth picking next, each looked up by name, so the build stops if one is renamed. A card shows only when its whole path is out. Counts are the path's own.
 import { Image } from 'astro:assets';
 import math from '../../assets/home/path-math.webp';
 import experiments from '../../assets/home/path-experiments.webp';
@@ -9,7 +9,6 @@ import program from '../../assets/home/path-first-program.webp';
 import codes from '../../assets/home/path-codebreaking.webp';
 import { lines, stops, isOpen } from '../../lib/curriculum.ts';
 import { lineTopic } from '../../lib/line-topic.ts';
-const LOOP = 'M52 34 H206 a28 28 0 0 1 28 28 V146 a28 28 0 0 1 -28 28 H52';
 const goals = [
   { want: 'Get the math', name: 'Math warm-up', picture: math },
   { want: 'See the famous experiments', name: 'Famous experiments', picture: experiments },
@@ -28,7 +27,6 @@ const all = [...stops.keys()].every(isOpen);
 {goals.length > 0 && <section class="goals page-band" aria-labelledby="goals-title">
   <div class="wrap">
     <h2 id="goals-title" class="big-title">Then choose where to go</h2>
-    <p class="lead">Each line is a path. Each dot is one lesson.</p>
     <ul>
       {goals.map((g) => (
         <li>
@@ -39,11 +37,10 @@ const all = [...stops.keys()].every(isOpen);
               <span class="go">See the path <span aria-hidden="true">→</span></span>
             </span>
             <span class="picture">
-              {/* The path comes in at the top of the card, goes round the picture and leaves at the bottom: one dot for each lesson. */}
+              {/* The path comes in at the top of the card, goes round the picture and leaves at the bottom. */}
               <svg viewBox="0 0 260 208" aria-hidden="true">
-                <path class="through" d="M34 -400 V16 a18 18 0 0 0 18 18 H206 a28 28 0 0 1 28 28 V146 a28 28 0 0 1 -28 28 H52 a18 18 0 0 0 -18 18 V608" />
-                <path class="side" d="M-400 34 H206 a28 28 0 0 1 28 28 V146 a28 28 0 0 1 -28 28 H-400" />
-                <path class="ring" d={LOOP} pathLength={g.stops.length} /><path class="hole" d={LOOP} pathLength={g.stops.length} />
+                <path class="through" d="M34 -400 V6 a18 18 0 0 0 18 18 H206 a28 28 0 0 1 28 28 V156 a28 28 0 0 1 -28 28 H52 a18 18 0 0 0 -18 18 V608" />
+                <path class="side" d="M-400 24 H206 a28 28 0 0 1 28 28 V156 a28 28 0 0 1 -28 28 H-400" />
               </svg>
               <Image src={g.picture} alt="" widths={[160, 320, 480]} sizes="(min-width: 64rem) 10rem, 7rem" />
             </span>
@@ -57,7 +54,6 @@ const all = [...stops.keys()].every(isOpen);
 
 <style>
   .goals { border-top: 1px solid var(--rule) }
-  .lead { margin-top: var(--s2); color: var(--ink-2) }
   ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin-top: var(--s4) }
   li { min-width: 0; container-type: inline-size }
   li a { position: relative; display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, 46%); height: 100%; min-height: 10rem; background: var(--plate); border: 1px solid var(--rule); border-radius: 1rem; overflow: hidden }
@@ -68,11 +64,8 @@ const all = [...stops.keys()].every(isOpen);
   .go { font-weight: 600; color: var(--signal) }
   .picture { position: relative; align-self: center; aspect-ratio: 260 / 208 }
   .picture svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--trail); stroke-width: 1.75 }
-  .ring, .hole { stroke-linecap: round; stroke-dasharray: 0 1; stroke-dashoffset: -.5 }
-  .ring { stroke-width: 12 }
   .side { display: none }
-  .hole { stroke: var(--plate); stroke-width: 8.5 }
-  img { position: absolute; inset: 24% 20% 24% 16%; width: 64%; height: 52%; object-fit: contain; filter: drop-shadow(0 .75rem .625rem var(--shade)) }
+  img { position: absolute; inset: 29% 23% 29% 27%; width: 50%; height: 42%; object-fit: contain; filter: drop-shadow(0 .75rem .625rem var(--shade)) }
   .all { margin-top: var(--s4) }
   /* Under 14em of card (large text on a phone): the picture takes its own row, and the line comes in from the side, clear of the words. */
   @container (max-width: 14em) {
@@ -87,5 +80,12 @@ const all = [...stops.keys()].every(isOpen);
     li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .625rem) }
     .words { padding-left: 2rem }
     h3 { font-size: 1.5rem }
+    /* The right column mirrors the left one: picture and line on the left. The picture itself is not flipped. */
+    @container (min-width: 14.01em) {
+      li:nth-child(even) a { grid-template-columns: minmax(0, 46%) minmax(min-content, 1fr) }
+      li:nth-child(even) .words { order: 1; padding: 1.25rem 2rem 1.25rem 0 }
+      li:nth-child(even) svg { transform: scaleX(-1) }
+      li:nth-child(even) img { inset-inline: 23% 27% }
+    }
   }
 </style>

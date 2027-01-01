@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path d="M55 20H105M60 20C38 40 34 80 80 80C126 80 122 40 100 20"/>
+<circle class="copper fill" cx="68" cy="60" r="5"/><circle class="copper fill" cx="90" cy="66" r="5"/><circle class="copper fill" cx="80" cy="48" r="5"/><circle class="teal fill" cx="80" cy="68" r="5"/><circle class="teal fill" cx="66" cy="46" r="5"/><circle class="teal fill" cx="94" cy="50" r="5"/>
+<path class="quiet" d="M112 30C132 18 134 50 120 52M124 46L120 52L127 55"/>
+</svg>

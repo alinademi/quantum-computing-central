@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle class="copper fill" cx="30" cy="64" r="3.5"/><circle class="copper fill" cx="41" cy="64" r="3.5"/><circle class="copper fill" cx="52" cy="64" r="3.5"/><circle class="copper fill" cx="63" cy="64" r="3.5"/><circle class="copper fill" cx="30" cy="53" r="3.5"/><circle class="copper fill" cx="41" cy="53" r="3.5"/><circle class="copper fill" cx="52" cy="53" r="3.5"/><circle class="copper fill" cx="63" cy="53" r="3.5"/><circle class="copper fill" cx="30" cy="42" r="3.5"/><circle class="copper fill" cx="41" cy="42" r="3.5"/><circle class="copper fill" cx="52" cy="42" r="3.5"/><circle class="copper fill" cx="63" cy="42" r="3.5"/><circle class="copper fill" cx="30" cy="31" r="3.5"/>
+<circle class="teal fill" cx="97" cy="64" r="3.5"/><circle class="teal fill" cx="108" cy="64" r="3.5"/><circle class="teal fill" cx="119" cy="64" r="3.5"/><circle class="teal fill" cx="130" cy="64" r="3.5"/><circle class="teal fill" cx="97" cy="53" r="3.5"/><circle class="teal fill" cx="108" cy="53" r="3.5"/><circle class="teal fill" cx="119" cy="53" r="3.5"/><circle class="teal fill" cx="130" cy="53" r="3.5"/><circle class="teal fill" cx="97" cy="42" r="3.5"/><circle class="teal fill" cx="108" cy="42" r="3.5"/><circle class="teal fill" cx="119" cy="42" r="3.5"/>
+<path class="quiet" d="M22 70H138"/>
+<path stroke-dasharray="4 4" d="M22 37H138"/>
+<text x="46" y="85">heads</text><text x="113" y="85">tails</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path class="copper" d="M10 24H64M56 18L64 24L56 30"/><path class="teal" d="M10 42H64M56 36L64 42L56 48"/>
+<path class="copper" d="M96 24H150M142 18L150 24L142 30"/><path class="teal" d="M150 42H96M104 36L96 42L104 48"/>
+<path class="quiet" d="M80 12V78"/>
+<text x="37" y="72">add</text><text x="123" y="72">cancel</text>
+</svg>

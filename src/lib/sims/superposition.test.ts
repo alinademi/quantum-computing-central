@@ -113,7 +113,7 @@ test('Batch: each copy follows the Born rule (frequency within 5 sigma)', () => 
   }
 });
 
-// ---- Guess, then run
+// ---- Guess how many runs give 0
 
 test('Hadamard on 0: odds are 1/2 and 1/2 and add to 1', () => {
   const p = s.hadamardOdds();
@@ -225,6 +225,7 @@ test('Verdict, word for word', () => {
 
 test('Given shots still arriving, then the report counts them and judges no guess yet', () => {
   assert.equal(s.running(3, 7), 'So far 3 zeros and 4 ones. Started as 0, a Hadamard gate gives a 50/50 split, so about 500 of each.');
+  assert.match(s.running(1, 2), /^So far 1 zero and 1 one\. /);
   for (const guess of [0, 500, 1000]) for (const zeros of [480, 500]) assert(s.running(500, 1000).length <= s.verdict(guess, zeros).length);
 });
 

@@ -114,8 +114,9 @@ test('no two pages share a title or a description', () => {
 });
 
 // FAQ. The lesson source is read here on its own, never from the JSON-LD under test.
-const strip = (s) => unescape(s.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim();
-const faqPairs = (html, tag) => [...html.matchAll(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>\\s*<p[^>]*>([\\s\\S]*?)</p>`, 'g'))].map((m) => [strip(m[1]), strip(m[2])]);
+// What a screen reader alone hears, such as "opens in a new tab", is not part of a question or answer.
+const strip = (s) => unescape(s.replace(/<span class="visually-hidden">[^<]*<\/span>/g, '').replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim();
+const faqPairs = (html, tag) => [...html.matchAll(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>\\s*(?:<p class="label"[^>]*>[^<]*</p>\\s*)?<p[^>]*>([\\s\\S]*?)</p>`, 'g'))].map((m) => [strip(m[1]), strip(m[2])]);
 const faqLd = (p) => {
   const found = p.ld.map((raw) => JSON.parse(raw)).filter((b) => b['@type'] === 'FAQPage');
   assert.equal(found.length, 1, `${p.route}: one FAQPage`);
@@ -123,7 +124,7 @@ const faqLd = (p) => {
 };
 const quoted = (fm, key) => { const m = fm.match(new RegExp(`^\\s*${key}: ("(?:[^"\\\\]|\\\\.)*")\\s*$`, 'm')); assert.ok(m, `frontmatter ${key}`); return JSON.parse(m[1]); };
 
-test('every lesson ends with two questions: its answer and its myth truth, as visible text and as FAQPage', () => {
+test('every lesson has two questions: its answer and its myth truth, as visible text and as FAQPage', () => {
   const lessons = pages.filter((p) => p.route.startsWith('/learn/') && p.route !== '/learn/');
   // Every lesson file has its page, whatever the set of lessons is.
   assert.equal(lessons.length, readdirSync('src/content/stops').filter((f) => f.endsWith('.mdx')).length);
@@ -135,21 +136,28 @@ test('every lesson ends with two questions: its answer and its myth truth, as vi
     const body = readFileSync(p.file, 'utf8');
     const title = strip(body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]);
     const expected = [[`What does the ${title.replace(/^(the|an?) /i, '')} lesson teach?`, answer], [`Is this true? ${claim}`, truth]];
-    const section = body.split('id="faq-title"')[1]?.split('</section>')[0];
-    assert.ok(section, `${id}: Questions section`);
-    assert.equal(strip(body.match(/<h2 id="faq-title"[^>]*>([\s\S]*?)<\/h2>/)[1]), 'Questions');
-    assert.deepEqual(faqPairs(section, 'h3'), expected, `${id}: visible questions`);
+    // The myth card, then the question: the same two pairs as the FAQPage, each on the page once.
+    const from = body.indexOf('<aside class="myth"'), to = body.indexOf('</section>', body.indexOf('id="faq-title"'));
+    assert.ok(from > 0 && to > from, `${id}: the myth, then the question`);
+    assert.equal(strip(body.match(/<h2 id="faq-title"[^>]*>([\s\S]*?)<\/h2>/)[1]), 'Question');
+    assert.deepEqual(faqPairs(body.slice(from, to), 'h3'), expected.toReversed(), `${id}: visible questions`);
     assert.deepEqual(faqLd(p), expected, `${id}: FAQPage`);
-    assert.ok(body.lastIndexOf('id="faq-title"') > body.lastIndexOf('id="refs-title"'), `${id}: after Learn more`);
+    assert.ok(body.indexOf('id="faq-title"') < body.search(/id="(next|near)-title"/), `${id}: before Next step`);
   }
 });
 
-test('/faq/ has five questions, and its FAQPage equals the visible text', () => {
+test('/faq/ has at least 25 questions in groups, its FAQPage equals the visible text, and its lesson links land', () => {
   const p = pages.find((x) => x.route === '/faq/');
   assert.ok(p, '/faq/ is built');
   const main = readFileSync(p.file, 'utf8').match(/<main[\s\S]*<\/main>/)[0];
-  const visible = faqPairs(main, 'h2');
-  assert.equal(visible.length, 5);
+  const visible = faqPairs(main, 'h3');
+  assert.ok(visible.length >= 25, `${visible.length} questions`);
+  assert.equal(new Set(visible.map(([q]) => q)).size, visible.length, 'no question twice');
+  const groups = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => strip(m[1]));
+  assert.deepEqual(groups, ['Starting out', 'How quantum computers work', 'Myths and news', 'This site']);
+  const lessonLinks = [...main.matchAll(/href="(\/learn\/[^"]*)"/g)].map((m) => m[1]);
+  assert.ok(lessonLinks.length > 0);
+  for (const href of lessonLinks) assert.ok(existsSync(join(dist, href, 'index.html')), `${href} is built`);
   assert.deepEqual(faqLd(p), visible);
   for (const [q, a] of visible) assert.ok(q.endsWith('?') && a.length > 20 && !a.includes(String.fromCharCode(0x2014)), q);
 });

@@ -53,7 +53,7 @@ const cols = ['boom', 'safe', 'other'].map((k, i) => ({ k, name: pileNames('basi
           <output for={`${uid}-n`} class="doto">{N0}</output>
         </div>
         <input id={`${uid}-n`} type="range" min={N_MIN} max={N_MAX} step="1" value={N0} />
-        <p class="turn-note" data-turn-note>{turnNote(N0)}</p>
+        <p class="turn-note" data-turn-note data-room={room(Array.from({ length: N_MAX - N_MIN + 1 }, (_, i) => turnNote(N_MIN + i)))}>{turnNote(N0)}</p>
       </div>
     </div>
   </div>
@@ -84,7 +84,6 @@ const cols = ['boom', 'safe', 'other'].map((k, i) => ({ k, name: pileNames('basi
 
   <p class="tool-readout" aria-live="polite" data-room={room([longest('basic', BOMB0, N0)])}>{describe('basic', BOMB0, N0, [0, 0, 0])}</p>
 
-  <p class="note">Each dot is one bomb, tested by one photon. Every result is a random draw that follows the Born rule. The dashed line is where the exact chance says each pile should reach. Ideal parts: no photon is lost. No real bombs: labs test the idea with photons and no bombs.</p>
 </qce-bomb-tester>
 
 <script>

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readdirSync,readFileSync} from 'node:fs';
-import {validLabModels} from './lab-model.ts';
+import {firstLabId,labId,validLabModels} from './lab-model.ts';
 
 test('every MDX Lab declares an allowed model',()=>{
   const files=readdirSync('src',{recursive:true,encoding:'utf8'}).filter(f=>f.endsWith('.mdx'));
@@ -28,4 +28,21 @@ test('Given a sparse Lab model array, When validating, Then no absent or inherit
   const inherited=Array(1);Object.setPrototypeOf(inherited,Object.assign(Object.create(Array.prototype),{0:'Exact simulation'}));
   assert.equal(validLabModels(inherited),false);
   assert.equal(validLabModels(['Exact simulation','Ideal probabilities']),true);
+});
+
+test('Given lesson source, then the first lab gives the id of the "Try it" link',()=>{
+  assert.equal(labId('Make AND undoable'),'lab-make-and-undoable');
+  assert.equal(firstLabId('text\n<Lab title="Sample detections, then mark the slit" model="Exact simulation">\n</Lab>\n<Lab title="Second">'),'lab-sample-detections-then-mark-the-slit');
+  assert.equal(firstLabId('A lesson with no lab. <Depth level="kid">'),undefined);
+});
+test('every lesson with a Lab has a first lab id',()=>{
+  for(const f of readdirSync('src/content/stops')){
+    const source=readFileSync('src/content/stops/'+f,'utf8');
+    assert.equal(!!firstLabId(source),/<Lab\b/.test(source),f);
+  }
+});
+
+// The site search reads quoted strings in braces (search.ts), not goal="...": write goal and start as {'...'}.
+test('a lab goal is written where the site search reads it',()=>{
+  for(const f of readdirSync('src/content/stops')) assert.doesNotMatch(readFileSync('src/content/stops/'+f,'utf8'),/<Lab\b[^>]*?\s(?:goal|start)="/,f);
 });

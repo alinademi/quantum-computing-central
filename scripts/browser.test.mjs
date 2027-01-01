@@ -8,6 +8,7 @@ import { createServer } from 'node:net';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
+import { createRequire } from 'node:module';
 import { before, after, test } from 'node:test';
 import { chromium, webkit } from 'playwright';
 import axe from 'axe-core';
@@ -25,7 +26,7 @@ import { events, kindLabel } from '../src/lib/timeline.ts';
 const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const routes = ['/', '/map/', '/mindmap/', '/words/', '/timeline/', '/faq/', '/search/', '/tools/', '/blog/', '/blog/why-learn-quantum-now/'];
+const routes = ['/', '/map/', '/mindmap/', '/words/', '/timeline/', '/faq/', '/search/', '/tools/', '/blog/', '/blog/why-learn-quantum-now/', '/blog/what-the-nist-post-quantum-standards-change/'];
 const lessons = ['binary', 'cnot', 'hadamard', 'measurement', 'private-capacity'];
 // A coming lesson may not be named in the curriculum, so an unknown name has no id and is not out.
 const isOut = id => !!id && existsSync(resolve('dist/learn', id, 'index.html'));
@@ -85,10 +86,15 @@ function builtHeaders(path = '/*') {
 }
 async function applyHeaders(page, headers = builtHeaders()) {
   await page.route('**/*', async route => {
-    if (route.request().resourceType() !== 'document') return route.continue();
-    // The preview server drops an idle kept-alive connection now and then.
-    const response = await route.fetch({ maxRetries: 3 });
-    await route.fulfill({ response, headers: { ...response.headers(), ...headers } });
+    const isPage = route.request().resourceType() === 'document';
+    try {
+      // The preview server drops an idle kept-alive connection now and then: a page, a lab's script or a font is asked for again.
+      const response = await route.fetch({ maxRetries: 3 });
+      await route.fulfill({ response, ...(isPage && { headers: { ...response.headers(), ...headers } }) });
+    } catch (e) {
+      // A test may close its page while a file is still on its way.
+      if (isPage || !/disposed|closed/.test(e.message)) throw e;
+    }
   });
 }
 
@@ -161,7 +167,7 @@ async function checkLevels(page, width, lesson) {
       assert.equal(await page.locator('.katex-html').count(), 0, 'No duplicate visual KaTeX subtree');
       // If display math exceeds its own width, it must scroll independently and be keyboard reachable.
       await page.waitForFunction(() => [...document.querySelectorAll('[data-depth="engineer"] .katex:has(> math[display="block"])')]
-        .every(el => el.scrollWidth <= el.clientWidth || (el.tabIndex === 0 && el.getAttribute('aria-label') === 'Scrollable equation')));
+        .every(el => el.scrollWidth <= el.clientWidth || (el.tabIndex === 0 && /^Scrollable equation( \d+)?$/.test(el.getAttribute('aria-label')))));
     }
     await checkLayout(page);
     await checkAxe(page, `${width}px ${lesson} ${level}`);
@@ -413,7 +419,7 @@ for (const lesson of ['circuit-identities', 'controlled-gates', 'info-reconcilia
       assert.equal(stops, 0, `${at}: a box that scrolls has no keyboard stop`);
       for (const box of await page.locator('[data-depth="engineer"] .katex[role="region"]').all()) {
         assert.equal(await box.getAttribute('tabindex'), '0');
-        assert.equal(await box.getAttribute('aria-label'), 'Scrollable equation');
+        assert.match(await box.getAttribute('aria-label'), /^Scrollable equation( \d+)?$/);
         await box.evaluate(el => { el.scrollLeft = 0; });
         await box.focus();
         assert(await box.evaluate(el => el === document.activeElement), `${at}: the box takes focus`);
@@ -427,8 +433,9 @@ for (const lesson of ['circuit-identities', 'controlled-gates', 'info-reconcilia
     };
     for (const width of [320, 375, 390]) {
       await open(width);
-      const over = await page.evaluate(() => new Promise(done => requestAnimationFrame(() => setTimeout(() => done(document.documentElement.scrollWidth - innerWidth), 100))));
-      assert(over <= 0, `${width}px: the page slides by ${over}px`);
+      // A still page, as formulas() waits for one: a slide that stays still fails.
+      await page.waitForFunction(() => document.documentElement.scrollWidth <= innerWidth, undefined, { timeout: 5000 })
+        .catch(async () => assert.fail(`${width}px: the page slides by ${await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)}px`));
       await formulas(`${width}px`);
     }
     // A formula that fits a wide window must be found when the window narrows or the text grows.
@@ -441,6 +448,21 @@ for (const lesson of ['circuit-identities', 'controlled-gates', 'info-reconcilia
   } finally { await engine.close(); }
 });
 
+// Given a level with a formula wider than a phone, when the reader opens it, then it is boxed in that same step, before
+// anything is painted: nothing sticks out for a frame.
+test('WebKit: circuit-identities Deep dive never sticks out, also at the moment it opens', { timeout: 180_000, skip: noWebkit || notOut('/learn/circuit-identities/') }, async () => {
+  const engine = await webkit.launch();
+  try {
+    const page = await engine.newPage({ viewport: { width: 320, height: 800 }, reducedMotion: 'reduce' });
+    await page.goto(`${origin}/learn/circuit-identities/`);
+    await page.evaluate(() => document.fonts.ready);
+    const over = await page.evaluate(() => {
+      document.querySelector('input[name="depth"][value="engineer"]').click();
+      return document.documentElement.scrollWidth - innerWidth;
+    });
+    assert(over <= 0, `the page slides by ${over}px as the level opens`);
+  } finally { await engine.close(); }
+});
 for (const width of widths) for (const colorScheme of ['light','dark']) for (const lesson of ['concatenated-codes','error-suppression','mitigation-zoo','qldpc','transversal-gates']) test(`math scroll ${width}px ${colorScheme} ${lesson}`, { timeout: 180_000, skip: notOut(`/learn/${lesson}/`) }, () => visit(width, `/learn/${lesson}/`, async page => {
   await page.emulateMedia({ colorScheme });
   await checkLevels(page, width, lesson);
@@ -454,7 +476,7 @@ for (const width of widths) for (const colorScheme of ['light','dark']) for (con
     await box.focus();
     assert.equal(await box.getAttribute('tabindex'), '0');
     assert.equal(await box.getAttribute('role'), 'region');
-    assert.match(await box.getAttribute('aria-label'), /^Scrollable (equation|table)$/);
+    assert.match(await box.getAttribute('aria-label'), /^Scrollable (equation( \d+)?|table)$/);
     await page.keyboard.press('ArrowRight');
     await page.waitForFunction(el => el.scrollLeft > 0, await box.elementHandle());
     await checkLayout(page);
@@ -564,6 +586,10 @@ async function pickLevel(page, level) {
 // Every lesson route at root 200% (text-enlargement proxy, not browser zoom), each depth level: no page overflow.
 // Several pages per test keep the run to minutes. Wide tables and formulas scroll in their own box.
 const lessonRoutes = readdirSync(resolve('dist/learn'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => `/learn/${d.name}/`);
+// ONLY=bloch,phase: the tests that walk over all lessons open those alone. A name that is no lesson stops the run.
+const only = process.env.ONLY?.split(',');
+for (const id of only ?? []) assert(lessonRoutes.includes(`/learn/${id}/`), `ONLY names no built lesson: "${id}"`);
+const wanted = route => !only || only.includes(route.split('/')[2]);
 const lessonFiles = readdirSync(resolve('src/content/stops')).filter(f => f.endsWith('.mdx')).length;
 // A CI push sweeps light only; a local run sweeps both.
 const sweepColors = event => event === 'push' ? ['light'] : ['light', 'dark'];
@@ -574,7 +600,7 @@ test('all-lessons sweep: light only on a push to main, both colors otherwise', (
 });
 for (const width of widths) for (const colorScheme of sweepColors(process.env.GITHUB_EVENT_NAME)) test(`enlarged text, all lessons ${width}px ${colorScheme}`, { timeout: 900_000 }, async () => {
   assert.equal(lessonRoutes.length, lessonFiles, 'Lesson routes come from dist/learn, one per lesson file');
-  const failures = [], queue = [...lessonRoutes];
+  const failures = [], queue = lessonRoutes.filter(wanted);
   await Promise.all(Array.from({ length: 6 }, async () => {
     for (let route; (route = queue.shift());) {
       const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce', colorScheme });
@@ -751,12 +777,10 @@ for (const width of widths) test(`map heading says how many lessons are out ${wi
 
 // One clear start. Bits and coins opens First steps with Qubit next and never says its path ends.
 for (const width of widths) test(`${width}px /learn/probabilistic-bits/ is the start of First steps`, { timeout: 180_000 }, () => visit(width, '/learn/probabilistic-bits/', async page => {
-  const bar = page.locator('.lines-here').filter({ hasText: 'First steps path' });
-  assert.equal(await bar.count(), 1);
-  assert.equal(await bar.locator('b').innerText(), 'Bits and coins');
-  assert.equal(await bar.locator('a').count(), 1, 'Only a next link, no previous');
-  assert.match(await bar.locator('a').innerText(), /^Qubit/);
-  assert.equal(await bar.locator('a').getAttribute('href'), '/learn/qubit/');
+  assert.equal(await page.locator('main .paths').count(), 0, 'One path and no previous lesson: only the Next button');
+  const button = page.locator('main section.next-step a.next-btn');
+  assert.match(await button.innerText(), /^Next on First steps: Qubit/);
+  assert.equal(await button.getAttribute('href'), '/learn/qubit/');
   const text = await page.locator('main').innerText();
   assert.doesNotMatch(text, /The end of this path/);
   assert.doesNotMatch(text, /Start here/);
@@ -764,7 +788,7 @@ for (const width of widths) test(`${width}px /learn/probabilistic-bits/ is the s
   await checkAxe(page, `${width}px probabilistic-bits start`);
 }));
 
-// Every built page: no "Start here" (only a link to Bits and coins may say it), "No prerequisites." for a stop with no Needs,
+// Every built page: no "Start here" (only a link to Bits and coins may say it; the FAQ's copy of its text for search engines does not count), "No prerequisites." for a stop with no Needs,
 // and no "The end of this path" on a stop that has a next stop on a line. The lines are read here from docs/curriculum.md, not from the site code.
 test('built pages: Start here only points at Bits and coins, and no path ends before its next stop', () => {
   const files = dir => readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? files(resolve(dir, e.name)) : e.name.endsWith('.html') ? [resolve(dir, e.name)] : []);
@@ -774,7 +798,7 @@ test('built pages: Start here only points at Bits and coins, and no path ends be
   assert(hasNext.has('probabilistic-bits') && hasNext.size > 100, 'The lines were read');
   const pages = files(resolve('dist')).map(file => ({ file, html: readFileSync(file, 'utf8') }));
   assert(pages.length > lessonFiles);
-  const startHere = pages.filter(p => /Start here/.test(p.html.replace(/<a [^>]*href="\/learn\/probabilistic-bits\/"[^>]*>[\s\S]*?<\/a>/g, '')));
+  const startHere = pages.filter(p => /Start here/.test(p.html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<a [^>]*href="\/learn\/probabilistic-bits\/"[^>]*>[\s\S]*?<\/a>/g, '')));
   assert.deepEqual(startHere.map(p => p.file), [], 'Start here outside a link to Bits and coins');
   const endsEarly = [...hasNext].filter(id => existsSync(resolve('dist/learn', id, 'index.html')) && /The end of this path/.test(readFileSync(resolve('dist/learn', id, 'index.html'), 'utf8')));
   assert.deepEqual(endsEarly, [], 'End of path shown before the next stop on a line');
@@ -784,11 +808,12 @@ test('built pages: Start here only points at Bits and coins, and no path ends be
 // Next step. The block after the lesson text: one big Next button on the first line that goes on, smaller links for the other lines,
 // a note for each line the stop ends. Expectations below are counted by hand from the Lines table in docs/curriculum.md, not taken from the site code.
 const nextCases = {
-  qubit: { button: 'Next on First steps: Superposition →', href: '/learn/superposition/', label: 'Step 2 of 11 done.', also: [], finished: null },
-  'no-cloning': { button: 'Next on Secret keys: BB84 →', href: '/learn/bb84/', label: 'You are on step 2 of 11 on Secret keys.', also: [], finished: 'You finished the Spooky action path.', ends: 'Spooky action' },
+  qubit: { button: 'Next on First steps: Superposition →', href: '/learn/superposition/', label: 'Step 2 of 11 done.', prev: '/learn/probabilistic-bits/', finished: null },
+  'no-cloning': { button: 'Next on Secret keys: BB84 →', href: '/learn/bb84/', label: 'You are on step 2 of 11 on Secret keys.',
+    paths: ['Spooky action path (step 8 of 8) ← No faster-than-light messages No-cloning', 'Secret keys path (step 2 of 11) ← Crypto basics: keys, one-time pad, public keys No-cloning BB84 →'], finished: 'You finished the Spooky action path.', ends: 'Spooky action' },
   oracles: { button: 'Next on Classical inside quantum: Quantum arithmetic →', href: '/learn/quantum-arithmetic/', label: 'You are on step 7 of 8 on Classical inside quantum.',
-    also: ['Also on Oracle problems (step 1 of 7): next Phase kickback', 'Also on Search (step 1 of 10): next Phase kickback'], finished: null },
-  universal: { button: null, also: [], finished: 'You finished the Circuit builder path.', ends: 'Circuit builder' },
+    paths: ['Classical inside quantum path (step 7 of 8) ← Uncomputation Oracles Quantum arithmetic →', 'Oracle problems path (step 1 of 7) Oracles Phase kickback →', 'Search path (step 1 of 10) Oracles Phase kickback →'], finished: null },
+  universal: { button: 'Practice with gates →', href: '/tools/', label: 'You finished the Circuit builder path.', prev: '/learn/circuit-identities/', finished: 'You finished the Circuit builder path.', ends: 'Circuit builder' },
   'stochastic-matrices': { button: null, none: true },
 };
 for (const width of widths) for (const [id, expected] of Object.entries(nextCases)) test(`${width}px /learn/${id}/ end of the lesson: Next step`, { timeout: 180_000, skip: !builtIds.has(id) && 'the lesson is not out' }, () => visit(width, `/learn/${id}/`, async page => {
@@ -802,24 +827,36 @@ for (const width of widths) for (const [id, expected] of Object.entries(nextCase
     assert.equal(await block.count(), 1);
     const text = await block.innerText();
     const buttons = block.locator('.btn');
-    assert.equal(await buttons.count(), want.button ? 1 : 0, 'Exactly one big Next button, or none when every line ends here');
+    assert.equal(await buttons.count(), want.button ? 1 : 0, 'Exactly one big button, or none when every line ends here; Circuit builder ends with the gate exercises');
     if (want.button) {
       assert.equal((await buttons.innerText()).replace(/\s+/g, ' ').trim(), want.button);
       assert.equal(await buttons.getAttribute('href'), want.href);
       assert(text.includes(want.label), `${text} shows "${want.label}"`);
     }
-    const whole = (await block.textContent()).replace(/\s+/g, ' '); // textContent: a folded list is still there
-    for (const line of want.also) assert(whole.includes(line), `${whole} has "${line}"`);
-    assert.equal(await block.locator('ul.also li').count(), want.also?.length ?? 0);
+    // One path: a link back. More paths: one fold, closed at first, with each path once.
+    const back = page.locator('main p.prev a'), fold = page.locator('main details.paths');
+    assert.deepEqual(await back.evaluateAll(all => all.map(a => a.getAttribute('href'))), want.prev ? [want.prev] : []);
+    assert.equal(await fold.count(), want.paths ? 1 : 0);
+    if (want.paths) {
+      const summary = fold.locator('summary'), rows = fold.locator('.lines-here');
+      assert.equal(await summary.innerText(), `All ${want.paths.length} paths with this lesson`);
+      assert((await summary.boundingBox()).height >= 24, 'Summary target is at least 24px');
+      assert.equal(await rows.first().isVisible(), false, 'Closed at first');
+      await summary.press('Enter');
+      // A length is said, and a lesson linked, only when it is out.
+      for (const [i, text] of (await rows.allInnerTexts()).entries()) if (lineRows.get(want.paths[i].split(' path ')[0]).every(x => builtIds.has(x))) assert.equal(text.replace(/\s+/g, ' ').trim(), want.paths[i]);
+      assert.equal(await rows.count(), want.paths.length);
+      assert(await rows.last().isVisible());
+    }
     if (want.finished) {
       assert(text.replace(/\s+/g, ' ').includes(want.finished), `${text} says "${want.finished}"`);
       assert.equal(await block.getByRole('link', { name: 'See all paths in All lessons' }).getAttribute('href'), '/map/');
     } else assert.doesNotMatch(text, /You finished/);
-    // The block sits right after the lesson text and before "Where this lesson sits".
+    // The block sits right after the lesson text and before "Before and after this lesson".
     assert(await page.evaluate(() => {
       const next = document.querySelector('main section.next-step'), body = document.querySelector('main .body'), near = document.querySelector('main .near');
       return !!(body.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(next.compareDocumentPosition(near) & Node.DOCUMENT_POSITION_FOLLOWING);
-    }), 'Order: lesson text, Next step, Where this lesson sits');
+    }), 'Order: lesson text, Next step, Before and after this lesson');
   }
   await checkLayout(page);
   await checkAxe(page, `${width}px ${id} next step`);
@@ -853,9 +890,15 @@ test('built pages: every lesson on a line ends with the right Next block, and a 
     const on = rows.filter(r => r.ids.includes(id)), goesOn = on.filter(r => built.includes(r.ids[r.ids.indexOf(id) + 1]));
     const ends = on.filter(r => r.ids.at(-1) === id && whole(r));
     const count = re => (html.match(re) ?? []).length;
-    const got = { block: count(/<section class="next-step\b/g), buttons: count(/class="btn next-btn\b/g), also: count(/Also on /g), finished: count(/You finished the /g) };
-    const want = { block: goesOn.length || ends.length ? 1 : 0, buttons: goesOn.length ? 1 : 0, also: Math.max(goesOn.length - 1, 0), finished: ends.length ? 1 : 0 };
+    const got = { block: count(/<section class="next-step\b/g), buttons: count(/class="btn next-btn\b/g), rows: count(/<p class="lines-here\b/g), back: count(/<p class="paths prev\b/g), finished: count(/You finished the /g) };
+    const want = { block: goesOn.length || ends.length ? 1 : 0, buttons: goesOn.length || ends.some(r => r.name === 'Circuit builder') ? 1 : 0, ...on.length === 1 && (goesOn.length || ends.length) ? { rows: 0, back: built.includes(on[0].ids[on[0].ids.indexOf(id) - 1]) ? 1 : 0 } : { rows: on.length, back: 0 }, finished: ends.length ? 1 : 0 };
     if (JSON.stringify(got) !== JSON.stringify(want)) wrong.push(`${id}: got ${JSON.stringify(got)} want ${JSON.stringify(want)}`);
+    // Every lesson before and after it on any path is linked at the end of the page.
+    const end = html.slice(html.indexOf('<section class="next-step'), html.indexOf('<section class="near'));
+    for (const r of on) for (const step of [-1, 1]) {
+      const by = r.ids[r.ids.indexOf(id) + step];
+      if (built.includes(by) && !(want.block ? end : html).includes(`href="/learn/${by}/"`)) wrong.push(`${id}: no link to ${by} on ${r.name}`);
+    }
     if (goesOn.length) {
       const k = goesOn[0].ids.indexOf(id);
       // a stop on First steps says "Step N of 11 done." for that line (also at its end, Entanglement) instead of "You are on step".
@@ -882,7 +925,7 @@ const tidy = text => text.replace(/\s+/g, ' ').trim();
 test('home at 390px: the first screen has the beginner promise and the button, and no counts', { timeout: 180_000 }, () => visit(390, '/', async page => {
   await page.setViewportSize({ width: 390, height: 844 });
   const text = tidy(await page.locator('.hero .hero-in').innerText());
-  assert(text.includes('Free. No account. No math to start.'), text); // the label style keeps normal case
+  assert.equal(text, 'Learn quantum computing one measurement at a time. Start learning → I know the basics, show all lessons');
   assert.doesNotMatch(text, /\d|planned|regions?|lines?|stops?|built/i, 'No counts in the hero');
   const button = page.locator('.hero').getByRole('link', { name: 'Start learning', exact: true });
   assert.equal(await button.getAttribute('href'), '/learn/probabilistic-bits/');
@@ -980,7 +1023,7 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`$
   assert((await block.innerText()).includes('Step 3 of 11 done.'));
   assert.equal(await block.locator('.btn').count(), 1, 'Exactly one Next button');
   assert.equal(tidy(await block.locator('.btn').innerText()), 'Next on First steps: Measurement →');
-  assert.equal(await block.locator('details').count(), 0, 'Nothing to fold on this page');
+  assert.equal(await page.locator('main details.paths').count(), 0, 'Nothing to fold on this page');
   assert.doesNotMatch(await block.innerText(), /You are on step/);
   assert(await page.evaluate(() => {
     const done = [...document.querySelectorAll('main section.next-step p')].find(p => /done\./.test(p.textContent));
@@ -1001,60 +1044,55 @@ for (const [i, id] of beginnerPath.entries()) test(`/learn/${id}/ is step ${i + 
   const button = tidy(await block.locator('.btn').innerText());
   assert.equal(await block.locator('.btn').count(), 1, 'Exactly one Next button');
   if (id === 'entanglement') {
-    assert(text.includes('The First steps path is done.'));
+    assert(text.includes('You finished the First steps path.'));
     assert.equal(await block.getByRole('link', { name: 'See all paths in All lessons' }).getAttribute('href'), '/map/');
     assert.equal(button, 'Next on Spooky action: EPR paradox →');
-    assert(text.includes('Also on Quantum communication'));
+    assert((await page.locator('main details.paths').textContent()).includes('Quantum communication path'));
   } else {
-    assert(!text.includes('path is done'));
+    assert(!text.includes('You finished'));
     assert.equal(button, `Next on First steps: ${stepNames[i + 1]} →`);
   }
-  const fold = block.locator('details');
-  // Quantum coin flips has other paths to fold only when the next lesson on one is out.
-  const folded = id === 'entanglement' || (id === 'quantum-random' && isOut('randomness-extraction'));
+  const fold = page.locator('main details.paths');
+  const folded = [...lineRows.values()].filter(ids => ids.includes(id)).length > 1;
   assert.equal(await fold.count(), folded ? 1 : 0);
   if (folded) {
     assert.equal(await fold.evaluate(el => el.open), false, 'Folded at first');
     assert(await fold.locator('summary').isVisible());
-    assert(!(await fold.locator('summary').textContent()).includes('Also on'), 'The summary is not an "Also on" line');
-    assert.equal(await fold.locator('li').first().isVisible(), false, 'The other lines are hidden');
+    assert.equal(await fold.locator('.lines-here').first().isVisible(), false, 'The paths are hidden');
     assert((await fold.locator('summary').boundingBox()).height >= 24, 'Summary target is at least 24px');
     await fold.locator('summary').click();
-    assert(await fold.locator('li').first().isVisible(), 'Opening shows them');
-    assert((await fold.locator('li').first().innerText()).startsWith('Also on '), 'Opened list keeps the Also on lines');
+    assert(await fold.locator('.lines-here').first().isVisible(), 'Opening shows them');
   }
   await checkLayout(page);
   await checkAxe(page, `390px ${id} beginner step`);
 }));
 
-test('a stop not on First steps has no First steps line, no step done and its other lines in the open', { timeout: 180_000, skip: notOut('/learn/grover/') || notOut('/learn/oracles/') }, async () => {
+test('a stop not on First steps has no First steps line, and no step done', { timeout: 180_000, skip: notOut('/learn/grover/') || notOut('/learn/oracles/') }, async () => {
   await visit(390, '/learn/grover/', async page => {
     assert.equal(await page.locator('main .first-steps').count(), 0);
     assert.doesNotMatch(await page.locator('main section.next-step').innerText(), /Step \d+ of \d+ done/);
   });
   await visit(390, '/learn/oracles/', async page => {
     assert.equal(await page.locator('main .first-steps').count(), 0);
-    assert.equal(await page.locator('main section.next-step details').count(), 0, 'No fold off the beginner path');
-    assert(await page.locator('main section.next-step ul.also li').first().isVisible(), 'Other lines show');
     assert((await page.locator('main section.next-step .pos').innerText()).startsWith('You are on step 7 of 8 on Classical inside quantum.'));
   });
 });
 
-// Level switch first. Lesson order: head, level tabs, lesson text, Myth box, Next step, Where this lesson sits.
+// Level switch first. Lesson order: head, level tabs, lesson text, Myth box, Next step, Before and after this lesson.
 // Checked on a plain lesson, the first stop and one with a lab: document order, keyboard Tab order, and the level choice kept on the next lesson.
 for (const width of widths) for (const id of ['qubit', 'probabilistic-bits', 'hadamard']) test(`${width}px /learn/${id}/ level switch comes before the Myth box`, { timeout: 180_000 }, () => visit(width, `/learn/${id}/`, async page => {
-  const order = ['.level', 'fieldset.dial', '#what', '[data-depth="kid"]', '.myth', 'section.next-step', '.near'];
+  const order = ['.level', 'fieldset.dial', '#what', '[data-depth="kid"]', '.myth', '#faq-title', 'section.next-step', '.near'];
   for (const sel of order) assert.equal(await page.locator(`main ${sel}`).count(), 1, `${sel} is on the page once`);
   const wrong = await page.evaluate(order => order.slice(1).map((sel, i) => [order[i], sel])
     .filter(([a, b]) => !(document.querySelector(`main ${a}`).compareDocumentPosition(document.querySelector(`main ${b}`)) & Node.DOCUMENT_POSITION_FOLLOWING)).map(p => p.join(' before ')), order);
-  assert.deepEqual(wrong, [], 'Order: head, level switch, lesson text, Myth, Next step, Where this lesson sits');
+  assert.deepEqual(wrong, [], 'Order: head, level switch, lesson text, Myth, Next step, Before and after this lesson');
   // The level tabs are the first control of the lesson column, right above the text, and the Myth box is on screen below the lesson text.
   const y = sel => page.locator(`main ${sel}`).first().evaluate(el => el.getBoundingClientRect().top + scrollY);
   assert(await y('fieldset.dial') < await y('.body'), 'Level switch is above the lesson text');
   assert(await y('.body') < await y('.myth'), 'Myth box is below the lesson text');
   assert(await page.locator('main .myth').isVisible(), 'Myth box still shows');
   // Keyboard: Tab from the end of the lesson top (and, when wide, of the side column) lands on the tabs, then moves on into the lesson text (or past it when it has no control).
-  await page.evaluate(() => { const before = [...document.querySelectorAll('main .page-head a, main .side a')].filter(a => a.checkVisibility()).at(-1) ?? document.querySelector('main .level'); if (before.tabIndex < 0) before.tabIndex = -1; before.focus(); });
+  await page.evaluate(() => { const before = [...document.querySelectorAll('main .page-head a, main .side:has(.path-list) a')].filter(a => a.checkVisibility()).at(-1) ?? document.querySelector('main .level'); if (before.tabIndex < 0) before.tabIndex = -1; before.focus(); });
   await page.keyboard.press('Tab');
   assert(await page.evaluate(() => document.activeElement.matches('fieldset.dial input[name="depth"]')), 'First Tab after the title block reaches the level switch');
   assert(await page.evaluate(() => document.activeElement.checked), 'Tab enters the group at the chosen level');
@@ -1379,9 +1417,9 @@ test('header sticks in a 320x256 window and its open Menu fits', { timeout: 180_
   await checkLayout(page);
 }));
 
-// Phone menu. Below 77rem the header is one row (logo, name, Menu) and the nine links and the theme switch sit in a native <details> panel under it.
-// Expectations are written out by hand (60px, 44px targets, the nine header links), not read from the page script.
-const menuHrefs = ['/learn/probabilistic-bits/', '/map/', '/mindmap/', '/timeline/', '/tools/', '/words/', '/blog/', '/faq/', '/search/'];
+// Phone menu. Below 77rem the header is one row (logo, name, Menu) and the eight links and the theme switch sit in a native <details> panel under it.
+// Expectations are written out by hand (60px, 44px targets, the eight header links), not read from the page script.
+const menuHrefs = ['/learn/probabilistic-bits/', '/map/', '/mindmap/', '/timeline/', '/words/', '/blog/', '/faq/', '/search/'];
 const menuOpen = page => page.evaluate(() => document.querySelector('body > header details').open);
 const headerStops = page => page.evaluate(() => [...document.querySelectorAll('body > header a, body > header summary')].filter(e => e.checkVisibility()).map(e => e.tagName === 'SUMMARY' ? 'summary' : e.getAttribute('href')));
 const focusAt = page => page.evaluate(() => {
@@ -1566,10 +1604,10 @@ test('at 1231px the Menu shows, at 1232px (77rem) the inline links', { timeout: 
   await visit(1232, '/', async page => assert.deepEqual(await headerStops(page), ['/', ...menuHrefs]));
 });
 
-// all nine links and the switch on one row from 77rem.
+// all eight links and the switch on one row from 77rem.
 const headerRow = page => page.evaluate(() => [...document.querySelectorAll('body > header :is(a, button, summary)')].filter(e => e.checkVisibility())
   .map(e => { const r = e.getBoundingClientRect(); return { mid: (r.top + r.bottom) / 2, left: r.left, right: r.right }; }));
-for (const width of [1232, 1280, 1920]) for (const colorScheme of ['light', 'dark']) test(`${width}px ${colorScheme} header: the nine links and the switch are on one row`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
+for (const width of [1232, 1280, 1920]) for (const colorScheme of ['light', 'dark']) test(`${width}px ${colorScheme} header: the eight links and the switch are on one row`, { timeout: 180_000 }, () => visit(width, '/learn/qubit/', async page => {
   const row = await headerRow(page);
   assert.equal(row.length, menuHrefs.length + 2, 'logo, links, switch');
   assert(row.every(r => Math.abs(r.mid - row[0].mid) < 2), `One row: ${row.map(r => r.mid)}`);
@@ -1884,7 +1922,7 @@ test('headers: dist/_headers exists and has every security header', () => {
 test('headers: files with a hash in the name are kept a year, and nothing else is in that folder', () => {
   assert.equal(builtHeaders('/_astro/*')['cache-control'], 'public, max-age=31536000, immutable');
   assert.equal(builtHeaders()['cache-control'], undefined, 'no other rule sets a second value');
-  const plain = readdirSync(resolve('dist/_astro'), { recursive: true }).filter(f => !/\.[\w-]{8}(_[\w-]+)?\.(css|js|webp|woff2?)$/.test(f));
+  const plain = readdirSync(resolve('dist/_astro'), { recursive: true }).filter(f => !/\.[\w-]{8}(_[\w-]+)?\.(css|js|svg|webp|woff2?)$/.test(f));
   assert.deepEqual(plain, [], 'every name carries a hash');
 });
 
@@ -2088,8 +2126,8 @@ for (const width of [390, 1100, 1280]) test(`${width}px without JavaScript there
     assert.equal(await page.locator('button').filter({ visible: true }).count(), 0, 'No button to press');
     assert.deepEqual(await themeState(page), [null, paper.dark], 'The device setting still works');
     const links = page.locator('body > header nav a').filter({ visible: true });
-    assert.deepEqual(await links.allInnerTexts(), ['Start here', 'All lessons', 'Mindmap', 'Timeline', 'Tools', 'Glossary', 'Blog', 'FAQ', 'Search']);
-    await links.nth(5).click();
+    assert.deepEqual(await links.allInnerTexts(), ['Start here', 'All lessons', 'Mindmap', 'Timeline', 'Glossary', 'Blog', 'FAQ', 'Search']);
+    await links.nth(4).click();
     await page.waitForURL(url => new URL(url).pathname === '/words/', { timeout: 5000 });
   } finally { await page.close(); }
 });
@@ -2132,16 +2170,16 @@ test('a saved dark choice still prints dark text on a light device', { timeout: 
 // The two link lists.
 test('header and footer link lists', { timeout: 180_000 }, () => visit(1280, '/', async page => {
   const list = selector => page.locator(selector).evaluateAll(as => as.map(a => [a.textContent.trim(), a.getAttribute('href')]));
-  const header = [['Start here', '/learn/probabilistic-bits/'], ['All lessons', '/map/'], ['Mindmap', '/mindmap/'], ['Timeline', '/timeline/'], ['Tools', '/tools/'], ['Glossary', '/words/'], ['Blog', '/blog/'], ['FAQ', '/faq/'], ['Search', '/search/']];
+  const header = [['Start here', '/learn/probabilistic-bits/'], ['All lessons', '/map/'], ['Mindmap', '/mindmap/'], ['Timeline', '/timeline/'], ['Glossary', '/words/'], ['Blog', '/blog/'], ['FAQ', '/faq/'], ['Search', '/search/']];
   assert.deepEqual(await list('body > header .links a'), header);
   assert.deepEqual(await list('body > header .panel a'), header);
-  assert.deepEqual(await list('footer nav a'), [['Mindmap', '/mindmap/'], ['Timeline', '/timeline/'], ['Tools', '/tools/'], ['Blog', '/blog/'], ['FAQ', '/faq/']]);
+  assert.deepEqual(await list('footer nav a'), [['Mindmap', '/mindmap/'], ['Timeline', '/timeline/'], ['Practice with gates', '/tools/'], ['Blog', '/blog/'], ['FAQ', '/faq/']]);
 }));
 
 test('search: the index still lists every main page', () => {
   const { pages } = JSON.parse(readFileSync(resolve('dist/search-index.json'), 'utf8'));
   assert.deepEqual(pages.filter(p => p.kind === 'page').map(p => `${p.title} ${p.url}`).sort(),
-    ['All lessons /map/', 'Blog /blog/', 'FAQ /faq/', 'Glossary /words/', 'Mindmap /mindmap/', 'Timeline /timeline/', 'Tools /tools/']);
+    ['All lessons /map/', 'Blog /blog/', 'FAQ /faq/', 'Glossary /words/', 'Mindmap /mindmap/', 'Practice with gates /tools/', 'Timeline /timeline/']);
 });
 
 // Given a phone, when the Menu opens, then the three lines become a cross.
@@ -2218,7 +2256,7 @@ for (const colorScheme of ['light', 'dark']) for (const width of [390, 1280]) te
     assert(contrast(r.color, brandColor) >= 3);
     midnight++;
   }
-  // Phone: logo, Menu, the word page's Glossary link. Wide: logo, nine links, the switch, that link.
+  // Phone: logo, Menu, the word page's Glossary link. Wide: logo, eight links, the switch, that link.
   assert.equal(midnight, width < 1024 ? 3 : menuHrefs.length + 3, 'Controls on midnight');
   if (width < 1024) {
     await page.locator('body > header summary').focus();
@@ -2277,7 +2315,8 @@ test('SEO: every JSON-LD block is valid JSON with a type', () => {
   }
 });
 
-// Beginner labs: a "Try this" list on 8 labs, and a closed "More controls" fold on 3 of them.
+// Beginner labs: short steps on 8 labs, and a closed "More controls" fold on 3 of them.
+// A lab with help keeps its steps in the "How it works" pop-up, under "What to do"; another lab shows a "Try this" list.
 // `before` is every control of the tool, folded ones too (role and name, in page order), as the accessibility tree names them.
 // `fold` lists the controls that moved into the fold; `first` is the first of them. `labels` are the quoted names in the steps:
 // 'control' must be a visible button, slider or radio of the tool, 'text' must be visible text in it.
@@ -2301,7 +2340,7 @@ const readyLab = async (page, lab) => {
 // probabilistic-bits
 guidedLabs['probabilistic-bits'] = {
   tag: 'qce-random-bit', fold: ['button Always 0', 'button ¾ zeros', 'button Fair coin', 'button Always 1'], first: /^Always 0/,
-  labels: { 'Flip once': 'control', 'Last flip, after you look': 'text', 'Flip 100': 'control' },
+  labels: { 'Flip once': 'control', 'Last flip, after you look': 'text', 'Flip 100': 'control', 'Chance of 1': 'control' },
   before: ['slider Chance of 1', 'button Always 0', 'button ¾ zeros', 'button Fair coin', 'button Always 1', 'button Flip once', 'button Flip 100', 'button Clear'],
 };
 driveSteps['probabilistic-bits'] = async (page, tool) => {
@@ -2352,11 +2391,10 @@ driveSteps['superposition'] = async (page, tool) => {
   assert.equal(await tool.locator('[data-gate]').textContent(), 'RY 90°');
 };
 
-test('Superposition: only the Four ways lab has steps, not Guess, then run', { timeout: 180_000 }, () => visit(390, '/learn/superposition/', async page => {
-  assert.equal(await tryList(page).count(), 1);
-  const run = page.locator('section.lab', { has: page.locator('qce-guess-run') });
-  assert.equal(await run.count(), 1);
-  assert.equal(await run.getByText('Try this').count(), 0);
+test('Superposition: no "Try this" list, each lab keeps its steps in its pop-up', { timeout: 180_000 }, () => visit(390, '/learn/superposition/', async page => {
+  assert.equal(await tryList(page).count(), 0);
+  assert.equal(await page.getByText('Try this').count(), 0);
+  assert.equal(await page.locator('section.lab .help > ol').count(), 3);
 }));
 
 // measurement
@@ -2368,7 +2406,8 @@ guidedLabs['measurement'] = {
 };
 driveSteps['measurement'] = async (page, tool) => {
   await tool.getByRole('button', { name: /^\|\+⟩/ }).press('Enter');
-  assert.equal(await tool.locator('[data-odds]').innerText(), 'Chance of 0: |0.707|² ≈ 50%. Chance of 1: |0.707|² ≈ 50%.');
+  assert.equal(await tool.locator('[data-odds]').textContent(), 'Chance of 0: |0.707|² ≈ 50%. Chance of 1: |0.707|² ≈ 50%.');
+  assert.equal(await tool.locator('[data-odds]').innerText(), 'Chance of 0: 50%. Chance of 1: 50%.', 'At Overview the working is hidden');
   const run = tool.getByRole('button', { name: 'Run 10 times' });
   await run.press('Enter');
   assert.equal(await tool.locator('[data-m]').innerText(), '20 of 20', 'The same qubit repeats its result');
@@ -2381,7 +2420,7 @@ driveSteps['measurement'] = async (page, tool) => {
 // quantum-random
 guidedLabs['quantum-random'] = {
   tag: 'qce-quantum-coins', fold: [],
-  labels: { 'Generate 32 more bits': 'control', 'Generate again': 'control' },
+  labels: { 'Generate 32 more bits': 'control', 'Generate again': 'control', 'Exposed LCG seed': 'control' },
   before: ['button Generate 32 more bits', 'button Generate again', 'slider Exposed LCG seed'],
 };
 driveSteps['quantum-random'] = async (page, tool) => {
@@ -2448,18 +2487,29 @@ driveSteps['interference'] = async (page, tool) => {
   assert.deepEqual(await shots(), ['0', '200']);
 };
 
-for (const width of widths) for (const colorScheme of ['light', 'dark']) for (const [id, lab] of Object.entries(guidedLabs)) test(`${width}px ${colorScheme} /learn/${id}/ Try this: place, wording, labels and exact results by keyboard`, { timeout: 180_000 }, () => visit(width, `/learn/${id}/`, async page => {
+for (const width of widths) for (const colorScheme of ['light', 'dark']) for (const [id, lab] of Object.entries(guidedLabs)) test(`${width}px ${colorScheme} /learn/${id}/ Steps: place, wording, labels and exact results by keyboard`, { timeout: 180_000 }, () => visit(width, `/learn/${id}/`, async page => {
   const tool = await readyLab(page, lab);
-  const list = tryList(page);
-  assert.equal(await list.count(), 1, 'One Try this list');
-  const steps = await list.locator('li').allInnerTexts();
+  const list = tryList(page), plate = page.locator('section.lab', { has: page.locator(lab.tag) }), open = plate.locator('.help-open');
+  const helped = await open.count() > 0;
+  assert.equal(await list.count(), helped ? 0 : 1, 'One list of steps: in the pop-up, or "Try this"');
+  let steps;
+  if (helped) {
+    await open.press('Enter');
+    const todo = plate.locator('.help:popover-open ol > li');
+    assert(await todo.first().isVisible(), 'The pop-up shows the steps');
+    steps = await todo.allInnerTexts();
+    await checkLayout(page);
+    await page.keyboard.press('Escape');
+    assert.equal(await plate.locator('.help:popover-open').count(), 0, 'Escape closes the pop-up');
+  } else steps = await list.locator('li').allInnerTexts();
   assert(steps.length >= 2 && steps.length <= 3, `2 or 3 steps, got ${steps.length}`);
-  // After the Guess, before the tool, in the same lab; a label, not a heading.
-  const placed = await list.evaluate((ol, tag) => {
-    const lab = ol.closest('section.lab'), after = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-    return [lab?.contains(document.querySelector(tag)), after(lab.querySelector('qce-guess'), ol), after(ol, document.querySelector(tag)), ol.parentElement.querySelectorAll('h1,h2,h3,h4,h5,h6').length, ol.parentElement.firstElementChild.textContent];
-  }, lab.tag);
-  assert.deepEqual(placed, [true, true, true, 0, 'Try this']);
+  // Before the tool, in the same lab. A "Try this" list also stands after the Guess, under a label and not a heading.
+  const placed = await (helped ? open : list).evaluate((el, [tag, helped]) => {
+    const lab = el.closest('section.lab'), after = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const here = [lab?.contains(document.querySelector(tag)), after(el, document.querySelector(tag))];
+    return helped ? here : [...here, after(lab.querySelector('qce-guess'), el), el.parentElement.querySelectorAll('h1,h2,h3,h4,h5,h6').length, el.parentElement.firstElementChild.textContent];
+  }, [lab.tag, helped]);
+  assert.deepEqual(placed, helped ? [true, true] : [true, true, true, 0, 'Try this']);
   // Plain, short words for Kid level: no dashes, and shots are never called measured or sampled in a step.
   for (const step of steps) {
     assert.doesNotMatch(step, /[—–]/, step);
@@ -3089,6 +3139,14 @@ const practice = [
   } },
 ];
 for (const { lesson, tool, run } of practice) test(`practice tool by keyboard at 320px: ${lesson}`, { timeout: 180_000, skip: notOut(`/learn/${lesson}/`) }, () => visit(320, `/learn/${lesson}/`, async page => {
+  // A proof full of signs waits for Core, and so does its link in the side list.
+  if (lesson === 'bell-test') {
+    const parts = [page.locator(tool), page.locator('.rail li', { hasText: 'Name the reason' })];
+    const shown = () => Promise.all(parts.map(part => part.evaluate(el => getComputedStyle(el.closest('.from-core')).display !== 'none')));
+    assert.deepEqual(await shown(), [false, false], 'Hidden at Overview');
+    await pickLevel(page, 'student');
+    assert.deepEqual(await shown(), [true, true], 'Shown at Core');
+  }
   const t = page.locator(tool), status = t.locator('[role="status"]');
   const k = {
     press: async (control, key = 'Enter') => { await control.focus(); await page.keyboard.press(key); },
@@ -3120,6 +3178,38 @@ for (const { lesson, tool, run } of practice) test(`practice tool by keyboard at
   assert.deepEqual(await page.evaluate(() => [Object.keys(localStorage).filter(key => key !== 'qce-depth'), Object.keys(sessionStorage), document.cookie, location.search + location.hash]), [[], [], '', '']);
 }));
 
+// Each lesson's own tool, one file each in scripts/own-tools: { lesson, tool, run }. Not a top-level await: with one, this file never ends. run uses it by keyboard and checks what it says.
+// k.press focuses a control and presses a key, k.slide sets a slider with the keys a reader has, k.says reads the tool's report.
+const ownTools = existsSync(resolve('scripts/own-tools')) ? readdirSync(resolve('scripts/own-tools')).filter(f => f.endsWith('.mjs')).sort().map(f => createRequire(import.meta.url)(`./own-tools/${f}`).default) : [];
+for (const { lesson, tool, run } of ownTools) for (const [width, colorScheme] of [[320, 'light'], [1280, 'dark']]) test(`own tool ${lesson} by keyboard at ${width}px ${colorScheme}`, { timeout: 180_000, skip: notOut(`/learn/${lesson}/`) }, () => visit(width, `/learn/${lesson}/`, async page => {
+  const t = page.locator(`section.lab ${tool}`), report = t.locator('.tool-readout').first();
+  assert.equal(await t.count(), 1);
+  assert((await report.textContent()).trim(), 'The report says something from the start');
+  const k = {
+    press: async (control, key = 'Enter', times = 1) => { await control.focus(); for (let i = 0; i < times; i++) await page.keyboard.press(key); },
+    slide: async (slider, value) => {
+      await slider.focus();
+      const [at, step] = await slider.evaluate(e => [+e.value, +(e.step || 1)]);
+      for (let i = Math.round(Math.abs(value - at) / step); i > 0; i--) await page.keyboard.press(value > at ? 'ArrowRight' : 'ArrowLeft');
+      assert.equal(+await slider.inputValue(), value);
+    },
+    says: async message => {
+      for (const end = Date.now() + 8000; !message.test((await report.innerText()).replace(/\s+/g, ' ').trim()) && Date.now() < end;) await delay(50);
+      assert.match((await report.innerText()).replace(/\s+/g, ' ').trim(), message);
+    },
+  };
+  await t.evaluate(e => e.scrollIntoView({ block: 'start' }));
+  await checkLayout(page);
+  await run({ page, t, k, width });
+  await checkLayout(page);
+  // Every control is named and at least 24px, a picture says what it shows.
+  assert.deepEqual(await t.evaluate(el => [...el.querySelectorAll('button, input, select, [tabindex="0"]')].filter(e => e.checkVisibility()).map(e => { const r = (e.matches('input[type=radio], input[type=checkbox]') ? e.closest('label') ?? e : e).getBoundingClientRect(); return r.width < 24 || r.height < 24 ? `${e.outerHTML.slice(0, 80)} ${Math.round(r.width)}x${Math.round(r.height)}` : null; }).filter(Boolean)), []);
+  await checkAxeFromTop(page, `own tool ${lesson}`);
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await checkLayout(page);
+  assert.deepEqual(await page.evaluate(() => [Object.keys(localStorage).filter(key => key !== 'qce-depth'), Object.keys(sessionStorage), document.cookie]), [[], [], '']);
+}, { colorScheme }));
+
 // The redesigned home page. Names, order and pictures are written out by hand; counts are read from docs/curriculum.md and
 // the newest post from src/content/posts, each on its own.
 const lineRows = new Map(readFileSync(resolve('docs/curriculum.md'), 'utf8').split('\n## Lines\n')[1].split('\n## ')[0].split('\n')
@@ -3144,16 +3234,17 @@ const homeHeadings = [
   ...['Pick your reading level', 'Read the idea', 'Guess', 'Try it', 'Check a myth'].map(t => ['H3', t]),
   ['H2', 'Just need one thing?'],
   ['H2', 'More ways in'],
-  ...['Mindmap', 'Timeline', 'Tools', 'Blog', 'FAQ'].map(t => ['H3', t]),
+  ...['Mindmap', 'Timeline', 'Practice with gates', 'Blog', 'FAQ'].map(t => ['H3', t]),
 ];
-const newestPost = (() => {
-  const posts = readdirSync(resolve('src/content/posts')).map(file => {
+const posts = (() => {
+  const all = readdirSync(resolve('src/content/posts')).map(file => {
     const front = readFileSync(resolve('src/content/posts', file), 'utf8').split('---')[1];
     const field = name => front.match(new RegExp(`^${name}: *"?(.*?)"? *$`, 'm'))[1];
     return { title: field('title'), date: +new Date(field('date')), href: `/blog/${file.replace(/\.mdx?$/, '')}/` };
   });
-  return posts.sort((a, b) => b.date - a.date)[0];
+  return all.sort((a, b) => b.date - a.date);
 })();
+const newestPost = posts[0];
 const headings = page => page.locator('main :is(h1, h2, h3)').evaluateAll(all => all.map(h => [h.tagName, h.textContent.replace(/\s+/g, ' ').trim()]));
 const links = locator => locator.evaluateAll(as => as.map(a => [a.textContent.replace(/\s+/g, ' ').trim(), a.getAttribute('href')]));
 
@@ -3176,27 +3267,21 @@ test('home: First steps lists the path from the data, in order, each linked', { 
   assert((await list.innerText()).includes(`From ${stepNames[0]} to ${stepNames.at(-1)}.`));
 }));
 
-test('home: the goal cards, each a real path with its count, dots and link', { timeout: 180_000 }, () => visit(1280, '/', async page => {
+test('home: the goal cards, each a real path with its count, line and link', { timeout: 180_000 }, () => visit(1280, '/', async page => {
   const cards = page.getByRole('region', { name: 'Then choose where to go' }).locator(':scope ul > li');
   // A path has a card only when all its lessons are out.
   assert.equal(await cards.count(), shownGoals.length);
   const trail = await page.locator('.goals').evaluate(el => { const i = el.appendChild(document.createElement('i')); i.style.color = 'var(--trail)'; const c = getComputedStyle(i).color; i.remove(); return c; });
-  const drawn = [];
   for (const [i, [want, name, href]] of shownGoals.entries()) {
     const card = cards.nth(i), ids = lineRows.get(name), count = ids.length;
     assert.equal(await card.locator('h3').innerText(), want);
     assert.equal(await card.locator('a').getAttribute('href'), href);
     assert.equal(tidy(await card.locator('.about').innerText()), `${name}: ${nLessons(count)}`);
     assert(tidy(await card.innerText()).endsWith(`${name}: ${nLessons(count)} See the path →`), name);
-    drawn.push(await card.locator('path.ring, path.hole').evaluateAll(es => es.map(e => { const c = getComputedStyle(e); return [c.stroke, c.strokeWidth, c.strokeDashoffset, c.strokeOpacity, c.opacity, c.visibility]; })));
     assert.equal(await card.locator('svg').getAttribute('aria-hidden'), 'true');
-    // The line's length is cut in as many parts as there are lessons, and each part starts with one dot.
-    const rings = await card.locator('path.ring, path.hole').evaluateAll(es => es.map(e => [Number(e.getAttribute('pathLength')), getComputedStyle(e).strokeDasharray, getComputedStyle(e).strokeLinecap]));
-    assert.deepEqual(rings, [[count, '0px, 1px', 'round'], [count, '0px, 1px', 'round']], `${name}: one dot per lesson`);
-    assert.equal(await card.locator('path.ring').evaluate(e => getComputedStyle(e).stroke), trail, `${name}: the path color`);
+    assert.equal(await card.locator('path.through').evaluate(e => getComputedStyle(e).stroke), trail, `${name}: the path color`);
     assert.equal(await card.locator('img').getAttribute('alt'), '');
   }
-  for (const d of drawn) assert.deepEqual(d, drawn[0], 'the dots of every card are drawn the same');
   assert.doesNotMatch(await page.locator('main').innerText(), /coming soon|dashed/i);
 }));
 
@@ -3223,7 +3308,7 @@ test('home: with an odd number of goal cards the last one sits in the middle', {
 
 // The middle sizes, written out by hand, in px at 1440 and 390 wide.
 const sizes = {
-  1440: { home: 64, page: 54, section: 40, part: 29, card: 24, button: 19 }, // the wider cards of have a larger heading
+  1440: { home: 60, page: 54, section: 40, part: 29, card: 24, button: 19 }, // the wider cards of have a larger heading
   390: { home: 38, page: 34, section: 28, part: 23, card: 20, button: 19 },
 };
 const fontOf = locator => locator.first().evaluate(e => Math.round(parseFloat(getComputedStyle(e).fontSize)));
@@ -3234,7 +3319,7 @@ for (const [width, want] of Object.entries(sizes)) {
     assert.equal(await fontOf(page.locator('#first-title')), want.section, 'section title');
     if (shownGoals.length) assert.equal(await fontOf(page.locator('.goals h3')), want.card, 'card title');
     assert.equal(await fontOf(page.locator('.hero .btn')), want.button, 'home button');
-    assert.equal(await page.locator('.hero .btn').evaluate(e => e.getBoundingClientRect().height), 54);
+    assert.deepEqual(await page.locator('.hero .btn').evaluateAll(all => all.map(e => e.getBoundingClientRect().height)), [54, 54]);
     if (+width === 1440) assert.equal(await page.locator('.hero canvas').evaluate(e => e.getBoundingClientRect().width), 448, 'sphere');
   }));
   test(`${width}px page title is ${want.page}px`, { timeout: 180_000 }, () => visit(+width, '/map/', async page => {
@@ -3276,11 +3361,22 @@ test('home: Just need one thing links the Glossary and the newest post', { timeo
     [['Look up a word', '/words/'], [newestPost.title, newestPost.href]]);
 }));
 
+// Given the last Circuit builder lesson, when the reader is done, then one button opens the gate exercises; the menu does not name them.
+for (const width of [320, 1280]) test(`${width}px Circuit builder ends with Practice with gates`, { timeout: 180_000, skip: notOut('/learn/universal/') }, () => visit(width, '/learn/universal/', async page => {
+  const button = page.locator('.next-step .next-btn');
+  assert.equal(tidy(await button.innerText()), 'Practice with gates →');
+  assert.equal(await page.locator('header a[href="/tools/"]').count(), 0);
+  await checkLayout(page);
+  await button.click();
+  await page.waitForURL('**/tools/');
+  assert.equal(await page.locator('h1').innerText(), 'Practice with gates');
+}));
+
 // The strip "More ways in". The count and the year are read from the timeline's own list.
 const ways = [
   ['Mindmap', '/mindmap/', 'All topics and lessons in one picture'],
   ['Timeline', '/timeline/', `${events.length} turning points, from ${Math.min(...events.map(e => e.year))} to now`],
-  ['Tools', '/tools/', 'See one qubit in several ways, and play gate golf'],
+  ['Practice with gates', '/tools/', 'See one qubit in several ways, and play gate golf'],
   ['Blog', '/blog/', 'What the news means, in plain words'],
   ['FAQ', '/faq/', 'Is it free, how it is checked, how to report a mistake'],
 ];
@@ -3404,8 +3500,8 @@ test('home without JavaScript leaves no empty place for the sphere', { timeout: 
     await applyHeaders(page);
     await page.goto(origin + '/', { waitUntil: 'load' });
     assert.equal(await page.locator('.hero figure').isVisible(), false);
-    const [hero, button] = await Promise.all(['.hero', '.hero .btn'].map(s => page.locator(s).boundingBox()));
-    assert(hero.y + hero.height - (button.y + button.height) < 80, 'The midnight block ends after the button');
+    const [hero, button] = await Promise.all(['.hero', '.hero .btn-line'].map(s => page.locator(s).boundingBox()));
+    assert(hero.y + hero.height - (button.y + button.height) < 80, 'The midnight block ends after the buttons');
   } finally { await page.close(); }
 });
 
@@ -3449,7 +3545,7 @@ for (const width of [390, 1280]) test(`${width}px home: every path line is at mo
       const s = getComputedStyle(el, pseudo ?? null);
       for (const side of ['Top', 'Right', 'Bottom', 'Left']) if (s[`border${side}Style`] !== 'none') out.push([sel + (pseudo ?? ''), s[`border${side}Width`]]);
     }
-    for (const el of document.querySelectorAll('.path .rail path, .goals svg path:not(.ring, .hole)')) if (el.checkVisibility()) {
+    for (const el of document.querySelectorAll('.path .rail path, .goals svg path')) if (el.checkVisibility()) {
       const s = getComputedStyle(el), scale = s.vectorEffect === 'non-scaling-stroke' ? 1 : el.ownerSVGElement.getScreenCTM().a;
       out.push(['svg', parseFloat(s.strokeWidth) * scale + 'px']);
     }
@@ -3465,14 +3561,16 @@ for (const [route, sel, pseudo, side] of [['/learn/qubit/', '.into', '::before',
   }));
 }
 
-for (const width of [320, 390, 768, 1024, 1280, 1600]) test(`${width}px home: a card has one dot for each lesson, apart from each other, and its line reaches the edges`, { timeout: 180_000 }, () => visit(width, '/', async page => {
+for (const width of [320, 390, 768, 1024, 1280, 1600]) test(`${width}px home: a card's line reaches the edges and keeps clear of the picture`, { timeout: 180_000 }, () => visit(width, '/', async page => {
   const cards = await page.locator('.goals li').evaluateAll(lis => lis.map(li => {
-    const ring = li.querySelector('path.ring'), a = li.querySelector('a').getBoundingClientRect(), line = li.querySelector('path:not(.ring, .hole)');
-    const scale = ring.getScreenCTM().a, n = Number(ring.getAttribute('pathLength')), box = line.getBoundingClientRect();
-    return { n, gap: ring.getTotalLength() / n * scale - parseFloat(getComputedStyle(ring).strokeWidth) * scale, top: box.top <= a.top, bottom: box.bottom >= a.bottom };
+    const a = li.querySelector('a').getBoundingClientRect(), path = [...li.querySelectorAll('svg path')].find(p => p.checkVisibility()), line = path.getBoundingClientRect();
+    const img = li.querySelector('img').getBoundingClientRect(), svg = li.querySelector('svg').getBoundingClientRect(), to = path.getScreenCTM();
+    let room = Infinity;
+    for (let at = 0, end = path.getTotalLength(); at <= end; at += 2) { const p = path.getPointAtLength(at).matrixTransform(to); room = Math.min(room, Math.hypot(Math.max(img.left - p.x, p.x - img.right, 0), Math.max(img.top - p.y, p.y - img.bottom, 0))); }
+    return { across: line.left <= a.left || (line.top <= a.top && line.bottom >= a.bottom), room: room / svg.width };
   }));
-  assert.deepEqual(cards.map(c => c.n), shownGoals.map(([, name]) => lineRows.get(name).length));
-  for (const c of cards) assert(c.gap >= 2 && c.top && c.bottom, JSON.stringify(c));
+  assert.equal(cards.length, shownGoals.length);
+  for (const c of cards) assert(c.across && c.room >= .12, JSON.stringify(c));
   await checkLayout(page);
 }));
 
@@ -3517,7 +3615,7 @@ for (const width of [320, 390, 1280]) test(`${width}px home, text 200%: card wor
         if (rects.length > 1) out.push(`${m[0]} is broken`);
         words.push([m[0], ...rects]);
       }
-      for (const path of li.querySelectorAll('svg path:not(.ring, .hole)')) {
+      for (const path of li.querySelectorAll('svg path')) {
         if (!path.checkVisibility()) continue;
         const to = path.getScreenCTM(), length = path.getTotalLength();
         for (let at = 0; at <= length; at += 2) {
@@ -3590,7 +3688,7 @@ for (const colorScheme of ['light', 'dark']) for (const width of [320, 390, 768,
       .filter(el => !el.closest('.btn') && el.checkVisibility() && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
       .map(el => [el.textContent.trim().slice(0, 30), getComputedStyle(el).color, bg(el)]);
     const lines = [...document.querySelectorAll('main ol > li')].map(li => [li.textContent.trim() || 'dot', getComputedStyle(li, '::before').borderTopColor, bg(li)])
-      .concat([...document.querySelectorAll('.goals path.ring')].map(p => ['card path', getComputedStyle(p).stroke, bg(p)]));
+      .concat([...document.querySelectorAll('.goals path.through')].map(p => ['card path', getComputedStyle(p).stroke, bg(p)]));
     return { texts, lines };
   });
   assert(m.texts.length >= 14, `Texts found: ${m.texts.length}`);
@@ -3687,8 +3785,8 @@ for (const width of widths) for (const [id, want] of Object.entries(lessonCases)
   assert.equal(await needs.count(), want.needs ? 1 : 0, 'Good to know first only when the lesson needs one');
   if (want.needs) assert.equal(tidy(await needs.innerText()), `Good to know first: ${want.needs}`);
 
-  const side = page.locator('main .side'), list = side.locator('nav.path-list');
-  assert.equal(await page.locator('main .lines-here').count(), want.paths, 'Every path of the lesson, with previous and next');
+  const side = page.locator('main .side:has(nav.path-list)'), list = side.locator('nav.path-list');
+  assert.equal(await page.locator('main .lines-here').count(), want.paths > 1 ? want.paths : 0, 'Every path of the lesson, with previous and next; one path needs no list');
   assert.equal(await page.locator('main .rail').count(), 1, 'On this lesson');
   if (!want.path) {
     assert.equal(await top.locator('.where, .bar').count(), 0, 'No path line and no bar');
@@ -3804,7 +3902,7 @@ for (const colorScheme of ['light', 'dark']) for (const width of [390, 1280]) te
     assert.deepEqual(r.ring, ['solid', 3, 'rgb(255, 255, 255)']);
     seen++;
   }
-  assert.equal(seen, width < 1024 ? 5 : 4, 'Two breadcrumb links, the path name, Back to step 1 and, with no side column between, the reading level');
+  assert.equal(seen, width < 1024 ? 6 : 4, 'Two breadcrumb links, the path name, Back to step 1 and, with no side column between, the reading level and the lab link');
   await page.locator('input[name="depth"][value="kid"]').focus();
   assert.deepEqual((await ring()).ring, ['solid', 3, 'rgb(255, 255, 255)']);
   await page.keyboard.press('ArrowRight');
@@ -4004,9 +4102,9 @@ test('the lesson keeps every part: data source, Not shown, Try this, myth, ids, 
   await page.goto(`${origin}/learn/annealing-claims/`);
   assert.match(await page.locator('main .lab a[href^="https://"]').first().innerText(), /Data source/);
   await page.goto(`${origin}/learn/qubit/`);
-  assert.equal(await page.locator('main .try li').count() >= 2, true, 'Try this');
-  const end = await page.evaluate(() => { const b = document.querySelector('.next-btn'), line = getComputedStyle(b.parentElement, '::before'), i = b.parentElement.appendChild(document.createElement('i')); i.style.color = 'var(--trail)'; const trail = getComputedStyle(i).color; i.remove(); return { line: line.backgroundColor, width: parseFloat(line.width), trail }; });
-  assert.equal(end.line, end.trail, 'The line into the button is a path line');
+  assert.equal(await page.locator('main .lab .help ol > li').count() >= 2, true, 'Try this, now the steps of the pop-up');
+  const end = await page.evaluate(() => { const b = document.querySelector('.next-btn'), line = getComputedStyle(b.parentElement, '::before'), i = b.parentElement.appendChild(document.createElement('i')); i.style.color = 'var(--quantum)'; const teal = getComputedStyle(i).color; i.remove(); return { line: line.backgroundColor, button: getComputedStyle(b).backgroundColor, width: parseFloat(line.width), teal }; });
+  assert.deepEqual([end.line, end.button], [end.teal, end.teal], 'The line and the button it runs into are teal');
   assert(end.width >= 16, `Line is ${end.width}px`);
 }));
 
@@ -4624,7 +4722,8 @@ for (const colorScheme of ['light', 'dark']) for (const route of ['/search/', '/
 // The last pages of the redesign: Timeline, Mindmap, Tools, FAQ, Blog, 404.
 const kindGroups = [['algorithm'], ['theory'], ['hardware'], ['crypto'], ['claim', 'reply']]
   .map(kinds => ({ kinds, word: kinds.length > 1 ? 'Claims and replies' : kindLabel[kinds[0]], list: events.filter(e => kinds.includes(e.kind)) }));
-const shownEvents = page => page.locator('.ev:visible h3').allInnerTexts();
+const shownEvents = async page => (await page.locator('.ev:visible h3').allInnerTexts()).map(t => t.replace(/\s*, coming soon$/, ''));
+const kindColor = { algorithm: '--quantum', theory: '--r-foundations', hardware: '--trail', crypto: '--r-math', claim: '--hot', reply: '--hot' };
 const eraNames = list => [...new Set(list.map(e => `${Math.floor(e.year / 10) * 10}s`))];
 
 for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`${width}px ${colorScheme} timeline: every event in view under its era, and a filter by kind`, { timeout: 180_000 }, () => visit(width, '/timeline/', async page => {
@@ -4638,8 +4737,15 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`$
   assert.equal(await found.innerText(), `${events.length} events`);
   // A classical reply is a hollow dot: the page shows through it.
   const dots = await page.locator('.ev').evaluateAll(els => els.map(el => getComputedStyle(el.querySelector('.dot')).backgroundColor));
-  const [ink, ground] = [await colorOf(page, '--ink'), await colorOf(page, '--paper')];
-  assert.deepEqual(dots, events.map(e => e.kind === 'reply' ? ground : ink));
+  const ground = await colorOf(page, '--paper'), colors = {};
+  for (const [kind, name] of Object.entries(kindColor)) colors[kind] = await colorOf(page, name);
+  assert.deepEqual(dots, events.map(e => e.kind === 'reply' ? ground : colors[e.kind]));
+  // Each kind has its own color, the same on its dot, beside its word and on its chip, and it stands out from the page.
+  assert.equal(new Set(Object.values(colors)).size, 5);
+  for (const c of Object.values(colors)) assert(contrast(c, ground) >= 3, `${c} on ${ground}`);
+  const keys = sel => page.locator(sel).evaluateAll(all => all.map(e => getComputedStyle(e).backgroundColor));
+  assert.deepEqual(await keys('.ev .kind .key'), events.map(e => colors[e.kind]));
+  assert.deepEqual(await keys('.chip-row .key'), kindGroups.map(g => colors[g.kinds[0]]));
   await checkLayout(page);
   await checkAxeFromTop(page, `${width}px ${colorScheme} timeline`);
   for (const [i, group] of kindGroups.entries()) {
@@ -4664,19 +4770,44 @@ for (const width of widths) for (const colorScheme of ['light', 'dark']) test(`$
   assert.equal(await found.innerText(), `${events.length} events`);
 }, { colorScheme }));
 
+// Given an event, then its title opens its first lesson that is out; with none out it is dim and a press says "stay tuned".
+const comingEvents = events.filter(e => !e.lessons.some(id => builtIds.has(id)));
+for (const width of [320, 1280]) test(`${width}px timeline: a title opens its lesson, and only then is a link`, { timeout: 180_000 }, () => visit(width, '/timeline/', async page => {
+  assert.deepEqual(await page.locator('.ev h3').evaluateAll(hs => hs.map(h => h.querySelector('a')?.getAttribute('href') ?? h.querySelector('button').getAttribute('popovertarget'))), events.map(e => { const id = e.lessons.find(x => builtIds.has(x)); return id ? `/learn/${id}/` : 'coming'; }));
+  for (const box of await page.locator('.ev h3 > *').evaluateAll(all => all.map(e => e.getBoundingClientRect().height))) assert(box >= 24, `${box}px high`);
+}));
+for (const width of [320, 390, 1280]) for (const colorScheme of ['light', 'dark']) test(`${width}px ${colorScheme} timeline: a title with no lesson out is dim and opens the pop-up`, { timeout: 180_000, skip: !comingEvents.length }, () => visit(width, '/timeline/', async page => {
+  const button = page.locator('.ev h3 button').first(), note = page.getByText('Coming soon. Stay tuned.');
+  assert.equal(await button.textContent(), `${comingEvents[0].title}, coming soon`);
+  assert.equal(await button.evaluate(e => getComputedStyle(e).color), await colorOf(page, '--ink-2'));
+  assert.equal(await note.isVisible(), false);
+  await button.focus();
+  await page.keyboard.press('Enter');
+  assert(await note.isVisible());
+  await checkLayout(page);
+  const box = await note.boundingBox();
+  assert(box.x >= 0 && box.x + box.width <= width + 1, `pop-up inside the window: ${box.x}`);
+  await page.keyboard.press('Escape');
+  assert.equal(await note.isVisible(), false);
+  await button.click();
+  assert(await note.isVisible());
+  await page.mouse.click(2, 2);
+  assert.equal(await note.isVisible(), false, 'a press outside closes it');
+}, { colorScheme }));
+
 for (const width of [320, 1280]) test(`${width}px timeline without JavaScript shows everything and no filter`, { timeout: 180_000 }, async () => {
   const page = await browser.newPage({ viewport: { width, height: 900 }, javaScriptEnabled: false });
   try {
     await page.goto(origin + '/timeline/');
     assert.equal((await shownEvents(page)).length, events.length);
-    assert.equal(await page.locator('main button:visible').count(), 0);
+    assert.equal(await page.locator('main button:visible:not([popovertarget])').count(), 0);
     await checkLayout(page);
   } finally { await page.close(); }
 });
 
 // The topics and their lessons, from the tree the page itself carries (mindmap.test.ts checks that tree against the curriculum).
 const mindTree = async page => JSON.parse(await page.locator('#mindmap-data').textContent()).children.map(t => ({
-  name: t.content.replace(/&amp;/g, '&'), color: t.payload.color,
+  name: t.content.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&'), color: t.payload.color,
   links: t.children.map(c => c.content.match(/href="([^"]*)"/)?.[1]).filter(Boolean),
 }));
 const shownLessons = page => page.locator('.mind .topic:visible li a').evaluateAll(as => as.map(a => a.getAttribute('href')));
@@ -4803,6 +4934,111 @@ test('mindmap: a phone turned wide builds the zoom map', { timeout: 180_000 }, (
 // The zoom map: an open lesson's name is a bold link with no line under it at rest, so the map's own lines stay clear. A lesson
 // that is not out is a disabled link, dim on purpose: about 3 to 1. One name is turned into a coming one on the page,
 // so the look is checked also when every lesson is out.
+// Given any page, then each link to another site opens in a new tab and says so, and a link within the site does not.
+test('built pages: links to other sites open in a new tab', () => {
+  const wrong = [], pages = readdirSync(resolve('dist'), { recursive: true }).filter(f => f.endsWith('.html'));
+  let away = 0;
+  for (const f of pages) for (const [link, attrs] of readFileSync(resolve('dist', f), 'utf8').matchAll(/<a\b([^>]*)>[\s\S]*?<\/a>/g)) {
+    const out = /\shref="https?:\/\/(?!quantumcomputingcentral\.com)/.test(attrs);
+    away += out;
+    if (out !== (attrs.includes('target="_blank"') && attrs.includes('rel="noopener"') && link.includes('(opens in a new tab)')) || (!out && attrs.includes('_blank'))) wrong.push(`${f}: ${link.slice(0, 120)}`);
+  }
+  assert(away > 100, `Links found: ${away}`);
+  assert.deepEqual(wrong, []);
+});
+for (const colorScheme of ['light', 'dark']) test(`${colorScheme} "How it works": teal words and border, no background`, { timeout: 180_000 }, () => visit(390, '/learn/qubit/', async page => {
+  const button = page.locator('.help-open').first(), teal = await colorOf(page, '--quantum');
+  const look = () => button.evaluate(e => { const s = getComputedStyle(e); return { color: s.color, back: s.backgroundColor, border: s.boxShadow }; });
+  const rest = await look();
+  assert.deepEqual([rest.color, rest.back], [teal, 'rgba(0, 0, 0, 0)']);
+  assert(rest.border.includes(teal), rest.border);
+  assert(contrast(teal, await colorOf(page, '--plate')) >= 4.5);
+  await button.hover();
+  await page.waitForFunction(([e, teal]) => getComputedStyle(e).backgroundColor === teal, [await button.elementHandle(), teal]);
+  await delay(300);
+  assert(contrast((await look()).color, teal) >= 4.5, 'Readable under the pointer');
+}, { colorScheme }));
+for (const colorScheme of ['light', 'dark']) for (const width of [390, 1280]) test(`${width}px ${colorScheme} home: the line of the five steps is teal and its dots are copper`, { timeout: 180_000 }, () => visit(width, '/', async page => {
+  const [line, dot, teal, copper] = await page.locator('.steps li').first().evaluate(li => {
+    const s = getComputedStyle(li), swatch = document.body.appendChild(document.createElement('i')), rgb = name => { swatch.style.color = s.getPropertyValue(name); return getComputedStyle(swatch).color; };
+    return [getComputedStyle(li, '::after').backgroundColor, getComputedStyle(li, '::before').borderTopColor, rgb('--ball-state'), rgb('--brand-accent')];
+  });
+  assert.deepEqual([line, dot], [teal, copper]);
+  assert.notEqual(teal, copper);
+}, { colorScheme }));
+for (const width of [320, 390, 768, 1280]) test(`${width}px home: "one measurement at a time." is a smaller line of its own under the title`, { timeout: 180_000 }, () => visit(width, '/', async page => {
+  const [name, line, size, small] = await page.locator('.hero h1').evaluate(h => {
+    const r = document.createRange(); r.selectNode(h.firstChild);
+    const b = h.querySelector('b');
+    return [r.getBoundingClientRect().bottom, b.getBoundingClientRect().top, ...[h, b].map(e => parseFloat(getComputedStyle(e).fontSize))];
+  });
+  assert(line >= name - 1, `${line} under ${name}`);
+  assert(small < size * .7, `${small} of ${size}`);
+  assert.equal(tidy(await page.locator('.hero h1').innerText()), 'Learn quantum computing one measurement at a time.');
+}));
+for (const width of [320, 390, 640, 768, 1000, 1024, 1100, 1280, 1440, 1920]) test(`${width}px home: the title is one line from 640px, and the two buttons stand side by side, or fill a phone's width`, { timeout: 180_000 }, () => visit(width, '/', async page => {
+  const [lines, [a, b], all] = await page.locator('.hero-in').evaluate(box => {
+    const r = document.createRange(); r.selectNodeContents(box.querySelector('h1').firstChild);
+    return [new Set([...r.getClientRects()].map(x => Math.round(x.top))).size, [...box.querySelectorAll('.btn')].map(e => e.getBoundingClientRect().toJSON()), box.getBoundingClientRect().width];
+  });
+  assert.equal(lines, width < 640 ? 2 : 1, 'Title lines');
+  if (width < 640) assert(b.top - a.bottom >= 8 && [a, b].every(x => Math.abs(x.width - all) < 1), JSON.stringify([a, b, all]));
+  else assert(a.top === b.top && b.left - a.right >= 8, JSON.stringify([a, b]));
+}));
+test('home: the second button is an outline that fills under the pointer, readable both times', { timeout: 180_000 }, () => visit(1280, '/', async page => {
+  const button = page.locator('.hero .btn-line'), look = () => button.evaluate(e => { const s = getComputedStyle(e); return [s.color, s.backgroundColor]; });
+  const [color, back] = await look();
+  assert.equal(back, 'rgba(0, 0, 0, 0)');
+  assert(contrast(color, await colorOf(page, '--brand')) >= 4.5);
+  await button.hover();
+  await delay(400);
+  assert(contrast(...await look()) >= 4.5);
+  await button.click();
+  await page.waitForURL('**/map/');
+}));
+for (const width of [390, 1024, 1280]) test(`${width}px home: path cards side by side mirror each other`, { timeout: 180_000, skip: shownGoals.length < 2 }, () => visit(width, '/', async page => {
+  const cards = await page.locator('.goals li').evaluateAll(lis => lis.map(li => {
+    const a = li.querySelector('a').getBoundingClientRect(), at = e => { const r = e.getBoundingClientRect(); return [r.left - a.left, a.right - r.right]; };
+    return { picture: at(li.querySelector('.picture')), img: at(li.querySelector('img')), words: at(li.querySelector('.words')), flip: getComputedStyle(li.querySelector('svg')).transform, turned: getComputedStyle(li.querySelector('img')).transform };
+  }));
+  const near = (x, y) => x.every((v, i) => Math.abs(v - y[i]) < 1.5);
+  for (const [i, c] of cards.entries()) {
+    const mirrored = width >= 1024 && i % 2 === 1, want = mirrored ? { picture: cards[0].picture.toReversed(), img: cards[0].img.toReversed() } : cards[0];
+    assert(near(c.picture, want.picture) && near(c.img, want.img), JSON.stringify([i, c, want]));
+    assert.equal(c.flip, mirrored ? 'matrix(-1, 0, 0, 1, 0, 0)' : 'none');
+    assert.equal(c.turned, 'none', 'The picture is not flipped');
+  }
+}));
+test('home on paper: the line of the five steps prints black like its dots', { timeout: 180_000 }, () => visit(1280, '/', async page => {
+  await page.emulateMedia({ media: 'print' });
+  assert.deepEqual(await page.locator('.steps li').first().evaluate(li => [getComputedStyle(li, '::after').backgroundColor, getComputedStyle(li, '::before').borderTopColor]), ['rgb(0, 0, 0)', 'rgb(0, 0, 0)']);
+}));
+// Given one topic with nothing out, then its name, line and ring are dim and the others teal; rings are open, and an open topic's many lines stay light.
+for (const colorScheme of ['light', 'dark']) test(`1280px ${colorScheme} mindmap: thin lines, open rings, and a topic that is not out is dim`, { timeout: 180_000 }, () => visit(390, '/mindmap/', async page => {
+  await page.evaluate(() => {
+    const el = document.querySelector('#mindmap-data'), tree = JSON.parse(el.textContent), t = tree.children[3];
+    Object.assign(t, { content: `<span class="soon">${t.content.replace(/<[^>]*>/g, '')}</span>`, payload: { color: 'var(--off)' } });
+    Object.assign(tree.children[0], { content: tree.children[0].content.replace(/<[^>]*>/g, ''), payload: { color: 'var(--quantum)' } });
+    el.textContent = JSON.stringify(tree);
+  });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const map = page.locator('#mindmap'), topics = map.locator('g.markmap-node[data-depth="2"]');
+  await topics.first().waitFor();
+  await delay(700); // the map draws its lines in 300 ms
+  const look = i => topics.nth(i).evaluate(g => { const s = sel => getComputedStyle(g.querySelector(sel)); return { name: s(g.querySelector('.soon') ? '.soon' : '.markmap-foreign > div > div').color, line: s(':scope > line').stroke, ring: s(':scope > circle').stroke, fill: s(':scope > circle').fill, width: [s(':scope > line').strokeWidth, s(':scope > circle').strokeWidth] }; });
+  const plate = await colorOf(page, '--plate'), teal = await colorOf(page, '--quantum'), dim = await colorOf(page, '--off');
+  assert.deepEqual(await look(0), { name: await colorOf(page, '--ink'), line: teal, ring: teal, fill: plate, width: ['1.75px', '1.75px'] });
+  assert.deepEqual(await look(3), { name: await colorOf(page, '--ink-2'), line: dim, ring: dim, fill: plate, width: ['1.75px', '1.75px'] });
+  assert(contrast(teal, plate) >= 3 && contrast(await colorOf(page, '--ink-2'), plate) >= 4.5);
+  const center = map.locator('g.markmap-node[data-depth="1"]');
+  assert.equal(await center.locator(':scope > circle').evaluate(c => getComputedStyle(c).stroke), await colorOf(page, '--trail'));
+  // No name touches its line.
+  const near = await topics.evaluateAll(all => all.map(g => { const r = document.createRange(); r.selectNodeContents(g.querySelector('.markmap-foreign > div > div')); return g.querySelector(':scope > line').getBoundingClientRect().top - r.getBoundingClientRect().bottom; }));
+  for (const gap of near) assert(gap >= 2, `Names stand clear of their lines: ${near}`);
+  await topics.first().locator('.markmap-foreign').click();
+  await map.locator('g[data-depth="3"] a').first().waitFor();
+  assert.deepEqual(await map.locator('.markmap-link[data-depth="3"]').first().evaluate(e => { const s = getComputedStyle(e); return [s.strokeWidth, s.opacity]; }), ['1px', '0.4']);
+}, { colorScheme }));
 for (const colorScheme of ['light', 'dark']) test(`1280px ${colorScheme} mindmap: open names bold without a line, coming names dim and disabled`, { timeout: 180_000 }, () => visit(390, '/mindmap/', async page => {
   const region = await page.evaluate(() => {
     const el = document.querySelector('#mindmap-data'), tree = JSON.parse(el.textContent), t = tree.children[1], leaf = t.children[0];
@@ -4858,16 +5094,19 @@ for (const width of [390, 1280]) test(`${width}px tools: the two links at the to
   }
 }));
 
-// The FAQ page puts each question beside its answer from 64rem. A lesson's two questions look as before.
+// The FAQ page puts each question beside its answer from 64rem. A lesson's one question looks as before.
 for (const width of [390, 1280]) test(`${width}px FAQ: questions as section headings, and a way to search`, { timeout: 180_000 }, () => visit(width, '/faq/', async page => {
   const rows = await page.locator('main .qa').evaluateAll(all => all.map(el => {
-    const q = el.querySelector('h2'), a = el.querySelector('p').getBoundingClientRect(), r = q.getBoundingClientRect();
+    const q = el.querySelector('h3'), a = el.querySelector('p').getBoundingClientRect(), r = q.getBoundingClientRect();
     return { beside: a.left >= r.right, under: a.top >= r.bottom, size: parseFloat(getComputedStyle(q).fontSize), line: getComputedStyle(el).borderTopStyle };
   }));
-  assert.equal(rows.length, 5);
+  assert(rows.length >= 25, `${rows.length} rows`);
   for (const row of rows) assert.deepEqual([width >= 1024 ? row.beside : row.under, row.line], [true, 'solid']);
   const sectionSize = await page.evaluate(() => { const h = document.querySelector('main').appendChild(Object.assign(document.createElement('h2'), { className: 'lesson-h2' })); const s = parseFloat(getComputedStyle(h).fontSize); h.remove(); return s; });
   assert.deepEqual(rows.map(r => r.size), rows.map(() => sectionSize));
+  const groups = await page.locator('main h2').evaluateAll(all => all.map(h => parseFloat(getComputedStyle(h).fontSize)));
+  assert.equal(groups.length, 4);
+  for (const size of groups) assert(size > sectionSize, `group ${size}px over question ${sectionSize}px`);
   assert.equal(await page.getByRole('link', { name: 'Search the lessons' }).getAttribute('href'), '/search/');
   await checkLayout(page);
   await page.goto(origin + '/learn/qubit/');
@@ -4875,11 +5114,28 @@ for (const width of [390, 1280]) test(`${width}px FAQ: questions as section head
     const q = el.querySelector('h3'), a = el.querySelector('p').getBoundingClientRect();
     return { under: a.top >= q.getBoundingClientRect().bottom, size: parseFloat(getComputedStyle(q).fontSize), line: getComputedStyle(el).borderTopStyle };
   }));
-  assert.equal(lesson.length, 2);
+  assert.equal(lesson.length, 1, 'The myth card holds the other question');
   for (const row of lesson) assert.deepEqual([row.under, row.line, row.size <= 24], [true, 'none', true]);
 }));
 
-for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) test(`${width}px ${colorScheme} blog: a card per post, and a post with room around its headings`, { timeout: 180_000 }, () => visit(width, '/blog/', async page => {
+for (const width of [320, 390, 768, 1280]) test(`${width}px blog: every post once, newest first, with its short answer, minutes and date`, { timeout: 180_000 }, () => visit(width, '/blog/', async page => {
+  const rows = await page.locator('.posts li').evaluateAll(lis => lis.map(li => ({ title: li.querySelector('h2').textContent.trim(), href: li.querySelector('h2 a').getAttribute('href'), answer: li.querySelector('p').textContent.trim(), meta: li.querySelector('.meta').textContent.trim(), card: !!li.querySelector('.btn') })));
+  assert.deepEqual(rows.map(r => [r.title, r.href]), posts.map(p => [p.title, p.href]));
+  for (const [i, r] of rows.entries()) assert(r.answer.length > 40 && /^[1-9]\d* min read · [A-Z][a-z]+ \d+, \d{4}$/.test(r.meta) && r.card === !i, JSON.stringify(r));
+  await checkLayout(page);
+}));
+for (const { title, href } of posts) for (const width of [320, 1280]) test(`${width}px ${href}: its parts, lessons and other posts are linked, and its tables fit`, { timeout: 180_000 }, () => visit(width, href, async page => {
+  const parts = await page.locator('nav[aria-label="In this post"] a').evaluateAll(as => as.map(a => [a.textContent, document.getElementById(decodeURIComponent(a.hash.slice(1)))?.textContent]));
+  assert(parts.length > 2);
+  for (const [name, part] of parts) assert.equal(name, part);
+  assert.equal(await page.locator('nav[aria-label="In this post"]').isVisible(), width >= 1024);
+  const inText = await page.locator('.post-text a[href^="/learn/"]:not([data-start])').evaluateAll(as => [...new Set(as.map(a => a.pathname))]);
+  assert.deepEqual(await page.locator('.after .row a').evaluateAll(as => as.map(a => a.pathname)), inText, 'Lessons in this post');
+  assert.deepEqual(await page.locator('.others a').evaluateAll(as => as.map(a => a.getAttribute('href'))), posts.filter(p => p.title !== title).slice(0, 3).map(p => p.href));
+  for (const over of await page.locator('.post-text table').evaluateAll(all => all.map(t => t.getBoundingClientRect().right - t.parentElement.getBoundingClientRect().right))) assert(over < 1, `Table ${over}px too wide`);
+  await checkLayout(page);
+}));
+for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) test(`${width}px ${colorScheme} blog: the newest post is a card, and a post has room around its headings`, { timeout: 180_000 }, () => visit(width, '/blog/', async page => {
   const card = page.locator('main article').first();
   assert.equal(await card.evaluate(el => getComputedStyle(el).backgroundColor), await colorOf(page, '--plate'));
   const read = card.getByRole('link', { name: `Read the post: ${newestPost.title}` });
@@ -4990,7 +5246,7 @@ test('every form control is built with autocomplete="off"', () => {
 // Given controls the reader changed, when they reload, or leave and press Back with the page built anew, then every control shows what the lab text says: the start.
 const labState = page => page.evaluate(() => ({
   controls: [...document.querySelectorAll('.lab :is(input, select, textarea)')].map(el => `${el.name || [...el.attributes].map(a => a.name).filter(n => n.startsWith('data-'))}=${el.type === 'radio' || el.type === 'checkbox' ? el.checked : el.value}`),
-  text: [...document.querySelectorAll('.lab')].map(lab => lab.innerText),
+  text: [...document.querySelectorAll('.lab')].map(lab => lab.textContent), // not innerText: the level hides some of it
 }));
 const changeControls = page => page.evaluate(() => {
   const fire = el => { for (const type of ['input', 'change']) el.dispatchEvent(new Event(type, { bubbles: true })); };
@@ -5289,7 +5545,7 @@ for (const width of [390, 1280]) test(`${width}px guess first: every calculator 
   await applyHeaders(page);
   try {
     assert(calculators.length >= 10, 'the calculator lessons were found');
-    for (const route of calculators) {
+    for (const route of calculators.filter(wanted)) {
       try {
         await page.goto(origin + route, { waitUntil: 'load' });
         const lab = guessLab(page), button = lab.getByRole('button', { name: 'Calculate' }).first();
@@ -5335,7 +5591,7 @@ for (const width of [390, 1280]) test(`${width}px typing or picking never moves 
   page.setDefaultTimeout(10_000);
   await applyHeaders(page);
   try {
-    for (const route of calculators) {
+    for (const route of calculators.filter(wanted)) {
       try {
         await page.goto(origin + route, { waitUntil: 'load' });
         const lab = guessLab(page), calc = lab.locator(':is(qce-calc-lab, qce-math-lab)').first();
@@ -5421,12 +5677,10 @@ for (const width of [320, 390, 768, 1280]) test(`${width}px no lab grows or shri
     assert.deepEqual(moved.flat(), []);
   } finally { await context.close(); }
 });
-// Given any lab of a public lesson, when a control is used, first or later, then it does not move; what stands below may
+// Given any lesson whose labs have help, when a control is used, first or later, then it does not move; what stands below may
 // change size in that moment and not again by itself; the room kept for a report leaves no big hole; no report is empty.
 // The pages run on a fake clock: 3.5 s of animations and timers pass at once.
-// Where there is no release list, every lesson built is a released one.
-const released = existsSync(resolve('release/ledger.md')) && readFileSync(resolve('release/ledger.md'), 'utf8').split('## Lessons per release')[1]?.split(/[\s,]+/);
-const publicLabs = lessonRoutes.filter(route => (!released || released.includes(route.split('/')[2])) && readFileSync(resolve(`dist${route}index.html`), 'utf8').includes('<section class="lab"'));
+const publicLabs = lessonRoutes.filter(route => wanted(route) && readFileSync(resolve(`dist${route}index.html`), 'utf8').includes('help-open'));
 // As many pages as the machine can serve: too many on a small runner and loads time out.
 const eachAtOnce = (jobs, run) => Promise.all(Array.from({ length: Math.min(64, availableParallelism() * 4) }, async () => { for (let job; (job = jobs.shift());) await run(job); }));
 const WIDTHS = [320, 390, 768, 1280];
@@ -5434,7 +5688,8 @@ const WIDTHS = [320, 390, 768, 1280];
 const labControls = () => {
   const words = e => (e.matches('select') ? e.getAttribute('data-control') ?? e.closest('label')?.firstChild?.textContent ?? e.id : (e.closest('label') ?? e).textContent.trim() || e.getAttribute('aria-label') || e.id).replace(/\s+/g, ' ').trim().slice(0, 40);
   const face = e => (e.matches('input:not([type=range])') ? e.closest('label') ?? e : e);
-  const all = () => [...document.querySelectorAll('section.lab :is(button, input[type=radio], input[type=checkbox], input[type=range], select)')];
+  // A pop-up's own buttons are not the lab's: "Close" leaves with its pop-up (tests them).
+  const all = () => [...document.querySelectorAll('section.lab :is(button, input[type=radio], input[type=checkbox], input[type=range], select)')].filter(e => !e.closest('[popover]'));
   // The name is kept from the first look: a button that changes its words stays the same control.
   const base = e => `${e.type}|${e.matches('button') && e.matches('[data-pause], [data-run], [data-go]') ? [...e.attributes].map(a => a.name).filter(n => n.startsWith('data-') && !n.startsWith('data-astro') && n !== 'data-sweep' && n !== 'data-wide').join() : words(e)}`;
   const keys = () => { const seen = {}; return all().map(e => { const k = (e.dataset.sweep ??= base(e)); seen[k] = (seen[k] ?? 0) + 1; return [`${k}|${seen[k]}`, e]; }); };
@@ -5445,6 +5700,8 @@ const labControls = () => {
   const empty = new Set();
   const look = () => { for (const out of readouts()) if (!out.textContent.trim()) empty.add(out.closest('.tool')?.tagName.toLowerCase()); };
   new MutationObserver(look).observe(document.querySelector('main'), { subtree: true, childList: true, characterData: true });
+  // The control's own lab: another lab on the page may still wait until it is seen. Without a key, every lab.
+  const inLab = (key, what) => { const mine = find(key)?.closest('section.lab'); return [...document.querySelectorAll(`section.lab ${what}`)].filter(e => !mine || mine.contains(e)); };
   window.lab = {
     empty, name: key => words(find(key)),
     // Every control a reader can use now.
@@ -5465,19 +5722,24 @@ const labControls = () => {
       const beside = e ? [...face(e).parentElement.children].flatMap(c => (c.matches('button, input, select') ? [c] : [...c.querySelectorAll(':scope > :is(button, input, select)')])).filter(c => c !== e && c.checkVisibility()).map(at) : [];
       return { at: e && at(e), beside, tall: Math.round(mine.getBoundingClientRect().height * 10) / 10 };
     },
-    blank: () => [...document.querySelectorAll('section.lab [data-room]')].filter(e => e.checkVisibility()).map(e => {
+    running: key => inLab(key, '.tool-readout').some(e => /…/.test(e.textContent) || e.getAttribute('aria-busy') === 'true'),
+    look: key => inLab(key, '.tool-readout')[0]?.scrollIntoView({ block: 'center' }),
+    words: key => inLab(key, '.tool-readout')[0]?.textContent.slice(0, 60),
+    blank: key => inLab(key, '[data-room]').filter(e => e.checkVisibility()).map(e => {
       const room = e.dataset.room, full = e.getBoundingClientRect().height;
       e.removeAttribute('data-room');
       const bare = e.getBoundingClientRect().height;
       e.setAttribute('data-room', room);
       return Math.round(full - bare);
     }).reduce((a, b) => Math.max(a, b), 0),
-    act: (key, value) => {
+    // Where a drag of this slider would end: null for a control that is not a slider.
+    drag: (key, value) => { const e = find(key); return e && on(e) && e.matches('input[type=range]') ? value ?? (+e.value === +e.max ? e.min : e.max) : null; },
+    act: (key, value, held) => {
       const e = find(key);
       if (!e || !on(e)) return false;
       if (e.matches('select, input[type=range]')) {
         e.value = value ?? (e.matches('select') ? [...e.options].find(o => !o.selected).value : +e.value === +e.max ? e.min : e.max);
-        for (const type of ['input', 'change']) e.dispatchEvent(new Event(type, { bubbles: true }));
+        for (const type of held ? ['input'] : ['input', 'change']) e.dispatchEvent(new Event(type, { bubbles: true }));
       } else e.click();
       return true;
     },
@@ -5489,7 +5751,7 @@ const labControls = () => {
 };
 // These draw another circuit, table or picture for another choice, and draw it late. Their controls still stay put.
 const LATER = ['shots'];
-test('at 320, 390, 768 and 1280px no lab control moves, nothing resizes by itself, no hole is left', { timeout: 1_800_000 }, async t => {
+test('at 320, 390, 768 and 1280px no lab control moves, nothing resizes by itself, no hole is left', { timeout: 7_200_000 }, async t => {
   const bad = new Set(), started = Date.now();
   let presses = 0;
   const open = async (width, route) => {
@@ -5513,21 +5775,21 @@ test('at 320, 390, 768 and 1280px no lab control moves, nothing resizes by itsel
   };
   const hole = width => (width < 768 ? 80 : 55);
   // A run lands only while its lab is on screen: a report still under way, or a hole, gets the reader's look and more time.
-  const land = async (page, width) => {
+  const land = async (page, width, key) => {
     for (let i = 0; ; i++) {
-      const [blank, running] = await page.evaluate(() => [window.lab.blank(), [...document.querySelectorAll('section.lab .tool-readout')].some(e => /…/.test(e.textContent) || e.getAttribute('aria-busy') === 'true')]);
+      const [blank, running] = await page.evaluate(k => [window.lab.blank(k), window.lab.running(k)], key);
       if (i === 4 || !running && blank <= hole(width)) return blank;
-      await page.evaluate(() => document.querySelector('section.lab .tool-readout')?.scrollIntoView({ block: 'center' }));
+      await page.evaluate(k => window.lab.look(k), key);
       await delay(100);
       await page.clock.runFor(2000);
     }
   };
   // Blank room half a second, one and two seconds into whatever plays; 3.5 s have passed at the end.
-  const playing = async page => {
+  const playing = async (page, key) => {
     let most = 0;
     for (const ms of [450, 500, 1000]) {
       await page.clock.runFor(ms);
-      most = Math.max(most, await page.evaluate(() => window.lab.blank()));
+      most = Math.max(most, await page.evaluate(k => window.lab.blank(k), key));
     }
     await page.clock.runFor(1500);
     return most;
@@ -5537,20 +5799,28 @@ test('at 320, 390, 768 and 1280px no lab control moves, nothing resizes by itsel
     await delay(60);
     const was = await page.evaluate(k => window.lab.snap(k), key);
     const name = was.at && await page.evaluate(k => window.lab.name(k), key);
-    if (!await page.evaluate(([k, v]) => window.lab.act(k, v), [key, value])) return;
+    const at = `${width}px ${route.split('/')[2]} "${name}"${value === undefined ? '' : ` = ${value}`}`;
+    // A slider is first held: the words under a finger keep their room too.
+    const to = await page.evaluate(([k, v]) => window.lab.drag(k, v), [key, value]);
+    if (to !== null) {
+      await page.evaluate(([k, v]) => window.lab.act(k, v, true), [key, to]);
+      await page.clock.runFor(50);
+      const held = await page.evaluate(k => window.lab.blank(k), key);
+      if (held > hole(width)) bad.add(`${at}: ${held}px of blank room while held`);
+    }
+    if (!await page.evaluate(([k, v]) => window.lab.act(k, v), [key, to ?? value])) return;
     presses++;
     await page.clock.runFor(50);
     const soon = await page.evaluate(k => window.lab.snap(k), key);
-    const early = await playing(page);
-    const blank = await land(page, width);
+    const early = await playing(page, key);
+    const blank = await land(page, width, key);
     const late = await page.evaluate(k => window.lab.snap(k), key);
-    const at = `${width}px ${route.split('/')[2]} "${name}"${value === undefined ? '' : ` = ${value}`}`;
     const moved = (a, b) => a && b && (Math.abs(a[0] - b[0]) > .5 || Math.abs(a[1] - b[1]) > .5);
     if (moved(was.at, soon.at) || moved(was.at, late.at)) bad.add(`${at}: moved from ${was.at} to ${soon.at}, ${late.at}`);
     if (was.beside.length === soon.beside.length && was.beside.some((p, i) => moved(p, soon.beside[i]))) bad.add(`${at}: a control beside it moved`);
     if (Math.abs(late.tall - soon.tall) > .5 && !LATER.includes(route.split('/')[2])) bad.add(`${at}: the lab resized later by ${Math.round(late.tall - soon.tall)}px`);
     if (early > hole(width)) bad.add(`${at}: ${early}px of blank room while it plays`);
-    if (blank > hole(width)) bad.add(`${at}: ${blank}px of blank room under "${await page.evaluate(() => document.querySelector('section.lab .tool-readout').textContent.slice(0, 60))}"`);
+    if (blank > hole(width)) bad.add(`${at}: ${blank}px of blank room under "${await page.evaluate(k => window.lab.words(k), key)}"`);
   };
   const done = async (page, width, route) => {
     for (const tool of await page.evaluate(() => [...window.lab.empty])) bad.add(`${width}px ${route.split('/')[2]}: ${tool} report stood empty`);
@@ -5576,9 +5846,22 @@ test('at 320, 390, 768 and 1280px no lab control moves, nothing resizes by itsel
   });
   // Given a paused double slit, the next button stays where it was.
   jobs.push(...WIDTHS.map(width => ({ width, route: '/learn/double-slit/', pause: true })));
-  await eachAtOnce(jobs, async ({ width, route, key, on, guess, pause }) => {
+  // Given the bomb tester's Zeno method at its most rounds, its run button is pressed too.
+  const BOMB = '/learn/bomb-tester/';
+  if (publicLabs.includes(BOMB)) jobs.push(...WIDTHS.map(width => ({ width, route: BOMB, zeno: true })));
+  await eachAtOnce(jobs, async ({ width, route, key, on, guess, pause, zeno }) => {
     const page = await open(width, route);
     try {
+      if (zeno) {
+        const named = start => page.evaluate(s => window.lab.on().find(k => k.startsWith(s)), start);
+        const method = await named('radio|Many small turns');
+        await press(page, width, route, method);
+        await press(page, width, route, await named('range|'), '100');
+        const runs = await page.evaluate(k => window.lab.runs(k), method);
+        assert(runs.length && await page.locator('qce-bomb-tester input[type="range"]').inputValue() === '100', `${width}px: 100 Zeno rounds`);
+        for (const run of runs) await press(page, width, route, run);
+        return;
+      }
       if (pause) {
         const more = page.locator('qce-double-slit [data-sample], qce-double-slit button', { hasText: 'Sample 1,000 more' }).first();
         await more.scrollIntoViewIfNeeded();
@@ -5603,7 +5886,7 @@ test('at 320, 390, 768 and 1280px no lab control moves, nothing resizes by itsel
   });
   t.diagnostic(`${presses} presses in ${publicLabs.length} labs at ${WIDTHS.length} widths, ${Math.round((Date.now() - started) / 1000)} s`);
   if (process.env.SWEEP_LOG) console.log([...bad].sort().join("\n"));
-  assert(presses > publicLabs.length, 'controls were used');
+  assert(presses > publicLabs.length || (only && !publicLabs.length), 'controls were used');
   assert.deepEqual([...bad].sort(), []);
 });
 // Given a gate lab whose menus come and go, then a hidden menu takes no place and no menu cuts its words.
@@ -5618,6 +5901,95 @@ for (const [lesson, width] of ['controlled-gates', 'bell-states'].flatMap(l => [
     if (!menu.seen) assert.equal(menu.tall, 0, `${menu.name} is hidden and takes no place`);
     else assert(menu.cut <= 0, `${menu.name} cuts ${Math.round(menu.cut)}px of its words`);
   }
+}));
+
+// Given any public lesson, before a lab's script has run, then the room kept for its reports leaves no big hole.
+test('before any lab script runs, no lab holds a big blank', { timeout: 600_000 }, async () => {
+  const bad = [], headers = { ...builtHeaders(), 'content-security-policy': "script-src 'none'" };
+  await Promise.all(widths.map(async width => {
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    try {
+      await applyHeaders(page, headers);
+      for (const route of publicLabs) {
+        await page.goto(origin + route, { waitUntil: 'load' });
+        await page.evaluate(() => document.fonts.ready);
+        const { run, blank } = await page.evaluate(() => ({
+          run: [...document.querySelectorAll('section.lab .tool')].some(e => e.localName.includes('-') && customElements.get(e.localName)),
+          blank: Math.max(0, ...[...document.querySelectorAll('section.lab [data-room]')].filter(e => e.checkVisibility()).map(e => {
+            const room = e.dataset.room, full = e.getBoundingClientRect().height;
+            e.removeAttribute('data-room');
+            const bare = e.getBoundingClientRect().height;
+            e.dataset.room = room;
+            return Math.round(full - bare);
+          })),
+        }));
+        assert(!run, `${route}: a lab script ran`);
+        if (blank > (width < 768 ? 80 : 55)) bad.push(`${width}px ${route.split('/')[2]}: ${blank}px`);
+      }
+    } finally { await page.close(); }
+  }));
+  assert.deepEqual(bad.sort(), []);
+});
+
+// Given the bomb tester's Zeno method, when the rounds go from 1 to 100, then the button under the slider never moves.
+for (const width of widths) test(`${width}px bomb tester: no number of rounds moves the buttons under it`, { timeout: 180_000, skip: notOut('/learn/bomb-tester/') }, () => visit(width, '/learn/bomb-tester/', async page => {
+  const tool = page.locator('qce-bomb-tester');
+  await tool.getByRole('radio', { name: 'Many small turns (Zeno)' }).check();
+  const spots = await tool.evaluate(e => {
+    const range = e.querySelector('input[type="range"]'), run = e.querySelector('[data-run]'), seen = new Set();
+    for (let n = +range.min; n <= +range.max; n++) {
+      range.value = n;
+      range.dispatchEvent(new Event('input', { bubbles: true }));
+      seen.add(Math.round(run.getBoundingClientRect().top - range.getBoundingClientRect().top));
+    }
+    return [...seen];
+  });
+  assert.equal(spots.length, 1, `the button stood at ${spots.join(', ')}px under the slider`);
+}));
+
+// Given 128 bits on a phone, when they are generated again, then the lab is as tall when the new report lands.
+test('314px quantum random: the lab keeps its height when a shorter report lands', { timeout: 180_000, skip: notOut('/learn/quantum-random/') }, () => visit(314, '/learn/quantum-random/', async page => {
+  const tool = page.locator('qce-quantum-coins'), words = tool.locator('.tool-readout');
+  const tall = () => tool.evaluate(e => e.getBoundingClientRect().height);
+  await tool.evaluate(e => e.scrollIntoView({ block: 'start' }));
+  for (let n = 64; n <= 128; n += 32) {
+    await tool.locator('[data-flip]').click();
+    await words.filter({ hasText: `${n} bits in each row` }).waitFor();
+  }
+  await tool.locator('[data-again]').click();
+  const was = await tall();
+  await words.filter({ hasText: 'Generate again, 128 bits' }).waitFor();
+  assert.equal(await tall(), was);
+}, { reducedMotion: 'no-preference' }));
+
+// Given the double slit on the narrowest phone and a wider font, then the counter keeps its height from 0 to 30,000.
+test('320px double slit: the counter never wraps late', { timeout: 180_000, skip: notOut('/learn/double-slit/') }, () => visit(320, '/learn/double-slit/', async page => {
+  const heights = await page.locator('qce-double-slit .count').evaluate(line => {
+    line.style.letterSpacing = '.04em';
+    return ['0', '30,000'].map(n => { line.querySelector('[data-n]').textContent = n; return line.getBoundingClientRect().height; });
+  });
+  assert.equal(heights[0], heights[1]);
+}));
+
+// Given a Zeno sweep on its way, then its words are not read aloud; the summary that follows is.
+test('390px quantum Zeno: a running sweep is not read aloud, its summary is', { timeout: 180_000, skip: notOut('/learn/quantum-zeno/') }, () => visit(390, '/learn/quantum-zeno/', async page => {
+  const tool = page.locator('qce-zeno-freeze'), words = tool.locator('.tool-readout');
+  await tool.getByRole('button', { name: /^Run \d+ new qubits$/ }).evaluate(e => e.scrollIntoView({ block: 'center' }));
+  await delay(2000);
+  await tool.getByRole('button', { name: /^Run \d+ new qubits$/ }).click();
+  assert.match(await words.textContent(), /running/);
+  assert.equal(await words.getAttribute('aria-live'), 'off');
+  await words.filter({ hasNotText: 'running' }).waitFor();
+  assert.equal(await words.getAttribute('aria-live'), 'polite');
+}, { reducedMotion: 'no-preference' }));
+
+// Given a level with several formula boxes, then a screen reader can tell them apart by name.
+test('320px Bell states Deep dive: no two formula boxes share a name', { timeout: 180_000, skip: notOut('/learn/bell-states/') }, () => visit(320, '/learn/bell-states/', async page => {
+  await page.locator('input[name="depth"][value="engineer"]').check({ force: true });
+  const boxes = page.locator('.depth .katex[role="region"]');
+  await boxes.nth(1).waitFor();
+  const names = await boxes.evaluateAll(all => all.map(e => e.getAttribute('aria-label')));
+  assert.equal(new Set(names).size, names.length, names.join(', '));
 }));
 
 // Given a lab that plays by itself, then while its first run is under way no big empty box stands under the report.
@@ -5661,6 +6033,25 @@ for (const [lesson, named] of [['mach-zehnder', v => `phase ${v}°`], ['interfer
   assert.equal(await readout.getAttribute('aria-live'), 'polite');
 }, { reducedMotion: 'no-preference' }));
 
+// Given a played game, when a dial is dragged away and back to where it began, which releases no new value, then new rounds
+// play as the report says, also when the mouse is let go beside the slider.
+for (const engine of [chromium, webkit]) for (const [where, off] of [['on', 0], ['beside', 60]]) test(`${engine.name()}: bell-test plays new rounds after a dial is dragged back to its start and let go ${where} the slider`, { timeout: 180_000, skip: (engine === webkit && noWebkit) || notOut('/learn/bell-test/') }, () => inEngine(engine, async page => {
+  await page.goto(`${origin}/learn/bell-test/`, { waitUntil: 'load' });
+  const tool = page.locator('qce-chsh-game'), slider = tool.locator('input[type="range"]').first(), readout = tool.locator('.tool-readout');
+  await slider.evaluate(e => e.scrollIntoView({ block: 'center' }));
+  await readout.filter({ hasText: 'Won ' }).waitFor();
+  const start = await slider.inputValue();
+  const box = await slider.boundingBox(), share = await slider.evaluate(e => (e.value - e.min) / (e.max - e.min)), y = box.y + box.height / 2, thumb = box.x + 8 + share * (box.width - 16);
+  await page.mouse.move(thumb, y);
+  await page.mouse.down();
+  await page.mouse.move(thumb + 60, y, { steps: 5 });
+  await readout.filter({ hasText: 'Let go, and new rounds play' }).waitFor();
+  await page.mouse.move(thumb, y + off, { steps: 5 });
+  assert.equal(await slider.inputValue(), start);
+  await page.mouse.up();
+  await readout.filter({ hasText: 'Won ' }).waitFor({ timeout: 10_000 });
+}));
+
 // Given tested bombs, when Rounds is dragged away and back to where it began, which releases no new value, then the new
 // batch still reports what it did.
 test('390px bomb tester: after a drag back to its start the batch is still reported', { timeout: 180_000, skip: notOut('/learn/bomb-tester/') }, () => visit(390, '/learn/bomb-tester/', async page => {
@@ -5700,7 +6091,7 @@ test('390px bell-test: while a dial is dragged the report names the new dial and
   const was = await dial.boundingBox();
   await dial.evaluate(e => { e.value = '-35'; e.dispatchEvent(new Event('input', { bubbles: true })); });
   const during = await readout.textContent();
-  assert.match(during, /Alice −35° if asked 0.*Press Play to run rounds\.$/);
+  assert.match(during, /Alice −35° if asked 0.*Let go, and new rounds play\.$/);
   assert.doesNotMatch(during, /Won /);
   assert.equal(await readout.getAttribute('aria-live'), 'off');
   assert.deepEqual(await dial.boundingBox(), was, 'the dial under the finger stays');
@@ -5713,7 +6104,8 @@ test('390px bell-test: while a dial is dragged the report names the new dial and
   await page.mouse.move(thumb + 60, y, { steps: 3 });
   await page.mouse.move(thumb, y, { steps: 3 });
   await page.mouse.up();
-  assert.equal(await readout.getAttribute('aria-live'), 'polite', 'a drag back to its start speaks again later');
+  await readout.filter({ hasText: 'Won ' }).waitFor();
+  await lab.locator('.tool-readout[aria-live="polite"]').waitFor(); // a drag back to its start speaks again later
 }));
 
 // Given the same in every other lab whose report named the old setting: after one release, a drag changes the words.
@@ -5928,7 +6320,7 @@ for (const [width, colorScheme] of [[320, 'light'], [390, 'dark'], [1280, 'light
   assert.equal(await circle.locator('[data-label="theta"]').textContent(), 'θ');
   // A turn and a half draws an arc that goes past one full turn.
   assert.equal(await circle.locator('[data-arc]').evaluate(el => el.points.length > 120), true);
-  const tall = () => page.locator('section.lab').evaluate(e => e.getBoundingClientRect().height);
+  const tall = () => page.locator('section.lab').first().evaluate(e => e.getBoundingClientRect().height);
   const before = await tall();
   await angle.fill('22,5');
   await angle.press('Enter');
@@ -5944,10 +6336,11 @@ for (const [width, colorScheme] of [[320, 'light'], [390, 'dark'], [1280, 'light
 
 // Given a lab that keeps room for its longest report, then paper gets no blank lines for it.
 test('interference: the kept room is for the screen only', { timeout: 180_000, skip: notOut('/learn/interference/') }, () => visit(390, '/learn/interference/', async page => {
-  const kept = () => page.locator('section.lab .tool-readout[data-room]').evaluate(e => getComputedStyle(e, '::before').content);
-  assert.match(await kept(), /n/);
+  const kept = () => page.locator('section.lab .tool-readout[data-room]').evaluateAll(all => all.map(e => getComputedStyle(e, '::before').content));
+  const onScreen = await kept();
+  assert(onScreen.length && onScreen.every(room => /n/.test(room) && room !== 'none'), onScreen.join());
   await page.emulateMedia({ media: 'print' });
-  assert.equal(await kept(), 'none');
+  assert.deepEqual(await kept(), onScreen.map(() => 'none'));
 }));
 
 // Given a calculator panel that holds its height, when the window gets another width, then it lets go.
@@ -6030,3 +6423,355 @@ for (const width of widths) test(`${width}px qkd: the lists of runs and of agenc
   // Written once, for both levels.
   assert.equal(await body.getByText('What some agencies say.').count(), 1);
 }));
+
+// Lab help: goal and first step above the picture, a "How it works" pop-up, and a "Go to lab" link beside the reading levels.
+// `wrong`: the lab can show a wrong result. `signs`: it has signs or words to explain.
+const helpLessons = {
+  toffoli: [
+    { id: 'lab-change-and-so-you-can-undo-it', start: 'Press "Keep a".', wrong: true },
+    { id: 'lab-run-a-toffoli-gate-step-by-step', start: 'Make a guess, then press "Next".', signs: true },
+  ],
+  'double-slit': [
+    { id: 'lab-see-what-a-marker-at-the-slits-does', start: 'Make a guess, then press "Sample 1,000 more".' },
+    { id: 'lab-put-a-lamp-at-the-slits', start: 'Slide "Lamp wavelength" to the left.' },
+  ],
+  entanglement: [
+    { id: 'lab-tell-entanglement-from-a-shared-coin', start: 'Make a guess, then press "Make 100 pairs".', signs: true },
+    { id: 'lab-which-pairs-split', start: 'Move the "A\'s state" slider.', signs: true },
+  ],
+  bb84: [
+    { id: 'lab-when-may-alice-speak', start: 'Press "Before the spy has them".', wrong: true, signs: true },
+    { id: 'lab-grow-a-key-with-or-without-a-spy', start: 'Make a guess, then change "What the spy does to every qubit".', signs: true },
+  ],
+};
+const labOf = (page, id) => page.locator(`section.lab[aria-labelledby="${id}"]`);
+// The heading has the reader's eye, and nothing stuck to the top of the window lies over it.
+const clearOfTheTop = (page, selector) => page.evaluate(selector => {
+  const r = document.querySelector(selector).getBoundingClientRect();
+  return r.top >= 0 && r.bottom <= innerHeight && document.elementFromPoint(r.left + 2, r.top + r.height / 2)?.closest(selector) !== null;
+}, selector);
+
+for (const [lesson, labs] of Object.entries(helpLessons)) for (const width of [320, 390, 1280]) test(`${width}px /learn/${lesson}/ goal and first step stand above the picture, on the first screen after a jump`, { timeout: 180_000, skip: notOut(`/learn/${lesson}/`) }, () => visit(width, `/learn/${lesson}/`, async page => {
+  await page.setViewportSize({ width, height: 844 });
+  assert.deepEqual(await page.locator('section.lab').evaluateAll(all => all.map(l => l.getAttribute('aria-labelledby'))), labs.map(l => l.id), 'The lesson\'s own tool first, ids unchanged');
+  for (const { id, start } of labs) {
+    const lab = labOf(page, id), head = lab.locator(':scope > header');
+    assert.match(await head.locator('.goal').innerText(), /^Goal: \S/);
+    assert.equal((await head.locator('.start').innerText()).replace(/\s+/g, ' '), `Start: ${start}`);
+    const named = start.match(/"([^"]+)"/)[1];
+    assert(await lab.locator('.tool').getByText(named, { exact: true }).first().isVisible(), `"${named}" is written in the tool`);
+    assert(await lab.evaluate(el => el.querySelector('.start').getBoundingClientRect().bottom <= el.querySelector('.tool').getBoundingClientRect().top), 'Above the picture');
+    await page.evaluate(id => { location.hash = ''; location.hash = id; }, id);
+    await frames(page);
+    for (const part of [`#${id}`, '.goal', '.start', '.help-open']) assert(await clearOfTheTop(page, part.startsWith('#') ? part : `section.lab[aria-labelledby="${id}"] ${part}`), `${id} ${part} on the first screen`);
+    assert.equal(await lab.locator('.tool-key, qce-double-slit figcaption, qce-linked-pairs > :is(.hint, .note)').count(), 0, 'The key moved into the pop-up');
+    if (await lab.locator('qce-guess').count()) assert.match(start, /^Make a guess, then /, 'The guess stands before the first press');
+    const button = await head.getByRole('button', { name: 'How it works' }).boundingBox();
+    assert(button.height >= 44, `How it works is ${button.height}px tall`);
+  }
+  await checkLayout(page);
+  await checkAxeFromTop(page, `${width}px ${lesson} lab help`);
+}));
+
+for (const [lesson, labs] of Object.entries(helpLessons)) for (const [width, colorScheme] of [[320, 'light'], [1280, 'dark']]) test(`${width}px ${colorScheme} /learn/${lesson}/ How it works opens and closes by keyboard and mouse, the answer closed`, { timeout: 180_000, skip: notOut(`/learn/${lesson}/`) }, () => visit(width, `/learn/${lesson}/`, async page => {
+  assert.equal(await page.evaluate(() => document.activeElement === document.body), true, 'Nothing takes the focus as the page opens');
+  for (const { id, wrong, signs } of labs) {
+    const lab = labOf(page, id), open = lab.getByRole('button', { name: 'How it works' }), help = lab.locator('.help');
+    const shown = () => help.evaluate(el => el.matches(':popover-open'));
+    const onButton = () => open.evaluate(el => el === document.activeElement);
+    assert(!await help.isVisible(), 'Closed at first');
+    await open.focus();
+    await page.keyboard.press('Enter');
+    assert(await shown());
+    assert.equal(await page.getByRole('dialog', { name: 'How it works' }).count(), 1);
+    const close = help.getByRole('button', { name: 'Close' });
+    assert(await close.evaluate(el => el === document.activeElement), 'Focus is on Close');
+    assert.deepEqual(await help.locator('h4').allInnerTexts(), ['What this lab teaches', 'What to do', 'What you see', ...wrong ? ['When it goes wrong'] : []]);
+    const steps = await help.locator('ol > li').count();
+    assert(steps >= 2 && steps <= 3, `${steps} steps`);
+    const see = await help.evaluate(el => { let n = 0; for (let e = [...el.querySelectorAll('h4')].find(h => h.textContent === 'What you see').nextElementSibling; e?.tagName === 'P'; e = e.nextElementSibling) n++; return n; });
+    assert(see >= 1 && see <= 3, `${see} lines under "What you see"`);
+    assert.deepEqual(await help.locator('summary').allInnerTexts(), [...signs ? ['The signs in this lab'] : [], 'About the model', 'Show the answer']);
+    assert.deepEqual(await help.locator('details').evaluateAll(all => all.filter(d => d.open).length), 0, 'All closed');
+    const answer = (await help.locator('details:last-of-type p').textContent()).trim();
+    assert(answer.length > 20);
+    assert(!(await help.innerText()).includes(answer), 'The finding is not seen');
+    const model = /Exact simulation|Sampled from ideal model|Classical demo|Ideal probabilities/;
+    assert.doesNotMatch(await help.innerText(), model, 'The model notes are closed');
+    for (const name of await help.locator('summary').all()) await name.press('Enter');
+    assert((await help.innerText()).includes(answer));
+    assert.match(await help.innerText(), model);
+    const box = await help.boundingBox();
+    assert(box.x >= 0 && box.y >= 0 && box.x + box.width <= width + .5 && box.y + box.height <= 900.5, `Inside the window: ${JSON.stringify(box)}`);
+    await checkLayout(page);
+    await checkAxe(page, `${width}px ${colorScheme} ${lesson} help open`, `#${await help.getAttribute('id')}`);
+    await page.keyboard.press('Escape');
+    assert(!await shown(), 'Escape closes');
+    assert(await onButton(), 'Focus returns after Escape');
+    await page.keyboard.press('Enter');
+    await close.press('Enter');
+    assert(!await shown(), 'Close closes by keyboard');
+    assert(await onButton(), 'Focus returns after Close');
+    await open.click();
+    assert(await shown(), 'A press opens');
+    await close.click();
+    assert(!await shown(), 'A press on Close closes');
+    assert(await onButton());
+  }
+  // Reading the help is not using the lab: the guess stays open and nothing is given away.
+  assert.equal(await page.locator('qce-guess[data-done]').count(), 0);
+}, { colorScheme }));
+
+for (const width of [320, 390]) for (const [lesson, labs] of Object.entries(helpLessons)) test(`${width}px /learn/${lesson}/ How it works fits with 200% text`, { timeout: 180_000, skip: notOut(`/learn/${lesson}/`) }, () => visit(width, `/learn/${lesson}/`, async page => {
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; return document.fonts.ready; });
+  for (const { id } of labs) {
+    const lab = labOf(page, id);
+    await lab.getByRole('button', { name: 'How it works' }).press('Enter');
+    const help = lab.locator('.help');
+    for (const name of await help.locator('summary').all()) await name.press('Enter');
+    assert.deepEqual(await help.evaluate(el => [el.scrollWidth - el.clientWidth, el.getBoundingClientRect().left >= 0, el.getBoundingClientRect().right <= innerWidth]), [0, true, true]);
+    await help.evaluate(el => { el.scrollTop = el.scrollHeight; });
+    const close = await help.getByRole('button', { name: 'Close' }).boundingBox();
+    assert(close.y >= 0 && close.y + close.height <= 900, 'Close stays in sight');
+    await page.keyboard.press('Escape');
+  }
+  await checkLayout(page);
+}));
+
+for (const [lesson, labs] of Object.entries(helpLessons)) test(`/learn/${lesson}/ no report says the goal again`, { timeout: 180_000, skip: notOut(`/learn/${lesson}/`) }, () => visit(1280, `/learn/${lesson}/`, async page => {
+  for (const { id } of labs) {
+    const lab = labOf(page, id), goal = (await lab.locator('.goal').innerText()).replace(/^Goal:\s*/, '').replace(/\.$/, '').toLowerCase();
+    const said = (await lab.locator('.tool-readout').allInnerTexts()).join(' ').toLowerCase();
+    assert.doesNotMatch(said, /\bgoal\b/);
+    assert(!said.includes(goal), `${id} repeats: ${goal}`);
+  }
+}));
+
+for (const width of [320, 390, 768, 1280]) for (const [lesson, labs] of Object.entries(helpLessons)) test(`${width}px /learn/${lesson}/ the lab link lands on the first lab, clear of the sticky strip`, { timeout: 180_000, skip: notOut(`/learn/${lesson}/`) }, () => visit(width, `/learn/${lesson}/`, async page => {
+  await page.setViewportSize({ width, height: 844 });
+  const link = page.locator('main .levels').getByRole('link', { name: /^(Go to lab|Lab)$/ });
+  assert.equal(await link.count(), 1);
+  assert.equal(await link.getAttribute('href'), `#${labs[0].id}`);
+  assert.equal(await page.locator('main fieldset.dial a').count(), 0, 'Not a tab: outside the radio group');
+  const box = await link.boundingBox(), tabs = await page.locator('main .dial .tabs').boundingBox();
+  assert(box.height >= 24 && box.width >= 24 && box.x >= tabs.x + tabs.width - .5 && box.x + box.width <= width, `Beside the tabs: ${JSON.stringify([box, tabs])}`);
+  assert(box.x - (tabs.x + tabs.width) <= 48 && box.y >= tabs.y - .5 && box.y + box.height <= tabs.y + tabs.height + .5, `Close to the tabs, in their row: ${JSON.stringify([box, tabs])}`);
+  const look = l => l.evaluate(e => { const s = getComputedStyle(e); return [s.backgroundColor, s.borderTopLeftRadius, e.getBoundingClientRect().height]; });
+  assert.deepEqual(await look(link), await look(page.locator('main .dial label').nth(1)), 'The shape of a tab');
+  assert.equal(await link.getAttribute('role'), null, 'Still a link');
+  const middle = l => l.evaluate(e => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); return b.top + b.height / 2; });
+  assert(Math.abs(await middle(link) - await middle(page.locator('main .dial label').nth(1))) <= 1.5, 'Its words stand on the line of the tab names');
+  assert.match(await link.innerText(), width < 640 ? /^Lab\s*↓$/ : /^Go to lab\s*↓$/);
+  assert.deepEqual(await page.locator('main .dial label').evaluateAll(tabs => tabs.filter(t => { const r = document.createRange(); r.selectNodeContents(t); r.setStartAfter(t.querySelector('input')); return new Set([...r.getClientRects()].map(b => Math.round(b.top))).size > 1; }).map(t => t.textContent)), [], 'No tab name breaks in two');
+  const land = async () => {
+    await frames(page);
+    assert.equal(await page.evaluate(() => location.hash), `#${labs[0].id}`);
+    assert(await clearOfTheTop(page, `#${labs[0].id}`), 'The first lab\'s title is in sight');
+  };
+  await link.click();
+  await land();
+  // From deep in the text, where the tabs are stuck: the link sticks with them.
+  await page.evaluate(() => { location.hash = ''; });
+  await pickLevel(page, 'engineer');
+  await jump(page, await page.locator('.body [data-depth="engineer"]').evaluate(el => scrollY + el.getBoundingClientRect().top + 400));
+  await scroll(page, -40);
+  assert(await clearOfTheTop(page, 'main .levels a'), 'The link is in sight while reading');
+  await link.press('Enter');
+  await land();
+}));
+
+for (const [lesson] of Object.entries(helpLessons)) for (const width of [320, 390]) test(`${width}px /learn/${lesson}/ with 200% text the lab link takes its own row and leaves the tabs their width`, { timeout: 180_000, skip: notOut(`/learn/${lesson}/`) }, () => visit(width, `/learn/${lesson}/`, async page => {
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; return document.fonts.ready; });
+  await frames(page);
+  const link = await page.locator('main .levels a').boundingBox(), tabs = await page.locator('main .dial .tabs').boundingBox(), strip = await page.locator('main .levels').boundingBox();
+  assert(link.y + link.height <= tabs.y + .5 && link.x + link.width <= width, `Above the tabs: ${JSON.stringify([link, tabs])}`);
+  assert(tabs.width >= strip.width - 48, `The tabs have the whole row: ${tabs.width} of ${strip.width}`);
+  assert(Math.abs(tabs.y + tabs.height - strip.y - strip.height) < 1, 'The tabs stay on the lower edge');
+  await checkLayout(page);
+}));
+
+for (const lesson of Object.keys(helpLessons)) test(`320px /learn/${lesson}/ with 200% text the pop-up title bar leaves room to read`, { timeout: 180_000, skip: notOut(`/learn/${lesson}/`) }, () => visit(320, `/learn/${lesson}/`, async page => {
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; return document.fonts.ready; });
+  await page.getByRole('button', { name: 'How it works' }).first().click();
+  const help = page.locator('.help:popover-open'), bar = await help.locator('.help-top').boundingBox(), box = await help.boundingBox();
+  assert(bar.height <= box.height / 4, `Title bar ${bar.height} of ${box.height}px`);
+  assert.equal(await help.evaluate(h => h.scrollWidth - h.clientWidth), 0, 'No sideways scroll inside the pop-up');
+  assert(await help.locator('.help-top *').evaluateAll(all => all.every(e => e.scrollWidth <= e.clientWidth + 1)), 'Title and Close keep their words inside');
+}));
+
+for (const [lesson, labs] of Object.entries(helpLessons)) test(`390px /learn/${lesson}/ each pop-up opens without scrolling`, { timeout: 180_000, skip: notOut(`/learn/${lesson}/`) }, () => visit(390, `/learn/${lesson}/`, async page => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const { id } of labs) {
+    const lab = labOf(page, id), help = lab.locator('.help');
+    await lab.getByRole('button', { name: 'How it works' }).press('Enter');
+    assert.equal(await help.evaluate(el => el.scrollHeight - el.clientHeight), 0, `${id} scrolls`);
+    await page.keyboard.press('Escape');
+  }
+}));
+
+test('built pages: every lesson with a lab has a link to its first lab, others none', { timeout: 180_000 }, () => visit(1280, '/', async page => {
+  const pages = lessonRoutes.map(route => [route, readFileSync(resolve(`dist${route}index.html`), 'utf8')]);
+  const wrong = await page.evaluate(pages => pages.flatMap(([route, html]) => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const first = doc.querySelector('main section.lab')?.getAttribute('aria-labelledby');
+    const links = [...doc.querySelectorAll('main .levels a')].map(a => a.getAttribute('href'));
+    return JSON.stringify(links) === JSON.stringify(first ? [`#${first}`] : []) ? [] : [`${route} ${links} ${first}`];
+  }), pages);
+  assert.deepEqual(wrong, []);
+}));
+
+for (const [lesson, labs] of Object.entries(helpLessons)) test(`390px /learn/${lesson}/ How it works and the lab link work without JavaScript`, { timeout: 180_000, skip: notOut(`/learn/${lesson}/`) }, async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+  try {
+    await applyHeaders(page);
+    await page.goto(`${origin}/learn/${lesson}/`, { waitUntil: 'load' });
+    await page.locator('main .levels').getByRole('link', { name: /^(Go to lab|Lab)$/ }).click();
+    await page.waitForURL(`**/#${labs[0].id}`);
+    for (let i = 0; i < 50 && !await clearOfTheTop(page, `#${labs[0].id}`); i++) await delay(100);
+    assert(await clearOfTheTop(page, `#${labs[0].id}`), 'The link lands on the first lab');
+    const lab = labOf(page, labs[0].id), help = lab.locator('.help');
+    assert(!await help.isVisible());
+    await lab.getByRole('button', { name: 'How it works' }).click();
+    assert(await help.isVisible());
+    await help.getByRole('button', { name: 'Close' }).click();
+    assert(!await help.isVisible());
+    await checkLayout(page);
+  } finally { await page.close(); }
+});
+
+// Calm Overview: a question on top, then one idea at a time, with no signs.
+const calm = {
+  entanglement: { ideas: ['Two socks that always match', 'Qubits can match like this too', 'Now measure them another way', 'What entangled means', 'Can a hidden note explain it?'], links: ['hadamard', 'dirac-notation', 'superposition', 'bell-test'] },
+  toffoli: { ideas: ['AND does not tell you what went in', 'The Toffoli gate keeps what you put in', 'Swap two switches in three steps', 'Qubits do more than switches'], links: ['dirac-notation', 'superposition'] },
+  bb84: { ideas: ['Alice writes each bit in one of two ways', 'Bob picks a way to read it', 'They keep the bits where both picked the same way', 'How they notice a spy', 'They need a short secret to start'], links: ['bases', 'cnot'] },
+};
+const flat = text => text.replace(/\s+/g, ' ').trim();
+for (const [lesson, { ideas, links }] of Object.entries(calm)) for (const width of [320, 390, 1280]) test(`${width}px /learn/${lesson}/ Overview opens with a question and one idea at a time`, { timeout: 180_000, skip: notOut(`/learn/${lesson}/`) }, () => visit(width, `/learn/${lesson}/`, async page => {
+  const top = page.locator('main .page-head'), hook = top.locator('.hook'), answer = top.locator('.answer');
+  const overview = page.locator('main .body [data-depth="kid"]');
+  assert(await hook.isVisible(), 'The question shows at Overview');
+  assert.match(await hook.innerText(), /\?/);
+  assert(!await answer.isVisible(), 'The definition waits');
+  assert((await answer.textContent()).length > 60, 'It is still in the page');
+  assert((await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ').includes(JSON.stringify(flat(await answer.textContent())).slice(1, -1)), 'Search engines still get it');
+  assert.doesNotMatch(await top.innerText() + await overview.innerText(), /[|⟨⟩√²⊕θψΦ]/, 'No signs in the Overview');
+  assert.deepEqual(await overview.locator('h3').allInnerTexts(), ideas);
+  assert.equal(await overview.locator('.idea').count(), ideas.length);
+  assert.equal(await overview.locator('.idea').first().locator('svg.art').count(), 1, 'It opens with a drawing');
+  for (const art of await overview.locator('svg.art').all()) {
+    assert.equal(await art.getAttribute('aria-hidden'), 'true');
+    const box = await art.boundingBox();
+    assert(box.width >= 160 && box.x >= 0 && box.x + box.width <= width, `Drawing ${JSON.stringify(box)}`);
+  }
+  for (const link of links) assert(await page.locator(`main a[href="/learn/${link}/"]`).count() > 0, `The link to ${link} is still on the page`);
+  await checkLayout(page);
+  await checkAxeFromTop(page, `${width}px ${lesson} calm overview`);
+  for (const level of ['student', 'engineer']) {
+    await pickLevel(page, level);
+    assert(!await hook.isVisible(), `No question at ${level}`);
+    assert(await answer.isVisible(), `The definition at ${level}`);
+    assert(!await overview.isVisible());
+  }
+}));
+
+for (const lesson of Object.keys(calm)) for (const width of [320, 390]) test(`${width}px /learn/${lesson}/ calm Overview fits with 200% text`, { timeout: 180_000, skip: notOut(`/learn/${lesson}/`) }, () => visit(width, `/learn/${lesson}/`, async page => {
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; return document.fonts.ready; });
+  await frames(page);
+  await checkLayout(page);
+}));
+
+test('390px the question and the definition swap without JavaScript, and a lesson without a question keeps its definition', { timeout: 180_000 }, async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+  try {
+    await applyHeaders(page);
+    await page.goto(`${origin}/learn/toffoli/`, { waitUntil: 'load' });
+    assert(await page.locator('main .hook').isVisible() && !await page.locator('main .page-head .answer').isVisible());
+    await page.locator('input[name="depth"][value="student"]').check({ force: true });
+    assert(!await page.locator('main .hook').isVisible() && await page.locator('main .page-head .answer').isVisible());
+    if (notOut('/learn/teleportation/')) return; // its address then opens All lessons
+    await page.goto(`${origin}/learn/teleportation/`, { waitUntil: 'load' });
+    assert.equal(await page.locator('main .hook').count(), 0);
+    assert(await page.locator('main .page-head .answer').isVisible());
+  } finally { await page.close(); }
+});
+
+// Every lesson whose labs have help, found by itself: its lab help is short, names real controls and
+// fits a phone; its Overview opens with a question, has plain ideas and shows no signs. The tests above hold the parts
+// that all lessons share. ONLY limits this one too.
+test('every lesson with lab help or an opening question keeps to the lesson rules', { timeout: 900_000 }, async t => {
+  const html = route => readFileSync(resolve(`dist${route}index.html`), 'utf8');
+  const bad = [], jobs = lessonRoutes.filter(wanted).filter(route => /class="(helped|hook)\b/.test(html(route))), count = jobs.length;
+  await eachAtOnce(jobs, async route => {
+    const say = text => bad.push(`${route} ${text}`);
+    for (const [width, size] of [[390, '100%'], [320, '200%']]) {
+      const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: 'reduce', colorScheme: width === 390 ? 'light' : 'dark' });
+      page.on('console', m => { if (m.type() === 'error') say(m.text()); });
+      try {
+        await applyHeaders(page);
+        await page.goto(origin + route, { waitUntil: 'load' });
+        await page.evaluate(size => { document.documentElement.style.fontSize = size; return document.fonts.ready; }, size);
+        if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) say(`${width}px ${size}: page scrolls sideways`);
+        for (const lab of await page.locator('section.lab').all()) {
+          const name = await lab.locator(':scope > header h2').innerText(), open = lab.locator('.help-open');
+          if (!await open.count()) { say(`"${name}" has no help, other labs of the lesson have`); continue; }
+          await open.press('Enter');
+          const at = await lab.evaluate(el => {
+            const help = el.querySelector('.help'), flat = t => t.replace(/\s+/g, ' ').trim(), quotes = t => [...flat(t).matchAll(/"([^"]+)"/g)].map(m => m[1].replace(/[.,]$/, ''));
+            const words = e => flat([e.textContent, ...[...e.querySelectorAll('[aria-label]')].map(x => x.getAttribute('aria-label'))].join(' '));
+            const rest = [...el.children].filter(c => c.tagName !== 'HEADER').map(words).join(' ');
+            const see = []; for (let e = [...help.querySelectorAll('h4')].find(h => h.textContent === 'What you see')?.nextElementSibling; e?.tagName === 'P'; e = e.nextElementSibling) see.push(e);
+            const start = el.querySelector('.start').textContent, steps = [...help.querySelectorAll('ol > li')];
+            return { down: help.scrollHeight - help.clientHeight, side: help.scrollWidth - help.clientWidth, steps: steps.length, see: see.length, opened: help.querySelectorAll('details[open]').length,
+              unknown: [start, ...steps.map(s => s.textContent)].flatMap(quotes).filter(q => !rest.includes(q)), named: quotes(start).length, guess: !!el.querySelector('qce-guess') === /Start:\s*Make a guess/.test(flat(start)),
+              key: el.querySelectorAll('.tool-key').length, empty: [...el.querySelectorAll('.goal, .start, .help p, .help li')].filter(e => flat(e.textContent).length < 4).length };
+          });
+          if (width === 390 && at.down > 0) say(`"${name}": pop-up hides ${at.down}px on a phone`);
+          if (at.side > 0) say(`${width}px "${name}": pop-up scrolls sideways`);
+          if (at.steps < 2 || at.steps > 3 || at.see < 1 || at.see > 3) say(`"${name}": ${at.steps} steps, ${at.see} lines on the picture`);
+          if (at.opened) say(`"${name}": something in the pop-up is open at first`);
+          if (at.unknown.length) say(`"${name}": no such control: ${at.unknown.join(' | ')}`);
+          if (!at.named || !at.guess) say(`"${name}": Start names no control, or does not name the guess first`);
+          if (at.key || at.empty) say(`"${name}": key text under the tool, or an empty line`);
+          await page.keyboard.press('Escape');
+        }
+        if (await page.locator('main .hook').count()) {
+          const top = await page.locator('main .page-head').innerText(), overview = page.locator('main .body [data-depth="kid"]');
+          if (!/\?/.test(await page.locator('main .hook').innerText())) say('the opening has no question');
+          const sign = (top + await overview.innerText()).match(/.{0,20}(?:[|⟨⟩√²⊕θψΦ]|\^).{0,20}/)?.[0];
+          if (sign) say(`a sign in the Overview: ${sign}`);
+          if (await overview.locator('.katex').count()) say('a formula in the Overview');
+          const ideas = await overview.locator('.idea').count();
+          if (ideas < 4 || ideas > 5 || await overview.locator('h3').count() !== ideas) say(`${ideas} ideas`);
+          if (!await overview.locator('.idea').first().locator('svg.art').count()) say('the first idea has no drawing');
+          for (const art of await overview.locator('svg.art').all()) { const box = await art.boundingBox(); if (await art.getAttribute('aria-hidden') !== 'true' || box.width < 160 || box.x < 0 || box.x + box.width > width) say(`drawing ${JSON.stringify(box)}`); }
+        }
+        if (width === 390) {
+          await page.evaluate(axe.source);
+          await checkAxeFromTop(page, `lesson rules ${route}`).catch(e => say(e.message.slice(0, 400)));
+        }
+      } catch (e) { say(String(e.message).split('\n')[0]); } finally { await page.close(); }
+    }
+  });
+  t.diagnostic(`${count} lessons`);
+  assert(process.env.ONLY || count >= 4, `Only ${count} lessons found`);
+  assert.deepEqual([...new Set(bad)].sort(), []);
+});
+
+test('the circuit player shows formula rows from Core on in a lab with help, and always in a lab without', { timeout: 180_000 }, () => visit(390, '/learn/gates/', async page => {
+  const rows = page.locator('.helped ~ * .sign-row'), lab = page.locator('section.lab', { has: page.locator('[data-details]') });
+  await lab.getByRole('button', { name: 'Next', exact: true }).click();
+  await rows.first().waitFor({ state: 'attached' });
+  assert.equal(await rows.first().isVisible(), false, 'Hidden at Overview');
+  await pickLevel(page, 'student');
+  assert.equal(await rows.first().isVisible(), true, 'Shown at Core');
+  await pickLevel(page, 'kid');
+  await page.locator('.helped').evaluateAll(all => all.forEach(el => el.classList.remove('helped')));
+  assert.equal(await page.locator('.sign-row').first().isVisible(), true, 'A lab without help is as before');
+}));
+
+for (const colorScheme of ['light', 'dark']) test(`1280px ${colorScheme} the chosen reading level keeps its paper under the mouse, and the others and the lab link light up`, { timeout: 180_000 }, () => visit(1280, '/learn/hadamard/', async page => {
+  const fill = l => l.evaluate(e => getComputedStyle(e).backgroundColor), tabs = page.locator('main .dial label'), chosen = tabs.first(), paper = await fill(chosen);
+  await chosen.hover();
+  assert.equal(await fill(chosen), paper);
+  for (const other of [tabs.nth(1), page.locator('main .try-it')]) { const before = await fill(other); await other.hover(); assert.notEqual(await fill(other), before); }
+}, { colorScheme }));

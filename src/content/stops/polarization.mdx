@@ -1,27 +1,53 @@
 ---
 description: "Learn how a single photon’s two transverse polarization modes form a qubit and how ideal polarizers change detection probabilities."
-answer: "The polarization of a single photon with one fixed direction and beam shape (spatial mode) is a qubit. Its two basis states lie across the direction of travel (transverse). It is not a definite oscillating classical electric field. An ideal polarizing filter measures it: a linearly polarized photon at angle θ to the filter's axis passes with probability cos²θ and leaves polarized along the axis."
+answer: "The polarization of a single photon with one fixed direction and beam shape (spatial mode) is a qubit. Its two basic states wiggle across the direction of travel, which is called transverse. The wiggle is a picture from light waves: one photon has no definite swinging electric field. An ideal polarizing filter measures the qubit. A photon polarized along a line passes with a chance set by the angle between that line and the filter's axis. It is certain to pass when they line up, and never passes at a right angle. A photon that passes leaves polarized along the axis."
+hook: "Two crossed filters stop all the light. What can a third filter between them do?"
 myth:
   claim: "Adding another filter can only block more light."
-  truth: "Two ideal crossed filters block all light, yet a third one at 45° between them lets 1 in 8 unpolarized lamp photons through. A filter does not just sort photons: each photon it passes leaves polarized along its axis."
+  truth: "Cross two ideal filters and no lamp light gets through. Slip a third between them, tilted halfway, and on average 1 in 8 of the lamp photons come out. The middle filter changes each photon it passes, which leaves polarized along its axis."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/polarization.ts';
 import Lab from '../../components/stop/Lab.astro';
 import ThreeFilters from '../../components/tools/ThreeFilters.astro';
+import HiddenAngle from '../../components/tools/HiddenAngle.astro';
+import Idea from '../../components/stop/Idea.astro';
+import CrossedFilters from '../../drawings/crossed-filters.svg';
+import RopeFence from '../../drawings/rope-fence.svg';
+import ThirdFilter from '../../drawings/third-filter.svg';
 
 <Depth level="kid">
 
-Shake a jump rope up and down, and a wave wiggles along it. Light wiggles too as it travels. For a classical light wave, the direction of the wiggle describes its polarization. A single photon instead has a quantum polarization state.
+<Idea title="Two filters can make it dark" art={CrossedFilters}>
 
-A polarizing filter, like the ones in some sunglasses, is a bit like a fence with thin slits. Light that wiggles along the slits gets through. Light that wiggles across them is stopped. The slits stand for the filter's pass direction, called its axis. Inside, a real filter is not built like a fence.
+Hold one polarizing filter behind another and look at a lamp through both. A lens from polarizing sunglasses is such a filter. Turn one of them, and the lamp gets dimmer or brighter. Each filter has one direction that it lets through, called its axis. With ideal filters, ones with no flaws, axes at right angles let no light through. Filters set like that are called crossed.
 
-Light comes in tiny bits called photons. A photon polarized along a tilted line is never cut into parts: it goes through whole or not at all, at random. The closer its line is to the filter's axis, the better its chance. Here the fence picture breaks: a fence lets part of a tilted rope wave through.
+</Idea>
 
-So an ideal filter, one with no flaws, is a measurement. It asks a photon: along my axis, or across it? Such a pair of answers is called a basis. Turn the filter a little, and you measure in another basis.
+<Idea title="Light wiggles in a direction" art={RopeFence}>
 
-Two ideal filters with axes at right angles, called crossed filters, stop all lamp light. Slip a third one between them, tilted halfway, and some light gets through! Each photon that passes a filter leaves polarized along that filter's axis. The lab's "Born rule prediction" is the chance worked out by the [rule for measurement odds](/learn/measurement/). In it, cos is the [cosine](/learn/trigonometry/), taken of the angle between two filters. Lamp light is unpolarized: its photons have no set direction of wiggle. The photons that arrive at a filter are called incident.
+Shake a jump rope up and down, and a wave wiggles along it. Light wiggles too as it travels. For a classical light wave, the direction of the wiggle is its polarization. The filter is a bit like a fence with thin slits along its axis: a wiggle along the slits gets through, and a wiggle across them is stopped. Inside, a real filter is not built like a fence.
+
+</Idea>
+
+<Idea title="A photon goes through whole or not at all">
+
+Light comes in tiny bits called photons, and a single photon has a quantum polarization state. Say it is polarized along a tilted line. The filter never cuts it into parts. The photon goes through whole or not at all, at random, and the closer its line is to the axis, the better its chance. A fence would let part of a tilted rope wave through.
+
+</Idea>
+
+<Idea title="A filter asks each photon a question">
+
+An ideal filter measures the photon. It asks: along my axis, or across it? Such a pair of answers is called a basis, and turning the filter gives you another basis. A photon that passes leaves polarized along the filter's axis.
+
+</Idea>
+
+<Idea title="A third filter brings some light back" art={ThirdFilter}>
+
+Now slip a third filter between the two crossed ones, tilted halfway. Some light gets through! Each photon that passes the middle filter leaves tilted, so it has a chance at the last one too. Lamp light is unpolarized, which means its photons have no set direction of wiggle.
+
+</Idea>
 
 </Depth>
 
@@ -65,7 +91,53 @@ This peaks at $\tfrac18$ for $\varphi = 45^\circ$ or $135^\circ$; without the mi
 
 </Depth>
 
-<Lab title="Slip a filter between crossed filters" intro="Fire photons at two crossed filters, then put filter B between them and turn it. See which filter stops each photon." model="Sampled from ideal model">
+<Lab title="Slip a filter between crossed filters" model="Sampled from ideal model"
+  goal={'Find out what a third filter does when you put it between two crossed filters.'}
+  start={'Make a guess, then tick "Add filter B".'}
+  help={{
+    do: [
+      'Tick "Add filter B" and watch where the photons stop and how many reach the screen.',
+      'Move "Angle of filter B", or press "0°" or "90°", and compare. "Fire 1,000 more" adds photons.',
+    ],
+    see: [
+      'Each dot is one photon. Dots under a filter are photons it absorbed, and dots under the screen got through.',
+      'Filters are drawn face on, with lines along the axis.',
+      'A tick through a flying photon shows its polarization. Lamp photons have no tick.',
+    ],
+    learn: 'What a filter does to the photons that pass it.',
+    signs: [
+      'Polarization is the direction in which light wiggles. The axis of a filter is the direction it lets through.',
+      'Lamp light is unpolarized: its photons have no set direction of wiggle. The photons that arrive at a filter are called incident.',
+      'The "Born rule prediction" is the chance worked out by the [rule for measurement odds](/learn/measurement/). In it, cos is the [cosine](/learn/trigonometry/), taken of the angle between two filters.',
+    ],
+    answer: 'With filter B out, no photon reaches the screen. With B at 45°, about 1 in 8 lamp photons do, the most that any angle of B gives. With B at 0° or 90°, none do.',
+    model: 'The filters are ideal, with no losses. Your browser draws the fate of each photon at random, with the chance that the Born rule gives.',
+  }}>
   <Guess {...guess} />
   <ThreeFilters />
+</Lab>
+
+<Lab title="Find the hidden angle" model={["Sampled from ideal model", "Math calculation"]} notShown="Lost photons, an imperfect filter or detector, and polarization that goes round in a circle or an oval."
+  goal={'Every photon from this source has the same secret angle. Work out what it is.'}
+  start={'Press "Send 1".'}
+  help={{
+    do: [
+      'Press "Send 1" and see which angle gets a cross.',
+      'Press "Send 10" a few times. Then move "Your filter" to another angle and send more.',
+      'Press "Show angle" to check. The same button then starts over.',
+    ],
+    see: [
+      'Each direction from the middle is one possible angle. 0° and 180° are the same.',
+      'Stronger color means a better fit to your results. A cross means it cannot be.',
+      'The orange line is your filter. The dashed line is the secret angle.',
+    ],
+    learn: 'What one photon can tell you, and what many can.',
+    signs: [
+      'The secret angle is the direction in which the photons from this source wiggle, counted from flat.',
+      'A click means the photon passed your filter. Blocked means the filter stopped it.',
+    ],
+    answer: 'One photon cannot tell you the angle: it rules out just one. Often two angles fit equally well after many photons at one filter angle. A second filter angle, not a quarter turn from the first, lets you tell them apart.',
+    model: 'The source is ideal: every photon has the same linear angle, one of 0°, 5°, 10° and so on up to 175°. The fit of an angle is the product of the chances it gives to what you saw. Your browser draws each click at random.',
+  }}>
+  <HiddenAngle />
 </Lab>

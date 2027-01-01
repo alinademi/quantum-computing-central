@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path d="M10 24H56M76 24H150M10 52H150"/>
+<rect class="teal" x="56" y="14" width="20" height="20"/>
+<circle class="copper fill" cx="108" cy="24" r="4"/><circle class="copper" cx="108" cy="52" r="9"/>
+<path class="copper" d="M108 24V61M99 52H117"/>
+<path class="quiet" d="M40 76H118m-6 -4l6 4l-6 4"/>
+<text x="66" y="29">H</text>
+<text x="26" y="80">time</text>
+</svg>

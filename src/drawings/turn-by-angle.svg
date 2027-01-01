@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle class="quiet" cx="72" cy="45" r="34"/>
+<path class="teal" d="M72 45V14m-5 8l5 -8l5 8"/>
+<path class="copper" d="M72 45H103m-8 -5l8 5l-8 5"/>
+<path d="M76 22a23 23 0 0 1 19 19m1 -8l-1 8l-7 -4"/>
+<circle class="copper fill" cx="72" cy="45" r="2.5"/>
+<text x="126" y="27">turn</text>
+</svg>

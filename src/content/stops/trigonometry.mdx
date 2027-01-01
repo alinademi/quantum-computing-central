@@ -1,30 +1,59 @@
 ---
 description: "Measure turns in radians, read sine and cosine on a circle, and calculate their half-angle values."
-answer: "Sine and cosine give the vertical and horizontal coordinates of a point on the real unit circle. Radians measure the turn by signed arc length on that circle, and half-angle formulas connect the squared coordinates at half the original angle to the cosine of the original angle."
+answer: "Sine and cosine say how high and how far sideways a point on a circle of radius 1 is after a turn. Radians measure that turn by the length of the path along the circle, with a plus or a minus for its direction. Half-angle rules give the squares of the two numbers at half the angle."
+hook: "You paint a dot on a wheel and give the wheel a turn. How can you say where the dot is now?"
 myth:
   claim: "Taking the positive square root always gives the cosine of half an angle."
-  truth: "The sign depends on the half angle. For a full turn, 360°, the half angle is 180°, where the cosine is −1, not +1."
+  truth: "Turn the dot once all the way round. Half of that turn is 180°, which leaves the dot on the left, where its cosine is −1, not +1. The sign depends on where the half angle points."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import TurnedWheel from '../../drawings/turned-wheel.svg';
+import RightAndUp from '../../drawings/right-and-up.svg';
 import MathLab from '../../components/tools/MathLab.astro';
 import UnitCircle from '../../components/tools/UnitCircle.astro';
+import RadiusWalk from '../../components/tools/RadiusWalk.astro';
 import { mathLab, guess } from '../../lib/sims/trigonometry.ts';
 
 <Depth level="kid">
 
-Picture an arrow of length one on a circle. Start it pointing right. Turn it counterclockwise (up first) for a positive angle, or clockwise (down first) for a negative one. You can measure the turn in degrees or in radians. An angle in radians measures signed path length along this circle, called the unit circle. A full turn is $360^\circ = 2\pi$ radians.
+<Idea title="Start at the right and turn" art={TurnedWheel}>
 
-The horizontal position of the arrow's tip is its cosine, and the vertical position is its sine. Half the original angle means the arrow turns only half as far. To get the squared horizontal position of that halfway arrow, add one to the original horizontal position and halve the sum. For the squared vertical position, subtract the original horizontal position from one and halve the result.
+Paint a dot on the right side of a wheel. Turn the wheel so that the dot goes up first. We count a turn that way as positive, and a turn the other way as negative.
 
-You cannot read the sign of the halfway positions from these squares alone. A full turn ends where you started, but half of that turn points left, not right. The picture shows the angle, not a real arrow inside a qubit. The lab writes the angle as θ.
+How far you turned is called the angle. A full turn is 360 degrees, and a quarter turn is 90.
+
+</Idea>
+
+<Idea title="You can also measure the dot's path">
+
+Take a circle whose radius is 1. It is called the unit circle. Measure how long a path the dot travels on it, and count every full round. That length, with a plus or a minus for the direction, is the angle in radians.
+
+</Idea>
+
+<Idea title="Two numbers say where the dot is" art={RightAndUp}>
+
+On that circle, ask how far the dot is to the right of the middle. This number is called the cosine of the angle. How far the dot is above the middle is called the sine. Left of the middle and below it count as negative.
+
+</Idea>
+
+<Idea title="Half the turn needs a second look">
+
+Now turn only half as far. A rule gives you the square of each new number, worked out from the first cosine. A square cannot tell you if a number is positive or negative.
+
+So turn once all the way round. You are back at the start, but half of that turn points left, not right.
+
+No wheel turns inside a qubit. The circle only helps you keep track of an angle.
+
+</Idea>
 
 </Depth>
 
 <Depth level="student">
 
-For any real angle $\theta$, start at the right of a circle of radius 1. Measure counterclockwise as positive and clockwise as negative. The angle in radians is signed arc length on this circle, counting complete turns too. A quarter turn is $90^\circ = \pi/2$ radians.
+For any real angle $\theta$, start at the right of a circle of radius 1. Measure counterclockwise as positive and clockwise as negative. The angle in radians is signed arc length on this circle, counting complete turns too. A full turn is $360^\circ = 2\pi$ radians, and a quarter turn is $90^\circ = \pi/2$ radians.
 
 The point on the circle is $(\cos\theta,\sin\theta)$, its horizontal and vertical coordinates. At $\theta=\pi/2$, the point is $(0,1)$. At half that angle, $\pi/4$, both coordinates are $1/\sqrt{2}$.
 
@@ -56,9 +85,54 @@ See OpenStax Precalculus 2e, sections 5.1, 5.2 and 7.3, for the angle, circle an
 
 </Depth>
 
-Used in [rotation gates](/learn/rotations/) and the [Bloch sphere](/learn/bloch/), where qubit amplitudes contain half angles.
+You meet this again in [rotation gates](/learn/rotations/) and on the [Bloch sphere](/learn/bloch/), where half angles give the amplitudes of a qubit.
 
-<Lab title="Read the unit circle" intro="Enter a signed angle and choose degrees or radians. Compare its coordinates with those at the half angle." model="Math calculation">
+<Lab title="Measure the turn with the radius" model="Math calculation" notShown="Turns the other way, and more than one full turn."
+  goal={'Find out how many radius lengths go all the way round, and if a bigger circle needs more.'}
+  start={'Drag "Walk along the circle" to the right.'}
+  help={{
+    do: [
+      'Drag "Walk along the circle" and watch your walk grow below the circle.',
+      'Stop at 1 radius length and read the angle.',
+      'Walk nearly all the way round. Then press "Small" or "Large" under "Circle" and read the count again.',
+    ],
+    see: [
+      'Copper is your walk, on the circle and laid out straight below.',
+      'The plain line from the center is the radius. The marks below stand one radius length apart.',
+    ],
+    learn: 'How to measure a turn with the circle\'s own radius.',
+    signs: [
+      'The radius is the distance from the middle of a circle to its edge.',
+      'π is a number, about 3.14.',
+    ],
+    answer: 'All the way round is about 6.28 radius lengths, that is 2π. It is the same on every circle, because the edge and the radius grow alike.',
+  }}>
+  <RadiusWalk />
+</Lab>
+
+<Lab title="Read the unit circle" model="Math calculation"
+  goal={'Find out where a point ends up after a turn, and where it is after half as much turn.'}
+  start={'Make a guess, then press "Calculate".'}
+  help={{
+    do: [
+      'Press "Calculate" for the first angle, 90 degrees. Read the lines and look at the picture.',
+      'Type 360 into "Angle" and calculate again. Compare "Horizontal coordinate cos θ" with "cos(θ/2)".',
+      'Set "Unit" to "Radians", type pi/2 and calculate. "Reset" brings the first angle back.',
+    ],
+    see: [
+      'The circle has radius 1, and the point is where the turn ends. The two thick lines are its cosine and its sine.',
+      'The lines with θ/2 belong to half the turn. Their squares are worked out from the first cosine.',
+    ],
+    learn: 'How a point on a circle gets its two numbers.',
+    signs: [
+      'θ is the angle. θ/2 is half of it.',
+      'The lab writes cos for cosine and sin for sine. cos θ is how far the point is to the right of the middle, and sin θ how far above it.',
+      'A small ² means the number times itself, so cos² is the cosine times itself. "≈" means about.',
+      'π is about 3.14, and π radians is half a turn.',
+    ],
+    model: 'The angle can be up to two full turns either way. Numbers are rounded to 10 decimal places.',
+    answer: 'At 90 degrees the point is at the top: cosine 0 and sine 1. At half that turn, both are about 0.707 and both squares are 0.5. At 360 degrees the point is back at the start, while the half angle points left.',
+  }}>
   <Guess {...guess} />
   <MathLab id="trigonometry" lab={mathLab} />
   <UnitCircle />

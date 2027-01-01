@@ -1,25 +1,53 @@
 ---
 description: "Simulate ideal spin-½ Stern–Gerlach measurements. Chain magnets and compare the two spin outcomes and their probabilities."
-answer: "The Stern-Gerlach experiment sends silver atoms through an uneven magnetic field, and the ideal spin-½ model gives two output beams, spin up or spin down; the original experiment observed two finite-width silver traces. Put ideal magnets in a row and pass on one beam each time, and the odds at each later magnet depend only on the result at the one just before and the angle between them."
+answer: "In the Stern-Gerlach experiment, silver atoms fly through an uneven magnetic field. The experiment of 1922 left two blurry marks of silver. We now explain them with spin: an ideal magnet sends each atom into one of two beams, spin up or spin down. Put ideal magnets in a row and pass on one beam each time, and the odds at each later magnet depend only on the result at the one just before and the angle between the two."
+hook: "Silver atoms act like tiny magnets. Shoot them past an uneven magnet, and you would expect them to spread into a line. Why do they leave two marks?"
 myth:
   claim: "Spin means the electron is a tiny ball spinning like a top."
-  truth: "A top could tilt any way, so the atoms would smear across the screen. The experiment split the beam in two. Spin is angular momentum built into the electron, not a turning ball."
+  truth: "Picture a spinning top. It could tilt any way, so the atoms would smear across the screen, and the experiment found two marks. Spin is angular momentum built into the electron. The electron is not a turning ball."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/stern-gerlach.ts';
 import Lab from '../../components/stop/Lab.astro';
 import SternGerlach from '../../components/tools/SternGerlach.astro';
+import Idea from '../../components/stop/Idea.astro';
+import TwoMarks from '../../drawings/two-marks.svg';
+import LineOrTwo from '../../drawings/line-or-two.svg';
+import MagnetRow from '../../drawings/magnet-row.svg';
+import JoinBeams from '../../components/tools/JoinBeams.astro';
 
 <Depth level="kid">
 
-Shoot silver atoms through a magnet whose pull is stronger near one pole. Each atom acts like a tiny magnet, because one of its electrons has a property called spin. So the uneven pull pushes the atom up or down, depending on how it points.
+<Idea title="Silver atoms left two marks" art={TwoMarks}>
 
-Tiny compass needles could point any way, so they would smear out in a line on the screen. The atoms don't. They make two marks, one up and one down. The real marks were blurry, but there were two. The lab's "Classical guess" is this needle idea, with no quantum rules.
+In 1922 Otto Stern and Walther Gerlach shot silver atoms through a magnet whose pull is stronger near one pole. The atoms landed on a screen in two marks, one up and one down. The marks were blurry, but there were two.
 
-Now imagine more magnets, all perfect. Keep only the up atoms and send them through a second magnet. If it stands upright, they all go up again. Turn it on its side, and half go left, half go right. Keep one side, then add a third, upright magnet: half come out down! The sideways magnet wiped out the first answer. The lab calls the upright direction Z and the sideways one X.
+</Idea>
 
-Here the compass picture breaks: a needle can point any way, but at each magnet an atom gives only one of two answers.
+<Idea title="Compass needles would leave a line" art={LineOrTwo}>
+
+Today we say that each silver atom acts like a tiny magnet, because one of its electrons has a property called spin. The uneven pull pushes the atom up or down, depending on how it points. Tiny compass needles could point any way, so they would smear out into a line on the screen. The atoms don't.
+
+</Idea>
+
+<Idea title="Each magnet gets one of two answers">
+
+A needle can point anywhere between up and down, and the push on it can be strong, weak or nothing. An atom gives a magnet only two answers, up or down along that magnet.
+
+</Idea>
+
+<Idea title="Ask the same way, get the same answer" art={MagnetRow}>
+
+The 1922 experiment had one magnet. Now picture more of them, all perfect. Keep only the up atoms and send them through a second magnet. If it stands upright, they all go up again. Turn it on its side, and half go left and half go right.
+
+</Idea>
+
+<Idea title="Keep one side, and down comes back">
+
+Keep just one side and add a third magnet, upright again. Half the atoms now come out down, although every down atom was thrown away at the start. Keeping only one side wiped out the first answer.
+
+</Idea>
 
 </Depth>
 
@@ -73,7 +101,52 @@ Oven atoms are unpolarized, the [mixed state](/learn/mixed-states/) $\rho = I/2$
 
 </Depth>
 
-<Lab title="Fire atoms through magnets" intro="Compare the classical guess with one magnet, then add magnets and turn magnet 2 to see how each result sets the odds at the next." model={["Sampled from ideal model", "Classical demo"]}>
+<Lab title="Fire atoms through magnets" model={["Sampled from ideal model", "Classical demo"]}
+  goal={'Find out what one magnet tells you about the next one.'}
+  start={'Make a guess, then press "Classical guess".'}
+  help={{
+    do: [
+      'Press "Classical guess" and then "One magnet", and compare the two screens.',
+      'Press "Two magnets" and move "Turn magnet 2". Watch how the share of up atoms changes.',
+      'Press "Three magnets", choose "Up beam" or "Down beam", and read what magnet 3 gets.',
+    ],
+    see: [
+      'Each dot is one atom. "Magnets in a row" shows their paths, with the up beam of each magnet on top.',
+      'The other picture is the screen, seen along the beam.',
+      'Up means spin along the arrow of that magnet.',
+    ],
+    learn: 'How the result at one magnet sets the odds at the next.',
+    signs: [
+      'Z is the upright magnet and X is the magnet on its side.',
+      'Spin is a property of the electron that makes the atom act like a tiny magnet.',
+      '"Classical guess" is the idea of tiny compass needles, with no quantum rules.',
+    ],
+    answer: 'Compass needles would spread into a line, and silver atoms do not. After the first upright magnet, a second upright one sends every atom up, and a sideways one splits them half and half. Keep one sideways beam, and a third upright magnet gives half up and half down.',
+    model: 'The magnets are ideal. The picture is not to scale, and the size of each spot is only for looks. Your browser draws the result at each magnet at random with the Born rule. In "Classical guess" each atom gets a random direction instead. The screen shows where atoms land in this ideal model.',
+  }}>
   <Guess {...guess} />
   <SternGerlach />
+</Lab>
+
+<Lab title="Join the beams again" model="Ideal probabilities" notShown="Single shots, and a join that is not perfect."
+  goal={'All atoms go in as up. Find what makes some of them come out down.'}
+  start={'Press "A detector".'}
+  help={{
+    do: [
+      'Press "Nothing" and read how many atoms come out up.',
+      'Press "A detector", then "A wall", and compare the counts of up, down and stopped.',
+    ],
+    see: [
+      'The dots are 100 atoms, shown as the average result.',
+      'A filled dot is up, a ring is down, and a small dot is an atom that was stopped.',
+      'X is a sideways magnet, Z an upright one, and D the detector.',
+    ],
+    learn: 'What it takes for an atom to lose its old answer.',
+    signs: [
+      '"Z up" means that the atom went up at an upright magnet.',
+    ],
+    answer: 'With nothing in the way, all 100 come out up: the join brings the old answer back. With a detector or a wall in one beam, on average half of those that come out are up and half are down.',
+    model: 'The magnets and the join are perfect, which no real lab manages. Nobody has to read the detector.',
+  }}>
+  <JoinBeams />
 </Lab>

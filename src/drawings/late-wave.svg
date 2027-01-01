@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path class="teal" d="M14 28q11 -22 22 0t22 0t22 0t22 0t22 0"/>
+<path class="copper" d="M26 62q11 -22 22 0t22 0t22 0t22 0t22 0"/>
+<path class="quiet" d="M14 28V82M26 62V82M14 76H26"/>
+<text x="46" y="85">late</text>
+</svg>

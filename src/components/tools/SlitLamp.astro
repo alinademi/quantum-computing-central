@@ -1,0 +1,70 @@
+---
+// A lamp at the slits: the reader changes the wavelength of its light and sees what is left of the stripes.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { GAP, START, WAVES, band, curvePath, first, overlap, reports, wavePath } from '../../lib/learn/double-slit.ts';
+const id = stableId('sl-', Astro.url.pathname);
+const slit = [160 - GAP / 2, 160 + GAP / 2];
+const g = overlap(WAVES[START]);
+---
+<qce-slit-lamp class="tool">
+  <div class="cols">
+    <svg viewBox="0 0 320 268" aria-hidden="true">
+      <text x="12" y="22">light of the lamp</text>
+      <path class="wave" data-wave d={wavePath(WAVES[START])} />
+      <path class="wall" d={`M12 84H${slit[0] - 4}M${slit[0] + 4} 84H${slit[1] - 4}M${slit[1] + 4} 84H308`} />
+      <path class="dim" d={`M${slit[0]} 90v8M${slit[1]} 90v8M${slit[0]} 94H${slit[1]}`} />
+      <text x={slit[1] + 8} y="99">slit gap d</text>
+      <path class="ref" d={curvePath(1)} />
+      <path class="curve" data-curve d={curvePath(g)} />
+      {band(g).map((o, i) => <rect x={12 + 4 * i} y="222" width="4" height="20" fill-opacity={o} />)}
+      <text x="160" y="260" text-anchor="middle">electrons along the screen</text>
+    </svg>
+    <div class="slider">
+      <div class="row"><label for={`${id}-w`}>Lamp wavelength</label><output for={`${id}-w`}>{WAVES[START]} d</output></div>
+      <input id={`${id}-w`} type="range" min="0" max={WAVES.length - 1} step="1" value={START} aria-valuetext={`${WAVES[START]} times the slit gap`} />
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{first()}</p>
+</qce-slit-lamp>
+
+<script>
+  import { WAVES, band, curvePath, overlap, report, wavePath } from '../../lib/learn/double-slit.ts';
+  import { quiet } from '../../lib/quiet.ts';
+
+  class SlitLamp extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const slider = $<HTMLInputElement>('input'), words = $('.tool-readout'), strips = [...this.querySelectorAll('rect')];
+      const draw = () => {
+        const w = WAVES[+slider.value], g = overlap(w);
+        $('output').textContent = `${w} d`;
+        slider.setAttribute('aria-valuetext', `${w} times the slit gap`);
+        $('[data-wave]').setAttribute('d', wavePath(w));
+        $('[data-curve]').setAttribute('d', curvePath(g));
+        band(g).forEach((o, i) => strips[i].setAttribute('fill-opacity', String(o)));
+        words.textContent = report(w);
+      };
+      quiet(slider, words);
+      slider.addEventListener('input', draw);
+    }
+  }
+  if (!customElements.get('qce-slit-lamp')) customElements.define('qce-slit-lamp', SlitLamp);
+</script>
+
+<style>
+  .cols { display: grid; gap: var(--s4); min-width: 0; align-content: start }
+  svg { width: 100%; max-width: 26rem; height: auto; justify-self: center; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r) }
+  text { fill: var(--ink-2); font: 500 13px var(--sans) }
+  path { fill: none; stroke-linecap: round; stroke-linejoin: round }
+  rect { fill: var(--signal); shape-rendering: crispEdges }
+  .wave { stroke: var(--quantum); stroke-width: 1.5 }
+  .wall { stroke: var(--ink); stroke-width: 2; stroke-linecap: butt }
+  .dim { stroke: var(--ink-2); stroke-width: 1 }
+  .ref { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 4 4 }
+  .curve { stroke: var(--signal); stroke-width: 2.25 }
+  .slider { display: grid; gap: var(--s1); min-width: 0 }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s2) }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--s5); align-items: center; align-content: center } }
+  @media (forced-colors: active) { .wave, .wall, .dim, .ref, .curve { stroke: CanvasText } rect { fill: CanvasText } }
+</style>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<rect class="copper" x="10" y="28" width="56" height="34" rx="6"/><rect class="teal" x="94" y="28" width="56" height="34" rx="6"/>
+<path class="quiet" d="M70 45H90M84 39L90 45L84 51"/>
+<text x="38" y="49">turn</text><text x="122" y="49">ask</text>
+</svg>

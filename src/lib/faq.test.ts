@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lessonFaq } from './faq.ts';
+import { existsSync } from 'node:fs';
+import { faqGroups, lessonFaq, siteFaq } from './faq.ts';
 
 const myth = (claim: string) => ({ claim, truth: 'The truth.' });
 
@@ -27,4 +28,30 @@ test('empty text is rejected', () => {
   assert.throws(() => lessonFaq('', 'a', myth('b.')));
   assert.throws(() => lessonFaq('X', ' ', myth('b.')));
   assert.throws(() => lessonFaq('X', 'a', { claim: 'b.', truth: '' }));
+});
+
+test('given the FAQ list, when a reader goes through it, then it has named groups, at least 25 questions and none twice', () => {
+  assert.deepEqual(faqGroups.map((g) => g.name), ['Starting out', 'How quantum computers work', 'Myths and news', 'This site']);
+  assert.ok(siteFaq.length >= 25, `${siteFaq.length} questions`);
+  assert.deepEqual(siteFaq, faqGroups.flatMap((g) => g.items));
+  assert.equal(new Set(siteFaq.map((i) => i.q.toLowerCase())).size, siteFaq.length);
+  for (const i of siteFaq) assert.ok(i.q.endsWith('?') && !(i.q + i.a).includes(String.fromCharCode(0x2014)), i.q);
+});
+
+test('given a question outside "This site", when its answer is read, then it has 2 to 4 sentences', () => {
+  for (const i of faqGroups.slice(0, -1).flatMap((g) => g.items)) {
+    const n = i.a.split(/(?<=[.?!])\s+/).length;
+    assert.ok(n >= 2 && n <= 4, `${i.q} ${n} sentences`);
+  }
+});
+
+// A link whose text is not in its answer is dropped by the page without a word, so it fails here.
+test('given a link, when the page is built, then its text stands in the answer and a lesson link names a lesson that is here', () => {
+  for (const { q, a, link } of siteFaq) {
+    if (!link) continue;
+    assert.ok(a.includes(link.text), `${q}: "${link.text}" is not in the answer`);
+    if (link.href.startsWith('https://')) continue;
+    const id = link.href.match(/^\/learn\/([\w-]+)\/$/)?.[1];
+    assert.ok(id && existsSync(`src/content/stops/${id}.mdx`), `${q}: ${link.href}`);
+  }
 });

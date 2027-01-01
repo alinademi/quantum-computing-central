@@ -3,23 +3,51 @@ description: "No single machine can copy every unknown qubit state. See why with
 answer: "The no-cloning theorem says that in quantum theory no single machine can copy every unknown pure qubit state: take one qubit and give back two qubits in its state. A machine can copy a known set of states that a measurement tells apart perfectly, like 0 and 1, but none can copy every state."
 myth:
   claim: "No-cloning means two qubits can never be in the same state."
-  truth: "They can. If you know how a state was made, make it twice. What no single machine can do is copy every state it is handed without knowing which it is."
+  truth: "They can. Take two fresh qubits and send each through a Hadamard gate: now they are in the same state. If you know how a state was made, make it twice. What no single machine can do is copy every state it is handed without knowing which it is."
+hook: "A machine copies 0 and 1 perfectly. Give it a qubit that is neither, and it fails. Could a cleverer machine copy them all?"
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/no-cloning.ts';
 import CopyMachine from '../../components/tools/CopyMachine.astro';
+import BadCopy from '../../components/tools/BadCopy.astro';
+import Idea from '../../components/stop/Idea.astro';
+import Copier from '../../drawings/no-cloning-copier.svg';
+import Linked from '../../drawings/no-cloning-linked.svg';
+import Known from '../../drawings/no-cloning-known.svg';
 
 <Depth level="kid">
 
+<Idea title="One machine cannot copy every qubit" art={Copier}>
+
 A photocopier copies any page. In quantum theory, no machine can perfectly copy every qubit state.
 
-A machine that copies 0 and 1 is easy to build. Now give it a qubit that started as 0, then went through a step called a [Hadamard gate](/learn/hadamard/). A qubit in a pure state, its simplest kind, keeps two numbers called [amplitudes](/learn/superposition/), one for 0 and one for 1, and they set its odds. After this step the two are equal, so a measurement gives either with equal chance. The lab writes a plain 0 as |0⟩ and this new input as |+⟩. The machine fails on the new input: out come two linked qubits. Read both and you get 00 or 11, never 01 or 10. Every machine that copies 0 and 1 has this problem, because it handles the 0 part and the 1 part each on its own. Two true copies would not be linked: each lands on 0 or 1 by itself, so 01 and 10 show up too.
+</Idea>
 
-Why not read the qubit and copy what you see? Here the photocopier picture breaks. Reading a page leaves it as it was. Reading a qubit gives one answer, 0 or 1, not its amplitudes.
+<Idea title="A copier for 0 and 1 fails on a new input" art={Linked}>
+
+A machine that copies 0 and 1 is easy to build. Now give it a qubit that started as 0, then went through a step called a [Hadamard gate](/learn/hadamard/). A qubit in a pure state, its simplest kind, keeps two numbers called [amplitudes](/learn/superposition/), one for 0 and one for 1, and they set its odds. After this step the two are equal, so a measurement gives either with equal chance. The machine fails on this new input: out come two linked qubits. Read both and you get 00 or 11, never 01 or 10.
+
+</Idea>
+
+<Idea title="Every such copier has the same problem">
+
+Every machine that copies 0 and 1 has it, because it handles the 0 part and the 1 part each on its own. Two true copies would not be linked: each lands on 0 or 1 by itself, so 01 and 10 show up too.
+
+</Idea>
+
+<Idea title="Reading the qubit first does not help">
+
+Why not read the qubit and copy what you see? Reading a page leaves it as it was. Reading a qubit gives one answer, 0 or 1, not its amplitudes.
+
+</Idea>
+
+<Idea title="A qubit you know is no problem" art={Known}>
 
 If you know how a qubit was made, just make another. If you know it is 0 or 1, copying works. The ban is on one machine perfectly copying every qubit it is handed. So nobody can turn one unknown qubit into many perfect copies and read them all to learn its amplitudes.
+
+</Idea>
 
 </Depth>
 
@@ -54,7 +82,54 @@ In the tool, the 0/1 copier (a CNOT) on $\cos\tfrac{\theta}{2}|0\rangle + \sin\t
 
 </Depth>
 
-<Lab title="Try to copy a qubit" intro="Run the 0/1 copier on |0⟩, then on |+⟩, and compare the piles of dots with the expected counts for two true copies, marked by dashed lines." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Try to copy a qubit" model={["Exact simulation", "Sampled from ideal model"]}
+  goal={'Give a machine a qubit and see whether you get two true copies back.'}
+  start={'Make a guess, then press "Run 100".'}
+  help={{
+    do: [
+      'Set the qubit with "Turn the input" or a button under it.',
+      'Choose under "Copy machine" and "Check the two outputs".',
+      'Press "Run 100" and compare the piles with the dashed lines.',
+    ],
+    see: [
+      'Each dot is one run: a fresh input, copied, checked and read. The ringed dot is the last.',
+      'A dashed line is what two true copies would give. Left digit: the input qubit. Right digit: the blank.',
+    ],
+    wrong: 'Two piles stay empty though their lines are above zero: these are not two true copies.',
+    learn: 'Which inputs a machine can copy, and which it cannot.',
+    signs: [
+      'The input starts as 0 and is turned with an RY gate, by the angle you set. The machine is not told the angle.',
+      'The numbers in the table are [amplitudes](/learn/superposition/). |0⟩ or |+⟩ is a [ket](/learn/dirac-notation/), a way to write a state.',
+      'Squared overlap says how close the output is to two true copies. It is also the chance that "Undo, then read" gives 00.',
+    ],
+    model: 'Ideal qubits with real amplitudes only, and results from your browser\'s random numbers. Shown numbers are rounded. The check knows how the input was made; the machine does not. The proof on this page covers any one machine that must copy every state.',
+    answer: 'The 0/1 copier copies 0 and 1 and the +/− copier copies + and −. Each fails on the inputs of the other. No one machine copies them all.',
+  }}>
   <Guess {...guess} />
   <CopyMachine />
+</Lab>
+
+<Lab title="How good can a bad copy be?" model="Math calculation"
+  goal={'A perfect copier cannot exist. Try to make a good one.'}
+  start={'Drag "Reading direction" and watch the ring.'}
+  help={{
+    do: [
+      'Set the qubit to copy with "Input".',
+      'Turn "Reading direction" and try to raise the worst score.',
+      'Press "Best for every qubit" and drag "Input" again.',
+    ],
+    see: [
+      'Thin arrow: the input. Thick arrow: the copy, on average.',
+      'The solid ring is the score for every input on the circle. Farther out is better.',
+    ],
+    wrong: 'With "Read and remake" some input always scores only 50%, however you turn.',
+    learn: 'How good a copy can be when it cannot be perfect.',
+    signs: [
+      'Score: how often one copy passes a check for the input state. 100% is a perfect copy.',
+      '"Read and remake" reads the input along the dashed line, then makes two new qubits in the state it read.',
+    ],
+    model: 'Two machines, and inputs on one circle.',
+    answer: '"Best for every qubit" gives each copy 83% for every input. No machine can do better for all qubits at once.',
+  }}>
+  <BadCopy />
 </Lab>

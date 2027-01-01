@@ -2,14 +2,19 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import PageTop from '../../components/site/PageTop.astro';
+import Row from '../../components/site/Row.astro';
 import { longDate } from '../../lib/blog-date.ts';
+import { minutes, lessonIds } from '../../lib/post.ts';
+import { stop, regionName, href, isOpen } from '../../lib/curriculum.ts';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const newest = posts.sort((a, b) => +b.data.date - +a.data.date);
+  return newest.map((post) => ({ params: { slug: post.id }, props: { post, others: newest.filter((p) => p !== post).slice(0, 3) } }));
 }
-const { post } = Astro.props;
-const { Content } = await render(post);
+const { post, others } = Astro.props;
+const { Content, headings } = await render(post);
+const lessons = lessonIds(post.body!).filter(isOpen).map(stop);
 const { title, description, date, author } = post.data;
 ---
 <Layout title={title} description={description} type="article" jsonLd={[{
@@ -26,10 +31,26 @@ const { title, description, date, author } = post.data;
       <p>{description}</p>
     </PageTop>
     <div class="wrap post page-end">
-      <p class="byline"><time datetime={date.toISOString()}>{longDate(date)}</time> <span>{author}</span></p>
+      <div class="side">
+        <p class="byline"><time datetime={date.toISOString()}>{longDate(date)}</time> <span>{author}</span> <span>{minutes(post.body!)} min read</span></p>
+        <nav aria-label="In this post">
+          <p class="label">In this post</p>
+          <ol>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
+      </div>
       <div class="post-text">
         <Content />
         <p><a class="btn" data-start href="/learn/probabilistic-bits/">Start learning</a></p>
+      </div>
+      <div class="after">
+        {lessons.length > 0 && <section aria-labelledby="lessons-title">
+          <h2 id="lessons-title" class="lesson-h2">Lessons in this post</h2>
+          <ul>{lessons.map((s) => <Row name={s.name} href={href(s.id)} color={`var(--r-${s.region})`}><span>{regionName(s.region)}</span></Row>)}</ul>
+        </section>}
+        {others.length > 0 && <section aria-labelledby="others-title">
+          <h2 id="others-title" class="lesson-h2">More posts</h2>
+          <ul class="others">{others.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}</a> <span>{minutes(p.body!)} min read</span></li>)}</ul>
+        </section>}
       </div>
     </div>
   </article>
@@ -39,10 +60,30 @@ const { title, description, date, author } = post.data;
   .post { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4) var(--s6); align-items: start }
   .byline { font-size: var(--text-m); color: var(--ink-2) }
   .byline > * { display: block }
+  /* Wide screens only: on a phone the list of parts would stand between the reader and the answer. */
+  nav { display: none; gap: var(--s2); font-size: var(--text-m) }
+  nav ol { display: grid; gap: var(--s2) }
+  nav a { display: inline-block; min-height: 1.5rem; font-weight: 600 }
+  .after { display: grid; gap: var(--s5); max-width: var(--read); padding-top: var(--s5); border-top: 1px solid var(--rule) }
+  .after ul { margin-top: var(--s2) }
+  .others li { padding-block: var(--s2) }
+  .others a { font-weight: 600 }
+  .others span { display: block; font-size: var(--text-m); color: var(--ink-2) }
+  .post-text :global(table) { width: 100%; border-collapse: collapse; font-size: var(--text); line-height: 1.4 }
+  .post-text :global(:is(th, td)) { padding: .6rem .75rem .6rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top }
+  .post-text :global(th) { font-size: var(--text-m); color: var(--ink-2) }
   .post-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); max-width: var(--read); font-size: var(--text-l); line-height: 1.6 }
   /* The post's own elements come from its Markdown. Its headings take the section style (base.css). */
   .post-text > :global(h2) { margin-top: var(--s4) }
   .post-text > :global(:first-child) { margin-top: 0 }
   .post-text > :global(blockquote) { margin: var(--s2) 0; padding-left: var(--s3); border-left: 4px solid var(--trail); font-size: var(--text-xl); font-weight: 600 }
-  @media (min-width: 64rem) { .post { grid-template-columns: 16rem minmax(0, var(--read)) } }
+  /* Large text on a phone: a table's long words may break. Default text never gets here. */
+  .post-text { container-type: inline-size }
+  @container (max-width: 14em) { .post-text :global(:is(th, td)) { overflow-wrap: anywhere; padding-right: .25rem } }
+  @media (min-width: 64rem) {
+    .post { grid-template-columns: 16rem minmax(0, var(--read)) }
+    .side { position: sticky; top: var(--s4); display: grid; gap: var(--s4) }
+    nav { display: grid }
+    .after { grid-column: 2 }
+  }
 </style>

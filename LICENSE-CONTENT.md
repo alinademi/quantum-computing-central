@@ -1,6 +1,6 @@
 # Content license
 
-The written content of Quantum Computing Central is under the
+The written content of Quantum Computing Central and the drawings in its lessons are under the
 [Creative Commons Attribution 4.0 International license (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
 - Human summary (deed): https://creativecommons.org/licenses/by/4.0/
@@ -10,7 +10,7 @@ You may copy, share and change the content, for any use, also for money. You mus
 
 ## Which files
 
-The lessons in `src/content/` and our written docs. The exact list is in [LICENSES.md](LICENSES.md).
+The lessons in `src/content/`, their drawings in `src/drawings/`, and our written docs. The exact list is in [LICENSES.md](LICENSES.md).
 
 The code is not under this license. It is under the [MIT license](LICENSE).
 
@@ -20,7 +20,7 @@ Use this form (change the title to the page you used):
 
 > "Lesson title" from Quantum Computing Central, https://quantumcomputingcentral.com/, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
-Add "Changed" if you changed the text.
+Add "Changed" if you changed the text or a drawing.
 
 ## Not covered
 

@@ -81,8 +81,12 @@ test('Given a one-qubit gate, Then the row label is left alone',()=>{
 
 test('Given a whole-circuit matrix, Then its label names the site order, q0 first',()=>{
  const rows=identities.run({identity:'Reverse CNOT',a:'0',b:'0'}).at(-1)!;
- const left=rows.rows!.find(r=>r.label==='Left Matrix row 0')!;
- assert.equal(g.rowLabel(rows,left),'Left Matrix row 0, q0 then q1');
+ const left=rows.rows!.find(r=>r.label==='Left matrix row 0')!;
+ assert.equal(g.rowLabel(rows,left),'Left matrix row 0, q0 then q1');
  // The right circuit is one CNOT from q1 to q0. It turns 01 into 11 and back, so read with q0 first it swaps the second and fourth rows.
- assert.deepEqual(rows.rows!.filter(r=>/^Right Matrix row/.test(r.label)).map(r=>r.value),['1  0  0  0','0  0  0  1','0  0  1  0','0  1  0  0']);
+ assert.deepEqual(rows.rows!.filter(r=>/^Right matrix row/.test(r.label)).map(r=>r.value),['1  0  0  0','0  0  0  1','0  0  1  0','0  1  0  0']);
+});
+
+test('a row whose name is a formula waits for Core; plain names do not', () => {
+  assert.deepEqual(['Unitary check, largest entry of U†U − I', 'Fidelity |⟨ψ|φ⟩|²', 'Total probability', 'Entangled?'].map(g.signs), [true, true, false, false]);
 });

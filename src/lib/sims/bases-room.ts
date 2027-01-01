@@ -1,4 +1,4 @@
-// Kept apart from bases.ts, which the reviewed BB84 audit record fingerprints.
+// The room kept for the readout of the measurement-bases lab, worked out apart from the words in bases.ts.
 import { NAMED, STATE_IDS, describe } from './bases.ts';
 
 /** Reports that between them are as long as any axis can give, for the room kept from the start. */

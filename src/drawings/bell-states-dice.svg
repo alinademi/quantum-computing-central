@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<rect class="copper" x="22" y="22" width="46" height="46" rx="9"/><rect class="teal" x="92" y="22" width="46" height="46" rx="9"/>
+<text x="45" y="49">0 or 1</text><text x="115" y="49">0 or 1</text>
+<path class="quiet" d="M68 45H92"/>
+<text x="80" y="85">made together</text>
+</svg>

@@ -3,6 +3,7 @@
 import { getCollection, render } from 'astro:content';
 import StopLayout from '../../layouts/StopLayout.astro';
 import { stop } from '../../lib/curriculum.ts';
+import { firstLabId } from '../../lib/lab-model.ts';
 
 export async function getStaticPaths() {
   const entries = await getCollection('stops');
@@ -11,6 +12,6 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
-<StopLayout stop={stop(entry.id)} {...entry.data}>
+<StopLayout stop={stop(entry.id)} {...entry.data} tryIt={firstLabId(entry.body!)}>
   <Content />
 </StopLayout>

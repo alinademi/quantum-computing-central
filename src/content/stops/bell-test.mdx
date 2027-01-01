@@ -1,9 +1,10 @@
 ---
 description: "Play CHSH with independent fair questions and no communication. Local plans win at most 75% on average; ideal entangled pairs reach about 85.4%."
-answer: "A Bell test checks whether the linked results of two far-apart measurements could come from a local plan fixed in advance: no talking, and a uniformly random question pair picked independently of the plan. In the CHSH game, every such plan wins at most 75% on average, but players sharing an entangled pair can win about 85.4% with ideal qubits, and experiments agree with quantum theory."
+answer: "A Bell test asks whether the linked results of two far-apart measurements could come from a local plan fixed in advance. The players cannot talk, and their questions are uniformly random and picked independently of the plan. In the CHSH game, every such plan wins at most 75% on average. Players who share an entangled pair can win about 85.4% with ideal qubits, and experiments agree with quantum theory."
+hook: "Two players who cannot talk can plan to win 3 rounds in 4 of this game, and no more on average. How did an experiment score higher?"
 myth:
   claim: "Entangled particles just carry matching answers, like a pair of socks."
-  truth: "Answers set when the pair is made are a shared plan, used with no talking. With uniform independent questions unrelated to it, no such plan wins the CHSH game more than 75% of the time on average. Ideal entangled pairs win about 85%."
+  truth: "Answers set when the pair is made, like socks, are a shared plan used with no talking. Ask fair random questions, picked independently of the plan, and no such plan wins the CHSH game more than 75% of the time on average. Ideal entangled pairs win about 85%."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
@@ -11,19 +12,45 @@ import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/bell-test.ts';
 import ChshGame from '../../components/tools/ChshGame.astro';
 import NameReason from '../../components/tools/NameReason.astro';
+import BellCheat from '../../components/tools/BellCheat.astro';
 import { nameReason } from '../../lib/learn/bell-test.ts';
+import Idea from '../../components/stop/Idea.astro';
+import FarDiamonds from '../../drawings/far-diamonds.svg';
+import TwoRooms from '../../drawings/two-rooms.svg';
+import SockPlan from '../../drawings/sock-plan.svg';
+import TwoDials from '../../drawings/two-dials.svg';
 
 <Depth level="kid">
 
-Alice and Bob play a team game, the CHSH game, in two far-apart rooms, with no talking. Each round, a referee independently picks a fair random question for each player, unrelated to their plan: 0 or 1. Each answers 0 or 1. They win if their answers match, except when both are asked 1: then the answers must differ.
+<Idea title="Two diamonds, 1.3 kilometres apart" art={FarDiamonds}>
 
-They can agree on a plan first, like matching socks: see one sock, and you know the other. But every fixed plan loses on at least one of the four question pairs. So the best plans win 3 rounds in 4 on average.
+In 2015 Bas Hensen and colleagues in Delft held one electron in a diamond at each of two places, 1.3 kilometres apart. In each round, a random number machine at each place picked how to measure its electron. It picked so late that no signal, not even light, could cross in time. Then the team checked a simple rule on the two answers. The rule held in 196 rounds out of 245, which is 80 in 100.
 
-Now give each player one qubit of an [entangled](/learn/entanglement/) pair. Each turns a dial set by the question, then measures. With perfect devices and the best, or optimal, dials, they win about 85 rounds in 100 on average! Quantum theory allows no more than that. Here the socks picture breaks: no local plan made in advance can achieve that average. Yet no message passes: each player's own answers look like coin flips, whatever the other is asked.
+</Idea>
 
-A plan is local when each answer comes only from the player's own question and what was shared before. The hidden plan in the lab is one, with a random arrow for each round. The lab calls it classical: it uses nothing quantum. S is another way to write the win chance, which is 1/2 + S/8. So S = 2 means 75%. The lab writes the entangled pair as (|00⟩ + |11⟩)/√2, in [kets](/learn/dirac-notation/), and makes it with a [Hadamard gate](/learn/hadamard/) and a [CNOT](/learn/cnot/). "Born rule" is the [rule that gives each result its chance](/learn/measurement/). The lab calls the referee's fair random questions uniform.
+<Idea title="The rule is a game for two" art={TwoRooms}>
+
+This kind of check is called a Bell test, and one simple form is the CHSH game. Alice and Bob play as a team in two far-apart rooms, with no talking. Each round, a referee independently picks a fair random question for each player, unrelated to their plan: 0 or 1. Each answers 0 or 1. They win if their answers match, except when both are asked 1: then the answers must differ.
+
+</Idea>
+
+<Idea title="A plan made in advance wins 3 rounds in 4" art={SockPlan}>
+
+The team can agree on a plan first, like matching socks: see one sock, and you know the other. But every fixed plan loses on at least one of the four question pairs. So the best plans win 3 rounds in 4 on average. The Delft score was higher. By luck alone, such a plan would score that high at most about 4 times in 100. That is evidence against every such plan, though one short run still leaves some room for luck.
+
+</Idea>
+
+<Idea title="An entangled pair can win about 85 in 100" art={TwoDials}>
+
+Now give each player one qubit of an [entangled](/learn/entanglement/) pair. Each turns a dial set by the question, then measures. With perfect devices and the best, or optimal, dials, they win about 85 rounds in 100 on average. Quantum theory allows no more than that, and no local plan made in advance can reach that average, socks or not. Yet no message passes: each player's own answers look like coin flips, whatever the other is asked.
+
+</Idea>
+
+<Idea title="What even a careful test cannot prove">
 
 The most careful tests keep the rooms so far apart that no signal, not even light, can pass between them in time, count every round that starts, and pick the questions at random. No test can prove that nothing secretly links the questions to the pair. That part is assumed.
+
+</Idea>
 
 </Depth>
 
@@ -65,9 +92,55 @@ The local bound assumes recorded binary answers, local factorization conditional
 
 </Depth>
 
-<Lab title="Play the CHSH game" intro="Play rounds with the hidden plan, then switch to the entangled pair with the same dials. Turn the dials and compare how often each one wins." model="Sampled from ideal model">
+<Lab title="Play the CHSH game" model="Sampled from ideal model"
+  goal={'Find out whether two players who cannot talk can win more than 75 rounds in 100.'}
+  start={'Make a guess, then press "Play 250 rounds".'}
+  help={{
+    do: [
+      'Press "Play 250 rounds" with the hidden plan.',
+      'Choose "an entangled pair" and play again with the same dials.',
+      'Move the dials, or press "All at 0°", and compare.',
+    ],
+    see: [
+      'Each dot is one round. The four boxes are the four question pairs, Alice\'s question first.',
+      'In a box, rounds won pile up on the left and rounds lost on the right.',
+      'Bottom line: the dot is the share of rounds won, the ring the exact prediction.',
+    ],
+    learn: 'What a shared plan can do, and what an entangled pair can do.',
+    signs: [
+      'The circle in each box shows the two dials used for that pair. The solid line is for Alice and the dotted line for Bob.',
+      'A plan is local when each answer comes only from the player\'s own question and what was shared before. The hidden plan here is one, with a random arrow for each round. The lab calls it classical: it uses nothing quantum. Uniform questions are fair random ones.',
+      'S is another way to write the win chance, which is 1/2 + S/8. So S = 2 means 75%.',
+      'The entangled pair is written in [kets](/learn/dirac-notation/), and is made with a [Hadamard gate](/learn/hadamard/) and a [CNOT](/learn/cnot/). The "Born rule" is the [rule that gives each result its chance](/learn/measurement/).',
+    ],
+    answer: 'With the best angles, the entangled pair wins about 85 rounds in 100 on average. No plan made in advance wins more than 75 in 100 on average, though a short run can differ by luck.',
+    model: 'A simulation of an ideal, noise-free pair, with no lost rounds. For the entangled pair, your browser draws both answers in one place, so it sees both questions, which real players far apart cannot. Each side of the hidden plan answers from its own dial alone.',
+  }}>
   <Guess {...guess} />
   <ChshGame />
 </Lab>
 
-<NameReason {...nameReason} />
+<Lab title="Cheat the Bell test" model="Ideal probabilities" notShown="Luck in a short run, and better tricks than this one."
+  goal={'With no talking and no entangled pair, try to score more than the quantum pair.'}
+  start={'Move "Rounds with the trick".'}
+  help={{
+    do: [
+      'Move "Rounds with the trick" up and watch your score.',
+      'Turn on "Count every round" and look again.',
+    ],
+    see: [
+      'The squares show 40 rounds as they come out on average.',
+      'With no trick, both players always answer 0.',
+      'With the trick, Alice may give no answer. Such a round is thrown out.',
+    ],
+    learn: 'Why it matters which rounds a test counts.',
+    signs: [
+      'The trick: before each round the two also write down a guess of Alice\'s question, made by coin. If she is asked the other question, she stays silent. Bob answers 1 only if the guess and his own question are both 1.',
+    ],
+    answer: 'If silent rounds are thrown out, the trick beats the quantum 85.4% once it is used in 60% of rounds or more. If every round is counted, a silent round is lost and the trick only hurts.',
+    model: 'The numbers are exact averages for this one trick. Every question is picked fairly at random.',
+  }}>
+  <BellCheat />
+</Lab>
+
+<div class="from-core"><NameReason {...nameReason} /></div>

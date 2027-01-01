@@ -1,13 +1,13 @@
-// Superposition: the pure math behind the Four ways and Guess, then run tools. No DOM.
+// Superposition: the pure math behind the Four ways and Guess how many runs give 0 tools. No DOM.
 // Four ways: one qubit, started as |0>, turned by RY. Real amplitudes only (phase comes in a later stop).
-// Guess, then run: a qubit started as |0>, then a Hadamard gate, measured 1,000 times.
+// Guess how many runs give 0: a qubit started as |0>, then a Hadamard gate, measured 1,000 times.
 import { c, RY, H, ket0, matVec, probs, draw, type State } from '../quantum.ts';
 
 /** Measured copies in the Four ways batch. */
 export const DOTS = 100;
-/** Shots in Guess, then run. */
+/** Shots in Guess how many runs give 0. */
 export const SHOTS = 1000;
-/** The answer choices in Guess, then run. */
+/** The answer choices in Guess how many runs give 0. */
 export const GUESSES: readonly number[] = [0, 250, 500, 1000];
 
 // Float dust: cos(pi/2) is 6e-17, not 0. Below this we call it exactly 0.
@@ -58,7 +58,7 @@ export function ket(s: State): string {
  */
 export const gaveZero = (us: readonly number[], p0: number): boolean[] => us.map((u) => u < p0);
 
-// ---- Guess, then run
+// ---- Guess how many runs give 0
 
 /** Started as 0, then a Hadamard gate: (|0> + |1>)/sqrt2. */
 export const hadamardState = (): State => matVec(H, ket0());
@@ -77,7 +77,7 @@ export const bestGuess = (p0: number, shots = SHOTS, options = GUESSES): number 
 const why = 'Started as 0, a Hadamard gate gives a 50/50 split';
 
 /** While the shots arrive: the counts so far. */
-export const running = (zeros: number, done: number): string => `So far ${zeros} zeros and ${done - zeros} ones. ${why}, so about ${Math.round(SHOTS * hadamardOdds()[0])} of each.`;
+export const running = (zeros: number, done: number): string => `So far ${zeros} ${zeros === 1 ? 'zero' : 'zeros'} and ${done - zeros} ${done - zeros === 1 ? 'one' : 'ones'}. ${why}, so about ${Math.round(SHOTS * hadamardOdds()[0])} of each.`;
 
 /** What the tool says after a run. The guess is judged against the expected count, not against one random run. */
 export function verdict(guess: number, zeros: number): string {

@@ -1,21 +1,52 @@
 ---
 description: "Send a qubit through a gate and its inverse, and compare the amplitudes and total probability at each step."
-answer: "An ideal quantum gate is a unitary transformation of quantum amplitudes. It preserves total probability and can be reversed."
+answer: "A quantum gate is a fixed rule that changes the amplitudes of one or more qubits. An ideal gate keeps the total chance at 100%, and it can always be undone. Such a rule is called unitary."
+hook: "A gate changes a qubit. Can you always get the old qubit back?"
 myth:
-  claim: "Quantum gates directly change measurement probabilities like classical random switches."
-  truth: "They act on complex amplitudes. Different paths can interfere; probabilities are computed afterward."
+  claim: "A quantum gate is like a random switch that changes the chances of 0 and 1."
+  truth: "Take the two qubits called plus and minus. Each gives 0 or 1 with equal chance. Send each through a Hadamard gate: plus now always gives 0 and minus always gives 1. A gate works on the amplitudes, and the chances come from them at the end."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
+import MakeGate from '../../components/tools/MakeGate.astro';
+import Idea from '../../components/stop/Idea.astro';
+import GateAndBack from '../../drawings/gate-and-back.svg';
+import AddOrCancel from '../../drawings/add-or-cancel.svg';
 import Guess from '../../components/stop/Guess.astro';
 import { lab, guess } from '../../lib/sims/gates.ts';
 
 <Depth level="kid">
 
-Imagine two waves on a pond. They can meet and make a bigger wave, or cancel each other. Now imagine a device that changes their shapes according to a fixed rule. Suppose that rule preserves the total strength of the two waves and has a reverse, so you can get the original waves back.
+<Idea title="A gate changes a qubit, and you can change it back" art={GateAndBack}>
 
-A qubit also carries numbers called amplitudes. An ideal quantum gate, with nothing outside disturbing the qubit, changes those numbers without losing information. Its rule is written as a table of numbers called a matrix; a matrix row is one row of it. A matrix that keeps the total chance at 1 for every state is called unitary. Try an ideal gate, then run its exact reverse without measuring in between, and you get the original qubit back. In the lab, letters such as H and X name gates, and marks such as |0⟩, called [kets](/learn/dirac-notation/), name states. |+⟩ is the state that the gate H makes from 0, and the small sign † marks the reverse, or inverse, of a gate. The menu also has −, with a minus sign on the amplitude for 1, and +i and −i, with it a quarter turn ahead or behind. The lab calls the qubit q0. The picture breaks because qubit amplitudes are complex numbers, not physical ripples of water; the total probability is the sum of their squared sizes, not the height of the combined waves.
+Turn a dial a quarter turn to the right. Turn it a quarter turn to the left, and it points where it did before. A quantum gate is a step of this kind. It changes a qubit by a fixed rule, and a second gate, its reverse, brings the old qubit back.
+
+</Idea>
+
+<Idea title="A qubit carries two numbers">
+
+One number belongs to the result 0 and one to the result 1. They are called amplitudes. A gate takes the two old numbers and makes two new ones. Its rule can be written as a small table of numbers, called a matrix.
+
+</Idea>
+
+<Idea title="The chances always add up to 100%">
+
+Each amplitude gives the chance of its result. A gate can move chance from 0 to 1 or back, and the two chances still add up to 100%. A matrix that does this for every state of the qubit is called unitary. This holds for an ideal gate, with nothing from outside disturbing the qubit.
+
+</Idea>
+
+<Idea title="Amplitudes can add up or cancel" art={AddOrCancel}>
+
+Two waves on a pond can meet and make a bigger wave, or wipe each other out. Amplitudes can do the same when a gate brings them together. Still, amplitudes are not ripples of water. They can be complex numbers, and a chance comes from the size of an amplitude, squared.
+
+</Idea>
+
+<Idea title="Measuring is not a gate">
+
+Measuring gives you 0 or 1, and it can change the qubit in a way that no gate can undo. So to get your qubit back, run the gate and then its reverse, with no measurement in between.
+
+</Idea>
 
 </Depth>
 
@@ -25,7 +56,7 @@ A [qubit](/learn/qubit/) in a pure state has two amplitudes, for 0 and for 1. An
 
 These matrices are unitary: they keep the sum of the squared sizes of the amplitudes, which is always 1. Take 0.6 and 0.8, where 0.36 + 0.64 = 1. X gives 0.8 and 0.6. H gives 1.4/√2 and −0.2/√2, with squares 0.98 and 0.02, and the sum is 1 again.
 
-Each gate has an inverse, written with a † in the lab. Use it after the gate, without measuring in between, and the entire state returns, not just its 0/1 odds. In the lab choose H and compare the [superpositions](/learn/superposition/) |+⟩ and |−⟩. They start with identical 0/1 odds, but after H a measurement gives 0 for |+⟩ and 1 for |−⟩, every time. Measurement and reset are not such gates. Reset sends every state to |0⟩, and measuring |+⟩ or |−⟩ can leave the same state |0⟩, so no gate can undo them.
+Each gate has an inverse, written with a † in the lab "Do a gate, then undo it". Use it after the gate, without measuring in between, and the entire state returns, not just its 0/1 odds. In that lab choose H and compare the [superpositions](/learn/superposition/) |+⟩ and |−⟩. They start with identical 0/1 odds, but after H a measurement gives 0 for |+⟩ and 1 for |−⟩, every time. Measurement and reset are not such gates. Reset sends every state to |0⟩, and measuring |+⟩ or |−⟩ can leave the same state |0⟩, so no gate can undo them.
 
 </Depth>
 
@@ -35,7 +66,56 @@ An ideal gate on $n$ qubits that form a closed system is a $2^n$ by $2^n$ unitar
 
 </Depth>
 
-<Lab title="Apply and undo a gate" intro="Compare the start state, the amplitudes after the gate, and the state after its inverse. Check that total probability stays 1." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Make your own gate" model="Math calculation" notShown="Gates with complex numbers such as i. Every number in this table is real."
+  goal={'Build a table that is a gate and sends 0 to 1. Then build one that sends + to 0.'}
+  start={'Change one number in "Your table".'}
+  help={{
+    do: [
+      'Change the numbers in "Your table" and read the sentence under the list.',
+      'Try for "Make a gate that sends 0 to 1".',
+      'Then try for "Make a gate that sends + to 0".',
+    ],
+    see: [
+      'A dot shows where a start state goes: further right is more 0, higher is more 1.',
+      'Total: the two amounts squared and added. On the dashed circle it is 1.',
+    ],
+    wrong: 'The sentence starts with "Not a gate" and says why.',
+    learn: 'What a table of numbers needs to be a gate.',
+    signs: [
+      '0 and 1 are the two states of one qubit. + is equal amounts of 0 and 1. − is the same with a minus sign on the 1.',
+      'The column "from 0" says how much of the start 0 goes to 0 and to 1. These amounts are [amplitudes](/learn/superposition/). The column "from 1" does the same for the start 1.',
+      '1/√2 is about 0.71. Two amounts of this size give a total of one half plus one half, which is 1.',
+    ],
+    model: 'Numbers are rounded. The lab uses your 2 by 2 table on the two amounts of a state, and the circle holds all states with real amounts. A real table that keeps all of their totals at 1 is unitary, so it also keeps the total of states with complex amplitudes.',
+    answer: 'A table is a gate when every state keeps total 1. That happens when each column has total 1 and the two columns are at right angles. For the first job, use 0, 1 in the top row and 1, 0 below: this is the X gate. For the second, use 1/√2 in three cells and −1/√2 in "to 1 from 1": this is the Hadamard gate.',
+  }}>
+  <MakeGate />
+</Lab>
+
+<Lab title="Do a gate, then undo it" model={["Exact simulation", "Sampled from ideal model"]}
+  goal={'Find out what the qubit is like after a gate and its reverse.'}
+  start={'Make a guess, then press "Next".'}
+  help={{
+    do: [
+      'Press "Next" to run the gate, and again to run its reverse. "Back" takes you one step back.',
+      'Pick another "Start state" or "Gate" and go through the three steps again.',
+      'At any step, press "Run shots" and compare the counts with the chances.',
+    ],
+    see: [
+      'The line q0 is the qubit, with the gate and then its reverse. The shaded column is the gate you just ran.',
+      'Below it you find each result with its amplitude and its chance, and the total of the chances.',
+    ],
+    learn: 'What a gate does to a qubit, and how to take it back.',
+    signs: [
+      '|0⟩ is a [ket](/learn/dirac-notation/), a way to write a state. |0⟩ gives 0 when you measure it and |1⟩ gives 1. |+⟩, |−⟩, |+i⟩ and |−i⟩ give 0 or 1 with equal chance.',
+      '|+⟩ is the state that the H gate makes from 0. The state − has a minus sign on the amplitude for 1. In +i and −i that amplitude is a quarter turn ahead or behind.',
+      'H, X, Y, Z, S and T are the names of ready gates. The small sign † marks the reverse of a gate, also called its inverse: H† undoes H.',
+      'An [amplitude](/learn/superposition/) is the number a state has for 0 or for 1. A matrix is the table of numbers of a gate, and a matrix row is one row of it.',
+      'From Core on, two rows are checks. The unitary check compares U†U, the gate followed by its reverse, with doing nothing: 0 means they agree. A fidelity of 1 means that the last state is the start state.',
+    ],
+    model: 'This is one ideal qubit, with nothing from outside disturbing it. Your browser draws the shots at random with the chances shown.',
+    answer: 'The qubit comes back exactly as it was, for every start state and every gate in the menu. So its chances come back too. Between the two steps the chances can be different.',
+  }}>
   <Guess {...guess} />
   <GateLab id="gates" lab={lab} />
 </Lab>

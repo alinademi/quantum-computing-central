@@ -48,7 +48,6 @@ const recipes = [...Object.values(NAMED), ...[0, 1, 45, 90, 135, 179, 180].flatM
 
   <p class="tool-readout" aria-live="polite" data-room={room(reports)}>{describe('0', NAMED.Z, [0, 0])}</p>
   <p class="note" data-recipe data-room={room(recipes)}>{recipeText(NAMED.Z)}</p>
-  <p class="note">Each shot measures a fresh copy of the start state, and its result is drawn at random by the Born rule. In the picture, the ring is the start state and the solid line is the measurement axis, with an outcome at each end. The left pile and the solid end are the first outcome; the right pile and the hollow end are the second. The dashed line on each pile marks shots × odds. The moving dots are only a picture of each copy landing on the end it gave.</p>
 </qce-basis-meter>
 
 <script>

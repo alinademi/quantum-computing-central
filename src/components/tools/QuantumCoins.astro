@@ -22,12 +22,11 @@ const seedId = stableId('qc-seed-', Astro.url.pathname);
     </div>
   </div>
   <p class="tool-readout" aria-live="polite" data-room={room([longest()])}>Top: browser cryptographic random bits (hidden state). Bottom: a weak linear congruential generator (LCG) with an exposed seed. Up to {MAX_BITS} bits each.</p>
-  <p class="note">No quantum device is used. The browser's cryptographic generator supplies draws with the ideal |+⟩ measurement odds; the weak LCG restarts from the displayed seed. This compares generators, not quantum and classical randomness. A strong classical generator with hidden state can also produce unpredictable bits.</p>
 </qce-quantum-coins>
 
 <script>
   import { BATCH, MAX_BITS, flips, lcgBits, ones, readout as sentence, type Bit } from '../../lib/sims/quantum-random.ts';
-  import { keepRoom } from '../../lib/room.ts';
+  import { room, keepRoom } from '../../lib/room.ts';
   import { quiet } from '../../lib/quiet.ts';
   import { fit, palette, reduceMotion, onResize, onTheme, onSeen, dot, token } from '../../lib/draw.ts';
 
@@ -91,7 +90,13 @@ const seedId = stableId('qc-seed-', Astro.url.pathname);
       };
 
       const words = () => sentence(act === 'again' && prevQ && prevP ? { kind: act, prevQ, prevP } : { kind: act === 'seed' ? act : 'flip' }, seed, qBits, pBits);
-      const hold = () => keepRoom(readout, words());
+      // The longer report to come can be a line shorter than the one on screen: the room takes the shape of the taller one.
+      const hold = () => {
+        keepRoom(readout);
+        const stands = readout.getBoundingClientRect().height;
+        readout.setAttribute('data-room', room([words()]));
+        if (readout.getBoundingClientRect().height <= stands) keepRoom(readout, '');
+      };
       const say = () => {
         readout.textContent = words();
         flipBtn.setAttribute('aria-disabled', String(qBits.length >= MAX_BITS));
@@ -151,5 +156,4 @@ const seedId = stableId('qc-seed-', Astro.url.pathname);
   .seed { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 var(--s2); flex: 1 1 14rem; min-width: 0 }
   .seed input { grid-column: 1 / -1 }
   [aria-disabled="true"] { opacity: .45; cursor: not-allowed }
-  .note { font-size: .9375rem; color: var(--ink-2); max-width: var(--read) }
 </style>

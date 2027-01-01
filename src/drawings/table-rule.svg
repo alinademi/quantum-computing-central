@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path d="M14 24H8V66H14M50 24H56V66H50M74 24H68V66H74M88 24H94V66H88M130 24H124V66H130M144 24H150V66H144M103 41H115M103 49H115"/>
+<text x="21" y="39">1</text><text x="43" y="39">1</text><text x="21" y="60">0</text><text x="43" y="60">1</text>
+<text x="81" y="39">2</text><text x="81" y="60">3</text>
+<text x="137" y="39">5</text><text x="137" y="60">3</text>
+</svg>

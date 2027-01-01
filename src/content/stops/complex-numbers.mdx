@@ -1,23 +1,57 @@
 ---
 description: "Add and multiply complex numbers, reflect them by conjugation, and find their size using their real and imaginary parts."
-answer: "A complex number is x + iy, with real x and y and i squared equal to −1. Add by adding the two parts, multiply using i squared equal to −1, conjugate by changing the sign of y, and find its modulus as the nonnegative square root of x squared plus y squared."
+answer: "A complex number is a pair of ordinary numbers: one for the move across and one for the move up, marked with i. You add two of them part by part. You multiply them with one extra rule, that i times i is −1. The conjugate flips the up part, and the size is the straight distance from the middle."
+hook: "A treasure map says: 3 steps east, then 4 steps north. Can you add two notes like this, or even multiply them?"
 myth:
   claim: "To multiply two complex numbers, multiply their horizontal parts and their vertical parts separately."
-  truth: "The product of i and i is −1, not i. The cross terms and the rule i² = −1 determine the result."
+  truth: "Try it with i times i. The number i is one step up. Multiplying each part on its own would give i again, but the product is −1, one step to the left. The rule that i times i is −1 has to be used."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import AcrossAndUp from '../../drawings/across-and-up.svg';
+import MirrorArrow from '../../drawings/mirror-arrow.svg';
+import QuarterTurn from '../../drawings/quarter-turn.svg';
 import MathLab from '../../components/tools/MathLab.astro';
+import BuildProduct from '../../components/tools/BuildProduct.astro';
 import { mathLab, guess } from '../../lib/sims/complex-numbers.ts';
 
 <Depth level="kid">
 
-Picture numbers as arrows from the center of a grid. A complex number has a real part, its signed move across the grid, and a second real number, the imaginary part, for its signed move up the grid. Write $x+iy$: $i$ tells us the second part is in the up direction, and multiplying $i$ by itself gives $-1$.
+<Idea title="One number can hold two moves" art={AcrossAndUp}>
 
-To add two complex numbers, join their moves. The mirror image of an arrow across the horizontal line is the number's conjugate: keep the across part and flip the up part's sign. Its size, also called its modulus, is the straight-line distance from the center, not the total distance across and up. The number $3+4i$ has size $5$.
+Stand at the middle of a floor with square tiles. Walk 3 tiles to the right, then 4 tiles up the room. Those two moves together make one complex number, written 3 + 4i.
 
-Multiplying is different from adding these moves. Multiplication spreads over addition, using $i^2=-1$. Multiplying an arrow by $i$ turns it a quarter turn to the left. More generally, multiplication turns and scales arrows, rather than multiplying the two parts separately. A zero-size arrow has no direction. The arrow picture breaks here: you cannot see a product by joining moves. The lab asks for complex integers: both parts are whole numbers, which may be negative.
+The move across is called the real part. The move up is the imaginary part, and the letter i marks it. Moves to the left or down count as negative.
+
+</Idea>
+
+<Idea title="Add by walking one after the other">
+
+To add two complex numbers, do the first walk and then the second. Go 3 across and 4 up, then 1 across and 1 up. You end 4 across and 5 up.
+
+</Idea>
+
+<Idea title="The size is the straight line home">
+
+How far are you from the middle after 3 across and 4 up? Your walk was 7 tiles long, but a straight line back is only 5. That straight distance is the size of the number, also called its modulus.
+
+</Idea>
+
+<Idea title="The conjugate is the mirror image" art={MirrorArrow}>
+
+Draw an arrow from the middle to the place where you stand. Now mirror it in the line that goes across. The 3 to the right stays, and 4 up becomes 4 down. This mirror number is called the conjugate.
+
+</Idea>
+
+<Idea title="Multiplying turns the arrow" art={QuarterTurn}>
+
+Joining two arrows end to end gives their sum. A product is different. Multiply by i and the arrow turns a quarter turn to the left. Do that twice and it points the opposite way, which is why i times i is −1.
+
+Other numbers can turn the arrow and also change its length. So you cannot just multiply the two parts on their own. An arrow of length zero points nowhere.
+
+</Idea>
 
 </Depth>
 
@@ -60,9 +94,54 @@ See OpenStax Precalculus 2e, sections 3.1 (arithmetic and conjugation) and 8.5 (
 
 </Depth>
 
-Used in [qubits](/learn/qubit/), whose amplitudes are complex, and [interference](/learn/interference/), where coherent contributions to the same outcome add as amplitudes before taking the squared modulus.
+You meet this again in [qubits](/learn/qubit/), whose amplitudes are complex numbers, and in [interference](/learn/interference/), where amplitudes add before you work out a chance.
 
-<Lab title="Calculate with complex numbers" intro="Enter the real and imaginary parts of both numbers. The calculator uses integer parts and gives exact sums, products, conjugates and sizes." model="Math calculation">
+<Lab title="Build the product" model="Math calculation" notShown="Products with parts that are not whole numbers."
+  goal={'Walk to the ring with nothing but copies of two arrows.'}
+  start={'Press "+" next to "Copies of z".'}
+  help={{
+    do: [
+      'Press "+" or "−" next to "Copies of z" and "Copies of iz", until the dot is in the ring.',
+      'Then pick "z·z" or "(2 − i)·z" under "Go to", and walk there too.',
+      'For each ring, note how many copies of each arrow you used.',
+    ],
+    see: [
+      'z is an arrow that goes 2 across and 1 up. Its copies are solid lines.',
+      'iz is z after a quarter turn to the left: 1 to the left and 2 up. Its copies are dashed.',
+      'A count below 0 turns the copy round. The flat line is the line across, through the start.',
+    ],
+    learn: 'How to multiply by walking, without a formula.',
+    signs: [
+      'i is the number with i times i equal to −1.',
+      '"z·z" means z times z, and "(1 + i)·z" means the number 1 + i times z.',
+    ],
+    answer: 'The copies you need are the two parts of the number you multiply by. For (1 + i)·z that is one copy of z and one of iz. For a product with whole-number parts you join copies of one arrow and copies of its quarter turn.',
+  }}>
+  <BuildProduct />
+</Lab>
+
+<Lab title="Calculate with complex numbers" model="Math calculation"
+  goal={'Find out what adding, multiplying and mirroring do to two numbers.'}
+  start={'Make a guess, then press "Calculate".'}
+  help={{
+    do: [
+      'Press "Calculate" and read the lines.',
+      'Type i into "Complex number z" and into "Complex number w", calculate again, and read "zw".',
+      'Press "Reset", type 3-4i into "Complex number w", and calculate. Read "zw" once more.',
+    ],
+    see: [
+      '"z + w" is the sum and "zw" the product. A conjugate is the mirror number, and a modulus is the size.',
+      'Here both parts must be whole numbers, which may be negative.',
+    ],
+    learn: 'The rules for working with two complex numbers.',
+    signs: [
+      'z and w are just names for the two numbers. 3+4i means 3 across and 4 up.',
+      'A complex number with two whole-number parts is called a complex integer.',
+      '√(2) is the square root of 2: the number that gives 2 when multiplied by itself.',
+    ],
+    model: 'All results are exact. A size that is not a whole number stays as a square root.',
+    answer: 'With the first numbers, the sum is 4 + 5i and the product is −1 + 7i. i times i is −1. And 3+4i times its mirror number 3−4i is 25, which is its size 5 times itself.',
+  }}>
   <Guess {...guess} />
   <MathLab id="complex-numbers" lab={mathLab} />
 </Lab>

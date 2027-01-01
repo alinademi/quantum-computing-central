@@ -1,28 +1,53 @@
 ---
 description: "Draw any pure one-qubit state as a point on a sphere with two angles. Turn the sphere and see how the height sets the odds of 0 and 1."
-answer: "The Bloch sphere draws each pure one-qubit state a|0⟩ + b|1⟩ as a point on the surface of a ball. Two angles place it: θ, down from |0⟩ at the top, sets the odds of 0 and 1, and φ, around the side, is the relative phase except at the poles, where it is undefined."
+answer: "The Bloch sphere is a ball with a spot on its surface for every pure state of one qubit, with 0 at the top and 1 at the bottom. How far down a spot sits sets the odds of reading 0 or 1. How far around it sits is called the relative phase, except at the top and the bottom, where it has no meaning."
+hook: "Measure a qubit the usual way and you only get 0 or 1. Yet it has endlessly many states. Where do they all fit?"
 myth:
   claim: "A qubit can store endless information, because it can be any point on a sphere."
-  truth: "A standard measurement gives one bit, 0 or 1, and the state jumps to match, so the angles are lost. And no one machine can exactly copy every unknown qubit state, so you can't make copies to measure again."
+  truth: "Take a qubit at any spot on the ball and measure it the usual way. You get one bit, 0 or 1, and the state jumps to match, so the angles are lost. And no one machine can exactly copy every unknown qubit state, so you can't make copies to measure again."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/bloch.ts';
 import Lab from '../../components/stop/Lab.astro';
-import TrySteps from '../../components/stop/TrySteps.astro';
+import Idea from '../../components/stop/Idea.astro';
+import Ball from '../../drawings/bloch-ball.svg';
+import Heights from '../../drawings/bloch-heights.svg';
+import FrontBack from '../../drawings/bloch-front-back.svg';
 import BlochSphere from '../../components/tools/BlochSphere.astro';
+import BlochClue from '../../components/tools/BlochClue.astro';
 
 <Depth level="kid">
 
-Think of a globe. Put 0 at the North Pole and 1 at the South Pole. Every pure state of a qubit, its simplest kind, is one spot on the surface: 0, 1, and every [superposition](/learn/superposition/) of 0 and 1.
+<Idea title="A ball with a spot for every state" art={Ball}>
 
-How far south the spot sits sets the odds. Near the North Pole you almost always read 0. On the equator, 0 and 1 are equally likely. A qubit that starts as 0 sits at the North Pole, and a [Hadamard gate](/learn/hadamard/) moves it to the equator.
+Picture a globe with 0 at the North Pole and 1 at the South Pole. Every pure state of a qubit, the simplest kind of state, has one spot on the surface: 0, 1 and every [superposition](/learn/superposition/) of 0 and 1. This ball is called the Bloch sphere.
 
-How far around the spot sits, east or west, is called the relative phase, except at the poles, where there is no "around". It does not change the odds of 0 and 1. It can matter when a gate comes before you measure, because then the [amplitudes](/learn/superposition/), the numbers that set the odds, can add up or cancel.
+</Idea>
 
-Where the picture breaks: the globe is a map of the qubit's state, not a place in space. And you can't read the spot off one qubit. Measure it and you get just 0 or 1.
+<Idea title="How far down sets the odds" art={Heights}>
 
-The lab writes states as [kets](/learn/dirac-notation/): |0⟩ is the North Pole and |1⟩ the South Pole. |+⟩, |+i⟩, |−⟩ and |−i⟩ are four spots on the equator, a quarter turn apart. |ψ⟩ is the state you have set, and the i in it is the square root of −1, as in [complex numbers](/learn/complex-numbers/).
+Measure a qubit that sits near the North Pole, and you almost always read 0. Halfway down, on the equator, 0 and 1 are equally likely. A qubit that starts as 0 sits at the North Pole, and a [Hadamard gate](/learn/hadamard/) moves it to the equator.
+
+</Idea>
+
+<Idea title="Front and back look alike, until a gate" art={FrontBack}>
+
+Take the spot at the front of the equator and the spot at the back. At both, a measurement gives 0 or 1 with equal chance. Now send each qubit through a Hadamard gate first. With no errors, the front one then gives 0 every time, and the back one gives 1.
+
+</Idea>
+
+<Idea title="The way around is the relative phase">
+
+How far around the ball a spot sits is called the relative phase. It does not change the odds if you measure at once. After a gate it can, because the [amplitudes](/learn/superposition/), the numbers that set the odds, can add up or cancel. At the two poles there is no way around.
+
+</Idea>
+
+<Idea title="The ball is a map of the state">
+
+The qubit is not sitting at a place in the room. The ball is a drawing of its state. And you cannot read the spot off one qubit: measure it the usual way and you get just 0 or 1.
+
+</Idea>
 
 </Depth>
 
@@ -73,12 +98,55 @@ The surface holds pure states only. A mixed state is $\rho = \tfrac12(I + \vec r
 
 </Depth>
 
-<Lab title="Place a state, turn the sphere" intro="Set θ and φ or pick a named state, then drag the sphere to turn it, and see that only θ, which sets the height, changes how often the copies give 0." model={["Ideal probabilities", "Sampled from ideal model"]}>
+<Lab title="Place a state, turn the sphere" model={["Ideal probabilities", "Sampled from ideal model"]}
+  goal={'Set a state on the ball and find out which angle changes the odds of 0 and 1.'}
+  start={'Make a guess, then press "|+⟩" under "Named states".'}
+  help={{
+    do: [
+      'Press "|+⟩" under "Named states". Read where the point went and what the odds are.',
+      'Move "φ, around from |+⟩ toward |+i⟩". Watch the point, and then the dots under the ball.',
+      'Move "θ, down from |0⟩". What happens to the dots?',
+    ],
+    see: [
+      'The large dot is the state. The arcs mark θ, down from the top, and φ, around from the front.',
+      'Under the ball are 100 fresh copies, each measured once: filled gave 0, open gave 1.',
+      'Drag the ball, or use "Turn", to look from another side.',
+    ],
+    learn: 'Where a state sits on the ball, and what that does to the odds.',
+    signs: [
+      'A [ket](/learn/dirac-notation/) is a way to write a state. |0⟩ is the top of the ball and |1⟩ the bottom.',
+      '|+⟩, |+i⟩, |−⟩ and |−i⟩ are four spots on the equator, a quarter turn apart: front, right, back and left.',
+      'θ, said "theta", is the angle down from the top. φ, said "phi", is the angle around, starting at the front. Except at the two poles, φ is the [relative phase](/learn/phase/).',
+      '|ψ⟩ is the name of the state you have set. Each number in it is an [amplitude](/learn/superposition/), and i is the square root of −1, as in [complex numbers](/learn/complex-numbers/). From Core on the lab writes it out.',
+      'Point (x, y, z) is the same spot as three numbers. z is its height: 1 at the top, 0 on the equator, −1 at the bottom.',
+    ],
+    model: 'Your browser draws each copy at random, with the chance the Born rule gives for an ideal qubit. Each copy keeps its own random draw, so moving θ flips some dots and does not draw them all again. A named state slides into place only so that you can follow it: the path is not a gate. The faint dots only draw the ball. Numbers are rounded.',
+    answer: 'Only θ changes the odds of 0 and 1. Turning φ moves the point around the ball while the odds and the dots stay as they are. The further down the point sits, the higher the chance of 1.',
+  }}>
   <Guess {...guess} />
-  <TrySteps steps={[
-    'Press "|+⟩" under "Named states". The point goes halfway down the sphere.',
-    'Move "φ, around from |+⟩ toward |+i⟩". The point goes around the sphere, but the dots below it stay the same.',
-    'Move "θ, down from |0⟩". What happens to the dots?',
-  ]} />
   <BlochSphere />
+</Lab>
+
+<Lab title="Find every state with these odds" model="Ideal probabilities"
+  goal={'You get the chance of 0. Find the places on the ball where the state can be.'}
+  start={'Press "Try this place" and read what it says below.'}
+  help={{
+    do: [
+      'Press "Try this place". If it misses, move "θ, down from |0⟩" the way the report says, and try again.',
+      'When one place fits, move "φ, around from |+⟩" and try to find two more.',
+      'Pick another clue, such as "100%", and search again.',
+    ],
+    see: [
+      'The large dot is the place you set. A ring mark is a place that fits the clue, a cross is one that does not.',
+      'Marks behind the ball are pale.',
+    ],
+    learn: 'How to work back from the odds to the state.',
+    signs: [
+      'These are [kets](/learn/dirac-notation/), a way to write states. |0⟩ is the top of the ball and |1⟩ the bottom. |+⟩ is at the front of the equator, |+i⟩ on the right, |−⟩ at the back and |−i⟩ on the left.',
+      'θ, said "theta", is the angle down from the top. φ, said "phi", is the angle around, starting at the front.',
+    ],
+    model: 'The clue is the exact chance of 0 for an ideal qubit, measured the usual way. The angles go in steps of 15 degrees, and every clue is met at one of these steps. The lab has only pure states, on the surface of the ball.',
+    answer: 'For 75%, 50% and 25%, a whole ring of places fits, all at one height. For 100% only the top fits, and for 0% only the bottom.',
+  }}>
+  <BlochClue />
 </Lab>

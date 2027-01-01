@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle class="copper" cx="30" cy="23" r="17"/><text x="30" y="27">key</text>
+<circle class="copper" cx="30" cy="67" r="17"/><text x="30" y="71">key</text>
+<path d="M48 26C70 30 75 45 98 45M48 64C70 60 75 45 98 45"/>
+<rect class="teal" x="100" y="29" width="52" height="32" rx="6"/><text x="126" y="49">token</text>
+</svg>

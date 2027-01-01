@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path class="teal" d="M92 70V22M87 30L92 22L97 30"/>
+<path class="copper" d="M92 70H44M52 65L44 70L52 75"/>
+<path d="M92 38A32 32 0 0 0 60 70M56 63L60 70L65 64"/>
+<circle class="fill" cx="92" cy="70" r="4"/>
+<text x="106" y="38">2i</text><text x="30" y="74">−2</text>
+</svg>

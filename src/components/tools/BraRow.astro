@@ -1,0 +1,152 @@
+---
+// Find the row that gives the length: the reader moves the two ket entries and picks how the row is made from them.
+import { room } from '../../lib/room.ts';
+import { LIMIT, START, report, reports } from '../../lib/learn/dirac-notation.ts';
+const grid = Array.from({ length: 2 * LIMIT + 1 }, (_, i) => i - LIMIT);
+const dots = grid.flatMap((x) => grid.map((y) => `M${x * 20} ${y * 20}h0`)).join('');
+---
+<qce-bra-row class="tool">
+  <div class="cols">
+    <div class="side">
+      <div class="entries">
+        {[1, 2].map((n) => <div class="entry">
+          <span class="label">Ket entry {n}: <b data-ket></b></span>
+          <svg class="plane" viewBox="-74 -74 148 148" role="slider" tabindex="0" aria-label={`Ket entry ${n}`} aria-valuemin={-LIMIT} aria-valuemax={LIMIT} aria-valuenow="0" data-plane>
+            <path class="axis" d="M-68 0H68M0 -68V68" />
+            <path class="dots" d={dots} />
+            <path class="arrow" data-arrow d="" />
+            <circle class="tip" data-tip r="6" />
+            <text x="66" y="-5">3</text>
+            <text x="6" y="-64">3i</text>
+          </svg>
+          <span class="label">Row entry: <b data-row></b></span>
+        </div>)}
+      </div>
+      <div class="rules" role="group" aria-label="How the row is made">
+        <button type="button" class="btn btn-sm btn-line" data-rule="same" aria-pressed="true">Row: same</button>
+        <button type="button" class="btn btn-sm btn-line" data-rule="mirrored" aria-pressed="false">Row: mirrored</button>
+      </div>
+    </div>
+    <svg class="total" viewBox="-110 -110 220 220" aria-hidden="true">
+      <path class="axis" d="M-105 0H105M0 -105V105" />
+      <text x="5" y="-98">i</text>
+      <circle class="target" data-goal r="8" cx="0" cy="0" />
+      <path class="first" data-first d="" />
+      <path class="second" data-second d="" />
+      <circle class="land" data-land r="4" />
+      <text data-goal-name class="middle">goal</text>
+    </svg>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(START, 'same', false)}</p>
+</qce-bra-row>
+
+<script>
+  import { LIMIT, START, lands, report, row, sum, type Rule } from '../../lib/learn/dirac-notation.ts';
+  import { lengthSquared, ztext, type ZVector } from '../../lib/sims/vectors.ts';
+
+  const head = (x0: number, y0: number, x1: number, y1: number, size: number) => {
+    if (x0 === x1 && y0 === y1) return '';
+    const t = Math.atan2(y1 - y0, x1 - x0);
+    return `M${x0} ${y0}L${x1} ${y1}` + [2.6, -2.6].map((s) => `M${x1} ${y1}l${(size * Math.cos(t + s)).toFixed(1)} ${(size * Math.sin(t + s)).toFixed(1)}`).join('');
+  };
+
+  class BraRow extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const words = $('.tool-readout'), planes = [...this.querySelectorAll<SVGSVGElement>('[data-plane]')];
+      const rules = [...this.querySelectorAll<HTMLButtonElement>('[data-rule]')];
+      const ket = START.map(([re, im]) => [Number(re), Number(im)]);
+      let rule: Rule = 'same', missed = false;
+      const v = (): ZVector => ket.map(([re, im]) => [BigInt(re), BigInt(im)] as const);
+
+      const draw = () => {
+        const now = v(), made = row(now, rule), { terms, total } = sum(now, rule), goal = Number(lengthSquared(now));
+        planes.forEach((plane, k) => {
+          const [re, im] = ket[k], name = ztext(now[k]);
+          plane.setAttribute('aria-valuenow', String(re));
+          plane.setAttribute('aria-valuetext', name);
+          plane.querySelector('[data-arrow]')!.setAttribute('d', head(0, 0, re * 20, -im * 20, 9));
+          plane.querySelector('[data-tip]')!.setAttribute('cx', String(re * 20));
+          plane.querySelector('[data-tip]')!.setAttribute('cy', String(-im * 20));
+          this.querySelectorAll('[data-ket]')[k].textContent = name;
+          this.querySelectorAll('[data-row]')[k].textContent = ztext(made[k]);
+        });
+        const [a, b] = terms.map(([re, im]) => [Number(re), Number(im)]), end = [Number(total[0]), Number(total[1])];
+        // Fit the goal and both arrows.
+        const scale = 92 / Math.max(5, goal, ...[a, end].flatMap((p) => p.map(Math.abs)));
+        const at = ([x, y]: number[]) => [+(x * scale).toFixed(2), +(-y * scale).toFixed(2)] as const;
+        $('[data-first]').setAttribute('d', head(0, 0, ...at(a), 9));
+        $('[data-second]').setAttribute('d', head(...at(a), ...at(end), 9));
+        const [gx] = at([goal, 0]), [lx, ly] = at(end);
+        $('[data-goal]').setAttribute('cx', String(gx));
+        $('[data-goal-name]').setAttribute('x', String(Math.min(gx, 92)));
+        $('[data-goal-name]').setAttribute('y', '22');
+        $('[data-land]').setAttribute('cx', String(lx));
+        $('[data-land]').setAttribute('cy', String(ly));
+        words.textContent = report(now, rule, missed);
+      };
+      /** A move or a new rule, by the reader. */
+      const act = () => {
+        const now = v();
+        if (rule === 'same' && !lands(now, rule)) missed = true;
+        draw();
+      };
+      const set = (k: number, re: number, im: number) => {
+        const clamp = (x: number) => Math.max(-LIMIT, Math.min(LIMIT, x));
+        if (clamp(re) === ket[k][0] && clamp(im) === ket[k][1]) return;
+        ket[k] = [clamp(re), clamp(im)];
+        act();
+      };
+      planes.forEach((plane, k) => {
+        const point = (e: PointerEvent) => {
+          const box = plane.getBoundingClientRect(), unit = box.width / 148;
+          set(k, Math.round((e.clientX - box.left - box.width / 2) / unit / 20), Math.round((box.top + box.height / 2 - e.clientY) / unit / 20));
+        };
+        plane.addEventListener('pointerdown', (e) => { plane.setPointerCapture(e.pointerId); point(e); });
+        plane.addEventListener('pointermove', (e) => { if (plane.hasPointerCapture(e.pointerId)) point(e); });
+        plane.addEventListener('keydown', (e) => {
+          const by = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowDown: [0, -1], ArrowUp: [0, 1] } as Record<string, number[]>)[e.key];
+          if (!by) return;
+          e.preventDefault();
+          set(k, ket[k][0] + by[0], ket[k][1] + by[1]);
+        });
+      });
+      rules.forEach((b) => b.addEventListener('click', () => {
+        rule = b.dataset.rule as Rule;
+        rules.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        act();
+      }));
+      draw();
+    }
+  }
+  if (!customElements.get('qce-bra-row')) customElements.define('qce-bra-row', BraRow);
+</script>
+
+<style>
+  .cols, .side { display: grid; gap: var(--s4); min-width: 0; align-content: start }
+  .entries { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s3) }
+  .entry { display: grid; gap: var(--s1); justify-items: center; align-content: start; min-width: 0; text-align: center }
+  .entry b { display: block; font: 600 var(--text-m) var(--mono); color: var(--ink) }
+  svg { width: 100%; height: auto; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r) }
+  .plane { max-width: 11rem; aspect-ratio: 1; touch-action: none; cursor: pointer }
+  .total { max-width: 19rem; justify-self: center }
+  path, .target { fill: none; stroke-linecap: round; stroke-linejoin: round }
+  .axis { stroke: var(--rule); stroke-width: 1 }
+  .dots { stroke: var(--ink-2); stroke-width: 2.5; opacity: .45 }
+  .arrow { stroke: var(--signal); stroke-width: 3 }
+  .tip, .land { fill: var(--signal) }
+  .first { stroke: var(--quantum); stroke-width: 3 }
+  .second { stroke: var(--quantum); stroke-width: 3; stroke-dasharray: 7 4 }
+  .target { stroke: var(--ink); stroke-width: 2 }
+  text { fill: var(--ink-2); font: 500 12px var(--mono) }
+  .end { text-anchor: end }
+  .middle { text-anchor: middle }
+  .rules { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s5) } .total { align-self: center; max-width: 22rem } }
+  @media (forced-colors: active) {
+    .axis, .dots, .first, .second, .target { stroke: CanvasText }
+    .arrow { stroke: Highlight }
+    .tip, .land { fill: Highlight }
+    text { fill: CanvasText }
+  }
+</style>

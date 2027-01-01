@@ -1,25 +1,57 @@
 ---
 description: "Try reversible AND with Toffoli and exchange two qubits using three controlled flips."
 answer: "The Toffoli gate flips a target qubit exactly when both controls are 1. With the target started at 0 it is a reversible AND. Three CNOT gates swap two qubits."
+hook: "You put two bits into a gate and get an answer. Can you work out what you put in?"
 myth:
-  claim: "Toffoli alone is universal for arbitrary quantum computation."
-  truth: "Toffoli implements reversible classical computation with initialized constant bits and workspace, but cannot create superpositions from basis states by itself. With the Hadamard gate added, it can simulate any quantum circuit to any chosen error."
+  claim: "With Toffoli gates alone you can build any quantum computation."
+  truth: "Toffoli gates can do any computation on ordinary bits in a way you can undo, if you give them extra bits set to 0 or 1 to work with. They cannot turn a 0 or a 1 into a superposition. Add the Hadamard gate, and the two together can simulate any quantum circuit as closely as you want."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Idea from '../../components/stop/Idea.astro';
+import NoWayBack from '../../drawings/no-way-back.svg';
+import KeysToken from '../../drawings/keys-token.svg';
+import SwapSteps from '../../drawings/swap-steps.svg';
 import GateLab from '../../components/tools/GateLab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import UndoAnd from '../../components/tools/UndoAnd.astro';
 import { lab, guess } from '../../lib/sims/toffoli.ts';
 
 <Depth level="kid">
 
-Imagine a machine with two keys and a token. It flips the token only if both keys are turned. The two keys are still there afterwards, and running the machine again flips the token back. Start the token at 0, and it ends at 1 only if both keys were on. That is the AND rule, done in a way you can undo, called reversible. This is the Toffoli gate: the keys are its two controls, and the token is its target.
+<Idea title="AND does not tell you what went in" art={NoWayBack}>
 
-There is another useful trick that you can undo. To swap two switches without a spare one, flip the second if the first is on, then flip the first if the second is on, then flip the second if the first is on. Try it with on, off: it becomes on, on, then off, on, and stays off, on. The two values have swapped. Each of the three steps is a CNOT gate, and together they make the SWAP gate.
+Take two light switches. AND says yes when both are on, and no in every other case. Say you get a no. Both switches were off, or only one of them was on. That makes three possible settings, and the answer no fits all three.
 
-In the lab, the three input bits are q0, q1 and q2. For Toffoli, q0 and q1 are the keys and q2 is the token. SWAP uses only q0 and q1. The lab writes each pattern as a [ket](/learn/dirac-notation/): |110⟩ means q0 and q1 are 1 and q2 is 0. The number of a pattern in the wave is called its [amplitude](/learn/superposition/). A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+</Idea>
 
-These pictures break because each switch is on or off, while qubits can be in one shared wave over all the settings. The real gates act on every part of that wave, and nobody reads the switches.
+<Idea title="The Toffoli gate keeps what you put in" art={KeysToken}>
+
+Picture a box with two keys and a token that shows 0 or 1. Turn both keys, and the box flips the token. With any other setting the token stays as it is.
+
+Start the token at 0. It ends at 1 only if both keys are turned, so the token now shows the AND. The keys are still there, and you can read what you put in. Run the box once more and the token goes back to 0.
+
+A step you can undo like this is called reversible. In the Toffoli gate the two keys are called controls, and the token is called the target.
+
+</Idea>
+
+<Idea title="Swap two switches in three steps" art={SwapSteps}>
+
+Say the first switch is on and the second is off. You want to swap them, and you have no third switch to help you.
+
+1. Flip the second if the first is on. Now both are on.
+2. Flip the first if the second is on. Now the first is off and the second is on.
+3. Flip the second if the first is on. The first is off, so nothing changes.
+
+They have swapped. Each step is a CNOT gate, and the three together make the SWAP gate. You can undo a swap too: swap again.
+
+</Idea>
+
+<Idea title="Qubits do more than switches">
+
+A switch is on or off. Qubits can be in one shared wave over all the settings at once. The gate then acts on every part of that wave, and nobody reads the switches while it works.
+
+</Idea>
 
 </Depth>
 
@@ -27,7 +59,7 @@ These pictures break because each switch is on or off, while qubits can be in on
 
 Toffoli (also called CCNOT) maps three bits (a, b, t) to (a, b, t XOR (a AND b)). XOR gives 1 when its two bits differ, so the target t flips exactly when a and b are both 1. Start the target at 0 and it ends as a AND b. For example 010 stays 010, because only one control is 1. The bits a and b are still there, so nothing is lost. An ordinary AND gate keeps only one bit, and from an output of 0 you cannot tell which of the three inputs it had. Toffoli works for any target, and a second Toffoli undoes the first.
 
-SWAP exchanges two qubits. Three [CNOTs](/learn/cnot/) make it: control a and target b, then control b and target a, then control a and target b. For example 10 becomes 11, then 01, and stays 01. In the lab the third wire is not used by SWAP and does not change.
+SWAP exchanges two qubits. Three [CNOTs](/learn/cnot/) make it: control a and target b, then control b and target a, then control a and target b. For example 10 becomes 11, then 01, and stays 01. In the lab "Run a Toffoli gate step by step" the third wire is not used by SWAP and does not change.
 
 On a superposition, each gate acts on every basis state in it and keeps the amplitudes. So SWAP works for any two states, also for an entangled pair. Neither gate measures its inputs. But if the controls of a Toffoli are in a superposition, writing their AND into the target can entangle the three qubits.
 
@@ -51,7 +83,49 @@ because $a\oplus(a\oplus b)=b$ and $(a\oplus b)\oplus b=a$. So $CX_{01}CX_{10}CX
 
 </Depth>
 
-<Lab title="Compute a reversible AND" intro="Choose the input bits. With target 0, one Toffoli writes the AND of the first two bits into the third, and a second Toffoli undoes it. Then watch three CNOTs swap the first two bits." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Change AND so you can undo it" model="Classical demo"
+  goal={'Give every input its own output, so you can always work out what you put in.'}
+  start={'Press "Keep a".'}
+  help={{
+    do: [
+      'Press "Keep a" and "Keep b" on and off. Which lines still end together?',
+      'When no two do, four dashed boxes appear: the inputs with t at 1.',
+      'Tap a dashed box and its line moves to another output. Go on until every output has one line.',
+    ],
+    see: [
+      'A line goes from each input to its output: the bits you keep and then one more bit.',
+      't is a spare bit. When it is 0, the last bit of the output is a AND b.',
+      '×3 means that three lines end at this output. Lines that only cross are fine.',
+    ],
+    wrong: 'Thick red lines end at the same output, so you cannot tell which input it came from.',
+    learn: 'What an AND has to keep so that you can undo it.',
+    answer: 'Keep both input bits. Let the last bit of the output be t, and flip it only when a and b are both 1. Now every input has its own output. This is the Toffoli gate.',
+  }}>
+  <UndoAnd />
+</Lab>
+
+<Lab title="Run a Toffoli gate step by step" model={["Exact simulation", "Sampled from ideal model"]}
+  goal={'Find out what each gate does to the three bits.'}
+  start={'Make a guess, then press "Next".'}
+  help={{
+    do: [
+      'Press "Next" to run one gate, and see which row below is at 100% now. "Back" takes you one step back.',
+      'Pick other "Input bits" and do it again. The lab goes back to step 1.',
+      'Set "Gate" to "SWAP via CNOTs" and go through the steps the same way.',
+    ],
+    see: [
+      'q0, q1 and q2 are the three bits, one line each. A dot is a control. A circle with a plus is the bit that can flip.',
+      'The shaded column is the gate you just ran. Each row below is one pattern of the three bits, q0 first, with its ideal chance.',
+      '"Run shots" acts as if you measured the bits at this step many times.',
+    ],
+    learn: 'What a Toffoli gate and a CNOT gate do to bits.',
+    signs: [
+      'For the Toffoli gate, q0 and q1 are the two keys and q2 is the token. SWAP uses only q0 and q1.',
+      'The lab writes a pattern as a [ket](/learn/dirac-notation/): |110⟩ means that q0 and q1 are 1 and q2 is 0.',
+      'Each pattern has a number, called its [amplitude](/learn/superposition/). A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.',
+    ],
+    answer: 'Start with q2 at 0. One Toffoli writes q0 AND q1 into q2, and a second Toffoli puts q2 back to 0. With "SWAP via CNOTs", three CNOT gates swap q0 and q1.',
+  }}>
   <Guess {...guess} />
   <GateLab id="toffoli" lab={lab} />
 </Lab>

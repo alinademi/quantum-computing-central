@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle class="copper fill" cx="20" cy="22" r="6"/><text x="20" y="43">front</text>
+<circle class="teal fill" cx="20" cy="63" r="6"/><text x="20" y="84">back</text>
+<path class="quiet" d="M32 22H62M98 22H128M32 63H62M98 63H128M122 17L129 22L122 27M122 58L129 63L122 68"/>
+<rect x="64" y="10" width="32" height="24" rx="4"/><rect x="64" y="51" width="32" height="24" rx="4"/>
+<text x="80" y="26">gate</text><text x="80" y="67">gate</text>
+<text x="144" y="26">0</text><text x="144" y="67">1</text>
+</svg>

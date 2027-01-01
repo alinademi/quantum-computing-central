@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle class="copper fill" cx="34" cy="29" r="4"/><circle class="copper fill" cx="34" cy="61" r="4"/>
+<path class="teal" d="M40.9 15.4A15 15 0 0 1 40.9 42.6M40.9 47.4A15 15 0 0 1 40.9 74.6"/>
+<path class="teal" d="M58 6.6A33 33 0 0 1 58 51.4M58 38.6A33 33 0 0 1 58 83.4"/>
+<path class="teal" d="M80.6 5A52 52 0 0 1 80.6 53M80.6 37A52 52 0 0 1 80.6 85"/>
+</svg>

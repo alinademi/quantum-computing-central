@@ -1,0 +1,83 @@
+---
+// Add Z gates to stop reading 1: the reader puts Z gates in three gaps; the chip below does the same job by turning later pulses.
+import { room } from '../../lib/room.ts';
+import { START, reports } from '../../lib/learn/phase-gates.ts';
+const GAPS = ['Before the first pulse', 'Between the two pulses', 'Just before Read'];
+---
+<qce-virtual-z class="tool">
+  <div class="circuit">
+    <div class="head"><span class="label">Your circuit: tap a gap</span><span>Read 1: <output data-felt>100%</output></span></div>
+    <div class="wire">
+      {GAPS.map((name, i) => <Fragment>
+        <button type="button" class="gap" data-gap={i}><span class="visually-hidden">{name}: </span><b>+</b><small>gap</small></button>
+        {i < 2 && <span class="pulse"><b>X</b><small>90°</small></span>}
+      </Fragment>)}
+    </div>
+    <div class="head"><span class="label">On the chip: no Z pulse</span><span>Read 1: <output data-chip>100%</output></span></div>
+    <div class="wire">
+      {[0, 1].map((i) => <span class="pulse dial">
+        <svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18" /><g data-needle><path d="M0 0H14M8 -5L14 0L8 5" /></g><circle class="hub" r="2.5" /></svg>
+        <small><span class="visually-hidden">Pulse {i + 1}, </span>axis <span data-axis>0°</span></small>
+      </span>)}
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{START}</p>
+</qce-virtual-z>
+
+<script>
+  import { axes, chip, felt, next, report, NAMES, type Gaps } from '../../lib/learn/phase-gates.ts';
+  import { pct } from '../../lib/draw.ts';
+
+  class VirtualZ extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const gaps = [...this.querySelectorAll<HTMLButtonElement>('[data-gap]')];
+      const needles = [...this.querySelectorAll<SVGGElement>('[data-needle]')], names = [...this.querySelectorAll<HTMLElement>('[data-axis]')];
+      const z: Gaps = [0, 0, 0], tried = [false, false, false];
+      gaps.forEach((b, i) => b.addEventListener('click', () => {
+        z[i] = next(z[i]);
+        if (z[i]) tried[i] = true;
+        b.querySelector('b')!.textContent = NAMES[z[i]] ?? '+';
+        b.querySelector('small')!.textContent = z[i] ? `${z[i]}°` : 'gap';
+        b.classList.toggle('full', !!z[i]);
+        axes(z).forEach((a, k) => {
+          // The angle counts against the clock, the screen turns with it.
+          needles[k].style.transform = `rotate(${-a}deg)`;
+          names[k].textContent = `${a}°`.replace('-', '−');
+        });
+        $('[data-felt]').textContent = pct(felt(z));
+        $('[data-chip]').textContent = pct(chip(z));
+        $('.tool-readout').textContent = report(z, tried);
+      }));
+    }
+  }
+  if (!customElements.get('qce-virtual-z')) customElements.define('qce-virtual-z', VirtualZ);
+</script>
+
+<style>
+  .circuit { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); width: 100%; max-width: 30rem; justify-self: center }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--s3) }
+  .head output { display: inline-block; min-width: 4ch; text-align: right }
+  .wire { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s2); align-items: center; padding-block: var(--s2); margin-bottom: var(--s3) }
+  .wire::before { content: ''; position: absolute; inset-inline: 0; top: 50%; border-top: 1.5px solid var(--rule) }
+  .gap, .pulse { position: relative; display: grid; align-content: center; justify-items: center; min-width: 0; min-height: 4rem; border-radius: var(--r); background: var(--paper); line-height: 1.2 }
+  .gap { padding: 0; border: 1.5px dashed var(--ink-2); color: var(--ink); font: inherit; cursor: pointer }
+  .gap:hover { border-color: var(--ink); border-style: solid }
+  .gap.full { border: 2px solid var(--quantum) }
+  .pulse { border: 1.5px solid var(--ink) }
+  b { font: 600 var(--text-m) var(--mono) }
+  small { font: 500 var(--text-xs) var(--mono); color: var(--ink-2); white-space: nowrap }
+  .dial { grid-row: 1; padding-block: var(--s1); border-color: var(--signal) }
+  .dial:first-child { grid-column: 2 }
+  .dial:last-child { grid-column: 4 }
+  .dial svg { width: 100%; max-width: 3rem; height: auto }
+  .dial small { white-space: normal; text-align: center }
+  svg circle { fill: none; stroke: var(--rule); stroke-width: 1.5 }
+  svg path { fill: none; stroke: var(--signal); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round }
+  svg .hub { fill: var(--ink); stroke: none }
+  @media (prefers-reduced-motion: no-preference) { [data-needle] { transition: transform .4s } }
+  @media (forced-colors: active) {
+    svg circle, svg path, .wire::before { stroke: CanvasText }
+    svg .hub { fill: CanvasText }
+  }
+</style>

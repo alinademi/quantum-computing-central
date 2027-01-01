@@ -11,7 +11,7 @@ test('circuit identities agree on all basis columns',()=>{
 });
 test('Z vs I agrees only on selected input, not as matrices',()=>{const [a,b]=circuits('Z vs I');state(g.runOps(g.product('0','0'),a),g.runOps(g.product('0','0'),b));close(g.matrixGap(g.fullMatrix(2,a),g.fullMatrix(2,b)),2);});
 
-test('the comparison exposes both complete operator matrices',()=>{const s=last('circuit-identities',{identity:'Z vs I'});const left=s.rows!.filter(r=>r.label.startsWith('Left Matrix row ')),right=s.rows!.filter(r=>r.label.startsWith('Right Matrix row '));assert.deepEqual(left.map(r=>r.value),g.matrixRows(q.kron(q.Z,q.I)).map(r=>r.value));assert.deepEqual(right.map(r=>r.value),g.matrixRows(g.eye(4)).map(r=>r.value));});
+test('the comparison exposes both complete operator matrices',()=>{const s=last('circuit-identities',{identity:'Z vs I'});const left=s.rows!.filter(r=>r.label.startsWith('Left matrix row ')),right=s.rows!.filter(r=>r.label.startsWith('Right matrix row '));assert.deepEqual(left.map(r=>r.value),g.matrixRows(q.kron(q.Z,q.I)).map(r=>r.value));assert.deepEqual(right.map(r=>r.value),g.matrixRows(g.eye(4)).map(r=>r.value));});
 
 test('one selected input agrees but another exposes the counterexample',()=>{const rows=(a:string)=>last('circuit-identities',{identity:'Z vs I',a,b:'0'}).rows!;for(const [a,overlap] of [['0',1],['+',0]] as const){close(Number(rows(a).find(r=>r.label==='Selected input: fidelity |⟨ψ|φ⟩|²')!.value),overlap);close(Number(rows(a).find(r=>r.label==='Counterexample difference')!.value),2);}});
 
@@ -28,7 +28,7 @@ test('complex phase counterexample, literal matrix serialization, and Guess',()=
  state(g.runOps(s,a),[q.c(Math.SQRT1_2),q.c(0),q.c(0,-Math.SQRT1_2),q.c(0)]);
  state(g.runOps(s,b),[q.c(Math.SQRT1_2),q.c(0),q.c(0,Math.SQRT1_2),q.c(0)]);
  const rows=last('circuit-identities',{identity:'Z vs I'}).rows!;
- assert.deepEqual(rows.filter(r=>r.label.startsWith('Left Matrix row ')).map(r=>r.value),['1  0  0  0','0  1  0  0','0  0  -1  0','0  0  0  -1']);
+ assert.deepEqual(rows.filter(r=>r.label.startsWith('Left matrix row ')).map(r=>r.value),['1  0  0  0','0  1  0  0','0  0  -1  0','0  0  0  -1']);
  // H(1, -i)/√2 = (1-i, 1+i)/2 and H(1, i)/√2 = (1+i, 1-i)/2: each outcome has weight 1/2. Overlap (1 + i·i)/2 = 0.
  const at=(a:string)=>{const r=last('circuit-identities',{identity:'Z vs I',a,b:'0'}).rows!;return ['Left P(q0=1) after H','Right P(q0=1) after H','Selected input: fidelity |⟨ψ|φ⟩|²'].map(k=>r.find(x=>x.label===k)!.value);};
  assert.deepEqual(at('+i'),['0.5','0.5','0']);
@@ -49,7 +49,7 @@ test('every control label, step title, note and comparison row of the lab, again
  }
 });
 test('Guess words',()=>{
- assert.equal(guess.question,'Z vs I starts with q0 in |+i⟩ = (|0⟩ + i|1⟩)/√2. Put H on q0 after each side. What are the left and right probabilities of 1 on q0?');
+ assert.equal(guess.question,'In Z vs I, q0 starts in +i. Put H on q0 after each side. What are the left and right probabilities of 1 on q0?');
  assert.deepEqual(guess.choices,['1 and 0','0.5 and 0.5','0 and 1']);
  assert.equal(guess.why,'Set Identity to Z vs I and q0 to +i, then go to the last step, Compare all inputs. Both probabilities are 0.5, yet the fidelity is 0: the two states are completely different. One test with equal odds does not make two circuits equal.');
 });

@@ -1,0 +1,75 @@
+---
+// Three bits and three qubits over the same eight patterns: what you do, what there is, what you get.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { N, PATTERNS, report, reports } from '../../lib/learn/multi-qubit.ts';
+const id = stableId('tm-', Astro.url.pathname);
+const three = Array.from({ length: N }, (_, n) => n);
+---
+<qce-two-machines class="tool">
+  <div class="cols">
+    <div class="machine" role="group" aria-labelledby={`${id}-b`}>
+      <span class="label" id={`${id}-b`}>Three bits</span>
+      <div class="keys">{three.map((n) => <button type="button" data-bit={n} aria-label={`Bit ${n}: 0`}>0</button>)}</div>
+      <div class="wall" aria-hidden="true">{PATTERNS.map((p, i) => <div class="tile" data-b={i}><span class="box"><i></i></span>{p}</div>)}</div>
+    </div>
+    <div class="machine" role="group" aria-labelledby={`${id}-q`}>
+      <span class="label" id={`${id}-q`}>Three qubits</span>
+      <div class="keys">{three.map((n) => <button type="button" data-qubit={n} aria-label={`Qubit ${n}: |0⟩`}>|0⟩</button>)}</div>
+      <div class="wall" aria-hidden="true">{PATTERNS.map((p, i) => <div class="tile" data-q={i}><span class="box"><i></i></span>{p}</div>)}</div>
+    </div>
+  </div>
+  <button type="button" class="btn">Read the qubits</button>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(1, 0, null)}</p>
+</qce-two-machines>
+
+<script>
+  import { N, PATTERNS, amplitudes, read, report, type Reading } from '../../lib/learn/multi-qubit.ts';
+
+  class TwoMachines extends HTMLElement {
+    connectedCallback() {
+      const all = <T extends HTMLElement>(s: string) => [...this.querySelectorAll<T>(s)], keys = { bit: all('[data-bit]'), qubit: all('[data-qubit]') };
+      const bits = Array<number>(N).fill(0), seen = new Set(['000']);
+      let gates = Array<boolean>(N).fill(false), reading: Reading = null;
+      const name = (b: HTMLElement, who: string, state: string) => { b.textContent = state; b.setAttribute('aria-label', `${who}: ${state}`); };
+      const draw = () => {
+        const now = bits.join('');
+        keys.bit.forEach((b, n) => name(b, `Bit ${n}`, String(bits[n])));
+        keys.qubit.forEach((b, n) => name(b, `Qubit ${n}`, reading ? `|${reading.got[n]}⟩` : gates[n] ? '|+⟩' : '|0⟩'));
+        all('[data-b]').forEach((tile, i) => { tile.dataset.is = PATTERNS[i] === now ? 'now' : seen.has(PATTERNS[i]) ? 'seen' : ''; });
+        const amps = reading ? PATTERNS.map((p) => (p === reading!.got ? 1 : 0)) : amplitudes(gates);
+        all('[data-q] i').forEach((box, i) => { box.style.width = box.style.height = `${+(amps[i] * 100).toFixed(1)}%`; });
+        this.querySelector('.tool-readout')!.textContent = report(seen.size, gates.filter(Boolean).length, reading);
+      };
+      keys.bit.forEach((b, n) => b.addEventListener('click', () => { bits[n] ^= 1; seen.add(bits.join('')); draw(); }));
+      keys.qubit.forEach((b, n) => b.addEventListener('click', () => {
+        if (reading) { gates = Array(N).fill(false); reading = null; }
+        gates[n] = !gates[n]; draw();
+      }));
+      this.querySelector('.btn')!.addEventListener('click', () => {
+        // A second reading gives the same pattern again.
+        if (!reading) reading = { got: read(gates, Math.random), gates: gates.filter(Boolean).length };
+        draw();
+      });
+      draw();
+    }
+  }
+  if (!customElements.get('qce-two-machines')) customElements.define('qce-two-machines', TwoMachines);
+</script>
+
+<style>
+  .cols, .machine { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-content: start }
+  .machine { gap: var(--s2) }
+  .keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2) }
+  .keys button { min-height: 2.75rem; padding: 0; border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1.125rem/1 var(--mono); cursor: pointer }
+  .keys button:hover { border-color: var(--ink) }
+  .wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2) }
+  .tile { display: grid; justify-items: center; gap: 2px; min-width: 0; font: 500 .875rem var(--mono); color: var(--ink-2) }
+  .box { display: grid; place-items: center; width: 100%; aspect-ratio: 1; padding: 3px; border: 1px solid var(--rule); border-radius: var(--r) }
+  i { display: block; width: 0; height: 0; border-radius: 2px; background: var(--quantum) }
+  [data-is="now"] i { width: 100%; height: 100%; background: var(--signal) }
+  [data-is="seen"] i { width: 10px; height: 10px; border-radius: 50%; background: var(--signal) }
+  .btn { justify-self: start }
+  @media (forced-colors: active) { i { background: CanvasText !important } }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s6) } }
+</style>

@@ -1,0 +1,107 @@
+---
+// A team with no talking and no entanglement plays the CHSH game. Alice may stay silent; the reader decides how often,
+// sees 40 rounds as they come out on average, and whether silent rounds are counted.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { percent } from '../../lib/sims/bell-test.ts';
+import { QUANTUM, ROUNDS, STEP, report, reports, rounds, score } from '../../lib/learn/bell-test-own.ts';
+const id = stableId('bx-', Astro.url.pathname);
+const start = rounds(0);
+const W = 320, mark = QUANTUM * W, card = 0.75 * W;
+---
+<qce-bell-cheat class="tool">
+  <div class="cols">
+    <div class="side">
+      <svg class="meter" viewBox="0 0 320 84" role="img" aria-label={`Your score ${percent(0.75)}. The quantum pair: ${percent(QUANTUM)}.`}>
+        <text class="end" x={mark} y="14">quantum {percent(QUANTUM)}</text>
+        <rect class="track" x="0" y="26" width={W} height="28" />
+        <rect class="fill" data-fill x="0" y="26" width={score(0, false) * W} height="28" />
+        <path class="q" d={`M${mark} 20V60`} />
+        <path class="c" d={`M${card} 20V60`} />
+        <text class="end" x={card} y="78">no trick 75%</text>
+      </svg>
+      <div class="grid" role="img" aria-label={`Of ${ROUNDS} rounds: ${start.won} won, ${start.lost} lost, ${start.silent} thrown out`}>
+        {Array.from({ length: ROUNDS }, (_, i) => <i data-k={i < start.won ? 'won' : 'lost'}></i>)}
+      </div>
+      <p class="tally" aria-hidden="true">
+        <span><i data-k="won"></i>won <b data-n="won">{start.won}</b></span>
+        <span><i data-k="lost"></i>lost <b data-n="lost">{start.lost}</b></span>
+        <span><i data-k="silent"></i>thrown out <b data-n="silent">{start.silent}</b></span>
+      </p>
+    </div>
+    <div class="side">
+      <div class="slider">
+        <div class="row"><label for={`${id}-q`}>Rounds with the trick</label><output for={`${id}-q`}>0%</output></div>
+        <input id={`${id}-q`} type="range" min="0" max="100" step={STEP} value="0" aria-valuetext="0 percent" />
+      </div>
+      <label class="check"><input type="checkbox" /> Count every round</label>
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(0, false)}</p>
+</qce-bell-cheat>
+
+<script>
+  import { percent } from '../../lib/sims/bell-test.ts';
+  import { QUANTUM, ROUNDS, report, rounds, score } from '../../lib/learn/bell-test-own.ts';
+
+  class BellCheat extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const slider = $<HTMLInputElement>('input[type="range"]'), all = $<HTMLInputElement>('input[type="checkbox"]');
+      const out = $('output'), words = $('.tool-readout'), meter = $('.meter'), grid = $('.grid'), fill = $('[data-fill]');
+      const squares = [...grid.querySelectorAll<HTMLElement>('i')];
+      const show = () => {
+        const q = +slider.value, r = rounds(q), s = score(q, all.checked);
+        // A silent round counted as lost is a lost square.
+        const shown = all.checked ? { won: r.won, lost: r.lost + r.silent, silent: 0 } : r;
+        squares.forEach((el, i) => { el.dataset.k = i < shown.won ? 'won' : i < shown.won + shown.lost ? 'lost' : 'silent'; });
+        for (const k of ['won', 'lost', 'silent'] as const) $(`[data-n="${k}"]`).textContent = String(shown[k]);
+        grid.setAttribute('aria-label', `Of ${ROUNDS} rounds: ${shown.won} won, ${shown.lost} lost, ${shown.silent} thrown out`);
+        fill.setAttribute('width', String(s * 320));
+        meter.setAttribute('aria-label', `Your score ${percent(s)}. The quantum pair: ${percent(QUANTUM)}.`);
+        out.textContent = `${q}%`;
+        slider.setAttribute('aria-valuetext', `${q} percent`);
+        words.textContent = report(q, all.checked);
+      };
+      slider.addEventListener('input', show);
+      all.addEventListener('change', show);
+    }
+  }
+  if (!customElements.get('qce-bell-cheat')) customElements.define('qce-bell-cheat', BellCheat);
+</script>
+
+<style>
+  .cols, .side, .slider { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-width: 0; align-content: start }
+  .slider { gap: var(--s1) }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s2) }
+  output { min-width: 4ch; text-align: right }
+  .meter { width: 100%; max-width: 26rem; justify-self: center; overflow: visible }
+  .meter text { fill: var(--ink); font: 500 14px var(--sans) }
+  .end { text-anchor: end }
+  .track { fill: var(--plate); stroke: var(--rule) }
+  .fill { fill: var(--signal) }
+  .meter path { fill: none; stroke-width: 2.5 }
+  .q { stroke: var(--quantum) }
+  .c { stroke: var(--ink); stroke-dasharray: 3 3 }
+  .grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; width: 100%; max-width: 26rem; justify-self: center }
+  i { display: block; aspect-ratio: 1; border: 1.5px solid var(--ink-2); border-radius: 3px; background: var(--paper) }
+  i[data-k="won"] { background: var(--signal); border-color: var(--signal) }
+  /* lost: a cross; thrown out: a dashed square with one stroke through it */
+  i[data-k="lost"] { background: linear-gradient(45deg, transparent 45%, var(--ink) 45% 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, var(--ink) 45% 55%, transparent 55%), var(--paper) }
+  i[data-k="silent"] { border-style: dashed; background: linear-gradient(45deg, transparent 45%, var(--ink-2) 45% 55%, transparent 55%), var(--plate) }
+  .tally { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s1) var(--s3); margin: 0; font-size: var(--text-s) }
+  .tally span { display: inline-flex; align-items: center; gap: var(--s1) }
+  .tally i { width: 1rem }
+  .tally b { display: inline-block; min-width: 2ch; font-family: var(--mono) }
+  .check { display: flex; align-items: center; gap: var(--s2); min-height: 2.75rem; cursor: pointer }
+  .check input { flex: none; width: 1.5rem; height: 1.5rem; accent-color: var(--signal) }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s5) } }
+  @media (forced-colors: active) {
+    .track, .meter path { stroke: CanvasText }
+    .fill, .meter text { fill: CanvasText }
+    i { forced-color-adjust: none; border-color: CanvasText }
+    i[data-k="won"] { background: CanvasText; border-color: CanvasText }
+    i[data-k="lost"] { background: linear-gradient(45deg, transparent 45%, CanvasText 45% 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, CanvasText 45% 55%, transparent 55%), Canvas }
+    i[data-k="silent"] { background: linear-gradient(45deg, transparent 45%, CanvasText 45% 55%, transparent 55%), Canvas }
+  }
+</style>

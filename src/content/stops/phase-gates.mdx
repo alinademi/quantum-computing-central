@@ -1,21 +1,52 @@
 ---
 description: "Change the phase of an amplitude without changing the 0/1 odds, then use H to see when the difference changes measurement odds."
-answer: "A phase gate multiplies the amplitude for |1⟩ by a phase factor, changing relative phase when both amplitudes are present without changing Z-basis odds."
+answer: "A phase gate shifts the phase of the amplitude for 1 and leaves its size alone. So the chances of 0 and 1 stay the same, while the way the two amplitudes line up changes. A later gate such as H can show the difference."
+hook: "A gate changes a qubit, yet the chances of 0 and 1 stay just the same. Did anything happen?"
 myth:
-  claim: "A phase gate does nothing because the measurement odds stay the same."
-  truth: "Relative phase can change the probabilities after a later gate such as H."
+  claim: "A phase gate does nothing, because the chances stay the same."
+  truth: "Take the qubit called plus. Send it through a Hadamard gate and you read 0 every time. Put a Z gate before the Hadamard gate and you read 1 every time. Z changed something that only the later gate could show."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import VirtualZ from '../../components/tools/VirtualZ.astro';
+import Idea from '../../components/stop/Idea.astro';
+import LateWave from '../../drawings/late-wave.svg';
+import TurnSizes from '../../drawings/turn-sizes.svg';
 import { lab, guess } from '../../lib/sims/phase-gates.ts';
 
 <Depth level="kid">
 
-Picture two waves that have the same heights. One hits the shore a little later than the other. Each wave is just as strong as before. If you measure only each wave’s peak height, you cannot tell that one is delayed. Bring the two together and the timing changes how much they reinforce or cancel.
+<Idea title="One wave arrives a little late" art={LateWave}>
 
-A quantum phase operation does something similar to the two [amplitudes](/learn/superposition/) of an ideal qubit, the numbers that set its odds. When both amplitudes are present, it can change how the two numbers line up without changing the odds of reading 0 or 1. A change in how they line up is a [relative phase](/learn/phase/). Turning both together is a global phase. Choose Z (half turn), S (quarter turn), T (eighth turn) or P (an angle from the menu), then use the [Hadamard gate](/learn/hadamard/), H, to combine the amplitudes. Some phase changes change the new odds, but not all of them. The lab calls the qubit q0, and a matrix row is one row of the table of numbers that describes a gate. In the lab, the starts +, −, +i and −i have two amplitudes of the same size that line up in four different ways. These starts are written as [kets](/learn/dirac-notation/), such as |+⟩. The starts 0 and 1 have only one amplitude, so there is nothing to line up. The picture breaks because the amplitudes are complex numbers, not separate physical waves.
+Two waves have the same height, and one reaches the shore a little later. Look at one wave alone, and its height tells you nothing about the delay. Let the two meet, and the delay decides how much they add up or cancel.
+
+</Idea>
+
+<Idea title="A phase gate shifts one of two numbers">
+
+A qubit has two numbers, its [amplitudes](/learn/superposition/), one for 0 and one for 1. A phase gate shifts the number for 1, a bit like the late wave. Its size stays the same, so the chances of reading 0 or 1 stay the same.
+
+</Idea>
+
+<Idea title="Z, S and T shift by different amounts" art={TurnSizes}>
+
+Think of the shift as a turn. Z turns it half way round, S a quarter and T an eighth. A fourth gate, P, turns it by an angle that you pick.
+
+</Idea>
+
+<Idea title="Only the difference between the two matters">
+
+The way the two numbers line up is called the [relative phase](/learn/phase/). Shift both together and nothing you can measure changes: that is a global phase. When a qubit holds only a 0 or only a 1, there is nothing to line up.
+
+</Idea>
+
+<Idea title="Let the two meet to see the shift">
+
+The [Hadamard gate](/learn/hadamard/), H, brings the two numbers together. After H, many shifts change the chances of 0 and 1, but some do not. There are no real waves inside the qubit. The two numbers are amplitudes, and they are complex numbers.
+
+</Idea>
 
 </Depth>
 
@@ -23,7 +54,7 @@ A quantum phase operation does something similar to the two [amplitudes](/learn/
 
 Z, S and T multiply the 1 amplitude by phase factors for 180°, 90° and 45°. The more general P(φ) applies any chosen angle φ. If both amplitudes are nonzero, this adds that angle to their [relative phase](/learn/phase/). These gates do not change either amplitude's size, so the 0/1 measurement odds stay the same.
 
-Start in |+⟩, with equal amplitudes for 0 and 1. After Z the state is |−⟩, with the same 0/1 odds. Apply a [Hadamard gate](/learn/hadamard/), H, then measure: the original gives 0, whereas the phase-changed state gives 1. For |+⟩, the lab angles other than 0°, 180° and 360° give intermediate odds. H cannot reveal every relative phase change. Take |+i⟩ = (|0⟩ + i|1⟩)/√2 and |−i⟩ = (|0⟩ − i|1⟩)/√2. Z swaps them, yet H alone gives 50/50 for both. The gate S† undoes S: it multiplies the 1 amplitude by −i, a turn of −90°. S†, then H, then a measurement tells them apart: |+i⟩ gives 0 and |−i⟩ gives 1. A basis input has no relative phase to change.
+Start in |+⟩, with equal amplitudes for 0 and 1. After Z the state is |−⟩, with the same 0/1 odds. Apply a [Hadamard gate](/learn/hadamard/), H, then measure: the original gives 0, whereas the phase-changed state gives 1. For |+⟩, the angles in the lab "See a phase change with H" other than 0°, 180° and 360° give intermediate odds. H cannot reveal every relative phase change. Take |+i⟩ = (|0⟩ + i|1⟩)/√2 and |−i⟩ = (|0⟩ − i|1⟩)/√2. Z swaps them, yet H alone gives 50/50 for both. The gate S† undoes S: it multiplies the 1 amplitude by −i, a turn of −90°. S†, then H, then a measurement tells them apart: |+i⟩ gives 0 and |−i⟩ gives 1. A basis input has no relative phase to change.
 
 </Depth>
 
@@ -33,7 +64,50 @@ For real $\phi$ in radians, the phase gate is $P(\phi)=\operatorname{diag}(1,e^{
 
 </Depth>
 
-<Lab title="Reveal a hidden phase" intro="Apply a phase gate, then H. Compare the probability of 1 with H alone." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Add Z gates to stop reading 1" model="Exact simulation"
+  goal={'Some chips never send a Z gate to the qubit. Put turns about z in the gaps until you never read 1.'}
+  start={'Tap the gap "Before the first pulse".'}
+  help={{
+    do: [
+      'Tap a gap to put in T. Tap it again for S, then Z, then nothing.',
+      'Try each gap, and more than one, until "Read 1" shows 0%.',
+    ],
+    see: [
+      'The top row is your circuit. The bottom row is what the chip really sends.',
+      'The arrow in a dial is the axis that the pulse turns about.',
+    ],
+    learn: 'How a chip can do a Z gate without sending anything to the qubit.',
+    signs: [
+      'A pulse is a short signal to the qubit. X 90° gives it a quarter turn about x.',
+      'T turns the phase by 45°, S by 90° and Z by 180°. These are turns about the z axis of the [Bloch sphere](/learn/bloch/).',
+    ],
+    model: 'This is how some chips with two-level qubits and pulses work, not all machines. The chances are worked out exactly.',
+    answer: 'Only the gap between the two pulses counts: with Z there, you never read 1. The chip sends no Z pulse. It turns the axis of the later pulses instead. A Z before the first pulse or just before reading changes nothing you can read.',
+  }}>
+  <VirtualZ />
+</Lab>
+
+<Lab title="See a phase change with H" model={["Exact simulation", "Sampled from ideal model"]}
+  goal={'Find out when a phase gate changes the chance of 1 after H.'}
+  start={'Make a guess, then press "Next".'}
+  help={{
+    do: [
+      'Press "Next" twice: first the phase gate runs, then H.',
+      'Pick another "Phase gate" or "Start state" and do it again.',
+      'Set "Phase gate" to "P" and choose an "Angle for P (degrees)".',
+    ],
+    see: [
+      'The line q0 is the qubit. The shaded column is the gate you just ran.',
+      'At the last step, two rows compare the chance of 1 without and with the phase gate.',
+    ],
+    learn: 'When a change of phase shows up in the counts.',
+    signs: [
+      'A [ket](/learn/dirac-notation/) such as |+⟩ names a start state. +, −, +i and −i have two amplitudes of the same size that line up in four ways. 0 and 1 have only one.',
+      'Z, S, T and P are phase gates and H is the Hadamard gate. S† is the gate that undoes S.',
+      'q0 is the name of the qubit. An [amplitude](/learn/superposition/) is the number a state has for 0 or for 1. A matrix row is one row of the table of numbers of a gate.',
+    ],
+    answer: 'From + and −, every shift but a full or zero turn changes the chance of 1 after H. From +i and −i, H misses some shifts, such as Z. From 0 and 1 no shift shows at all.',
+  }}>
   <Guess {...guess} />
   <GateLab id="phase-gates" lab={lab} />
 </Lab>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path d="M30 76H130"/>
+<circle class="copper fill" cx="46" cy="66" r="5"/><circle class="copper fill" cx="58" cy="66" r="5"/><circle class="copper fill" cx="46" cy="54" r="5"/><circle class="copper fill" cx="58" cy="54" r="5"/><circle class="copper fill" cx="46" cy="42" r="5"/><circle class="copper fill" cx="58" cy="42" r="5"/><circle class="copper fill" cx="46" cy="30" r="5"/><circle class="teal fill" cx="104" cy="66" r="5"/><circle class="teal fill" cx="116" cy="66" r="5"/><circle class="teal fill" cx="104" cy="54" r="5"/><circle class="teal fill" cx="116" cy="54" r="5"/><circle class="teal fill" cx="104" cy="42" r="5"/>
+<text x="52" y="88">red</text><text x="110" y="88">blue</text>
+</svg>

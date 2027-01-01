@@ -1,0 +1,65 @@
+---
+// One covered coin and three people who know different things: each has a right pair of chances. Many rounds test each pair.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { PEOPLE, ROUNDS, SLIDER, START, pair, report, reports } from '../../lib/learn/probabilistic-bits.ts';
+const id = stableId('tp-', Astro.url.pathname);
+---
+<qce-three-people class="tool">
+  <svg class="coin" viewBox="0 0 220 84" aria-hidden="true">
+    <ellipse class="table" cx="110" cy="66" rx="100" ry="12" /><ellipse class="disc" cx="110" cy="62" rx="34" ry="10" />
+    <path class="cover" d="M62 64Q66 18 110 18T158 64Q110 78 62 64Z" /><text x="110" y="54">?</text>
+  </svg>
+  <div class="people">
+    {PEOPLE.map((p, i) => (
+      <div class="one">
+        <label for={`${id}-${i}`}>{p.name} {p.knows}</label>
+        <input id={`${id}-${i}`} name={`p${i}`} type="range" {...SLIDER} value={START[i]} aria-label={`${p.name}: chance of 1`} aria-valuetext={`${START[i]}%`} />
+        <output for={`${id}-${i}`}><span data-pct>{START[i]}%</span><span class="from-core"> · <span data-pair>{pair(START[i])}</span></span></output>
+        <div class="bar" aria-hidden="true"><i data-fill></i><i data-claim style={`left:${START[i]}%`}></i></div>
+        <span class="share">In the rounds: <span data-share>not played yet</span></span>
+      </div>
+    ))}
+  </div>
+  <button type="button" class="btn">Play {ROUNDS} rounds</button>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(START, false)}</p>
+</qce-three-people>
+
+<script>
+  import { pair, play, report } from '../../lib/learn/probabilistic-bits.ts';
+
+  class ThreePeople extends HTMLElement {
+    connectedCallback() {
+      const all = <T extends HTMLElement>(s: string) => [...this.querySelectorAll<T>(s)], sliders = all<HTMLInputElement>('input');
+      let shares: number[] | null = null;
+      const draw = () => {
+        const set = sliders.map((s) => +s.value);
+        sliders.forEach((s, i) => { s.setAttribute('aria-valuetext', `${set[i]}%`); all('[data-pct]')[i].textContent = `${set[i]}%`; all('[data-pair]')[i].textContent = pair(set[i]); all('[data-claim]')[i].style.left = `${set[i]}%`; });
+        shares?.forEach((x, i) => { all('[data-fill]')[i].style.width = `${x * 100}%`; all('[data-share]')[i].textContent = `${Math.round(x * 100)}%`; });
+        this.querySelector('.tool-readout')!.textContent = report(set, !!shares);
+      };
+      for (const s of sliders) s.addEventListener('input', draw);
+      this.querySelector('button')!.addEventListener('click', () => { shares = play(Math.random); draw(); });
+      draw();
+    }
+  }
+  if (!customElements.get('qce-three-people')) customElements.define('qce-three-people', ThreePeople);
+</script>
+
+<style>
+  .coin { display: block; width: 100%; max-width: 15rem; margin-inline: auto }
+  .table { fill: var(--rule); opacity: .5 }
+  .disc { fill: var(--signal) }
+  .cover { fill: var(--plate); stroke: var(--ink-2); stroke-width: 2 }
+  text { font: 500 26px var(--sans); fill: var(--ink); text-anchor: middle }
+  .people { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4) }
+  .one { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); align-content: start }
+  output { font-family: var(--mono) }
+  .share { color: var(--ink-2); font-size: var(--text-xs) }
+  .btn { justify-self: start }
+  .bar { position: relative; height: 14px; border-radius: 7px; background: var(--rule) }
+  [data-fill] { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 7px; background: var(--quantum) }
+  [data-claim] { position: absolute; inset: -4px auto -4px auto; width: 3px; margin-left: -1.5px; background: var(--ink) }
+  @media (forced-colors: active) { .bar { border: 1px solid CanvasText } [data-fill] { background: Highlight } [data-claim] { background: CanvasText } }
+  @container (min-width: 38rem) { .people { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s5) } .one { grid-template-rows: 1fr auto auto auto auto } label { align-self: end } }
+</style>

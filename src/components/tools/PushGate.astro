@@ -1,0 +1,114 @@
+---
+// Move a gate past a CNOT: the reader puts gates on the far side and tests the two circuits, one input at a time.
+import { room } from '../../lib/room.ts';
+import { INPUTS, LEVELS, START, reports } from '../../lib/learn/circuit-identities.ts';
+const first = LEVELS[0];
+---
+<qce-push-gate class="tool">
+  <div class="choice">
+    <span class="label">The gate to push</span>
+    <div class="four" role="group" aria-label="The gate to push">
+      {LEVELS.map((l, i) => <button type="button" class="pick" data-pick={i} aria-pressed={i === 0 ? 'true' : 'false'}>{l.name}</button>)}
+    </div>
+  </div>
+  <div class="circuits">
+    {['Upper circuit: the one to copy', 'Lower circuit: yours'].map((title, c) => <Fragment>
+      <span class="label">{title}</span>
+      <div class="circuit">
+        {[0, 1].map((w) => <Fragment>
+          <span class="in" data-in={w} style={`grid-row:${w + 1}`}>q{w}</span>
+          <span class="wire" style={`grid-row:${w + 1}`}></span>
+          {c === 0 && <span class:list={['gate', { off: first.wire !== w }]} data-before={w} style={`grid-row:${w + 1};grid-column:2`}>{first.wire === w ? first.gate : ''}</span>}
+          {c === 1 && <button type="button" class="gate slot" data-slot={w} style={`grid-row:${w + 1};grid-column:4`}><span class="visually-hidden">{w ? 'Bottom' : 'Top'} box: </span><b>+</b></button>}
+        </Fragment>)}
+        <svg viewBox="0 0 40 96" preserveAspectRatio="xMidYMid meet" role="img" aria-label="CNOT, control on top"><path d="M20 24V85M7 72H33" /><circle class="ctrl" cx="20" cy="24" r="6" /><circle cx="20" cy="72" r="13" /></svg>
+        <output data-out={c}>?</output>
+      </div>
+    </Fragment>)}
+  </div>
+  <div class="choice">
+    <span class="label">Test an input (top bit first)</span>
+    <div class="four" role="group" aria-label="Test an input">
+      {INPUTS.map((input, i) => <button type="button" class="pick" data-test={i}><b>{input}</b><small>?</small></button>)}
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{START}</p>
+</qce-push-gate>
+
+<script>
+  import { INPUTS, LEVELS, lower, nextGate, report, same, test, upper, word, type After } from '../../lib/learn/circuit-identities.ts';
+
+  class PushGate extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const all = <T extends Element>(s: string) => [...this.querySelectorAll<T>(s)];
+      const levels = all<HTMLButtonElement>('[data-pick]'), slots = all<HTMLButtonElement>('[data-slot]'), tests = all<HTMLButtonElement>('[data-test]');
+      let level = LEVELS[0], after: After = ['', ''], tested: number[] = [];
+
+      const show = () => {
+        const last = tested.at(-1);
+        all<HTMLElement>('[data-before]').forEach((el, w) => {
+          el.textContent = level.wire === w ? level.gate : '';
+          el.classList.toggle('off', level.wire !== w);
+        });
+        slots.forEach((b, w) => {
+          b.querySelector('b')!.textContent = after[w] || '+';
+          b.classList.toggle('full', !!after[w]);
+        });
+        all<HTMLElement>('[data-in]').forEach((el, i) => (el.textContent = last === undefined ? `q${i % 2}` : INPUTS[last][i % 2]));
+        const [a, b] = all<HTMLElement>('[data-out]');
+        a.textContent = last === undefined ? '?' : word(upper(level, last));
+        b.textContent = last === undefined ? '?' : word(lower(after, last));
+        tests.forEach((t, i) => (t.querySelector('small')!.textContent = !tested.includes(i) ? '?' : same(level, after, i) ? '= same' : '≠ differ'));
+        $('.tool-readout').textContent = report(level, after, tested);
+      };
+      levels.forEach((b, i) => b.addEventListener('click', () => {
+        level = LEVELS[i];
+        after = ['', ''];
+        tested = [];
+        levels.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        show();
+      }));
+      slots.forEach((b, w) => b.addEventListener('click', () => {
+        after = [...after];
+        after[w] = nextGate(after[w]);
+        tested = [];
+        show();
+      }));
+      tests.forEach((b, i) => b.addEventListener('click', () => {
+        tested = test(tested, i);
+        show();
+      }));
+    }
+  }
+  if (!customElements.get('qce-push-gate')) customElements.define('qce-push-gate', PushGate);
+</script>
+
+<style>
+  .choice { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); justify-items: center }
+  .four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); width: 100%; max-width: 24rem }
+  .pick { display: grid; align-content: center; justify-items: center; min-width: 0; min-height: 2.75rem; padding: var(--s1); border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 var(--text-s) var(--mono); line-height: 1.3; cursor: pointer }
+  .pick:hover { border-color: var(--ink) }
+  .pick[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+  .pick b { font-size: var(--text-m) }
+  .pick small { font-size: var(--text-xs) }
+  @container (min-width: 20rem) { .four { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+  .circuits { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); width: 100%; max-width: 24rem; justify-self: center }
+  .circuit { display: grid; grid-template-columns: 1.6rem repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr); grid-template-rows: 3rem 3rem; column-gap: var(--s1); align-items: center; padding: var(--s2); border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper); margin-bottom: var(--s2) }
+  .in { grid-column: 1; font: 600 var(--text-s) var(--mono); text-align: center }
+  .wire { grid-column: 2 / 5; border-top: 1.5px solid var(--ink-2) }
+  .gate { position: relative; justify-self: center; display: grid; place-items: center; width: 100%; max-width: 3rem; height: 2.75rem; border: 1.5px solid var(--ink); border-radius: var(--r); background: var(--plate); color: var(--ink); font: 600 var(--text-m) var(--mono) }
+  .gate.off { visibility: hidden }
+  .slot { padding: 0; border: 1.5px dashed var(--signal); background: var(--paper); cursor: pointer }
+  .slot:hover { border-style: solid }
+  .slot.full { border: 2px solid var(--signal) }
+  svg { grid-column: 3; grid-row: 1 / 3; width: 100%; height: 100%; position: relative }
+  path, circle { fill: none; stroke: var(--quantum); stroke-width: 2 }
+  .ctrl { fill: var(--quantum) }
+  output { grid-column: 5; grid-row: 1 / 3; text-align: center; white-space: nowrap }
+  @media (forced-colors: active) {
+    .wire { border-color: CanvasText }
+    path, circle { stroke: CanvasText }
+    .ctrl { fill: CanvasText }
+  }
+</style>

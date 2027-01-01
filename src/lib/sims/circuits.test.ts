@@ -41,7 +41,7 @@ test('circuits lab texts, whole-circuit numbers and Guess, every word',()=>{
  ] as const){
   const s=last('circuits',{order});
   assert.equal(s.note,'Started as |00⟩, after '+after+':'+end);
-  assert.deepEqual(s.rows!.slice(-4),rows.map((x,i)=>({label:'Whole circuit, row |'+['00','01','10','11'][i]+'⟩',value:x.join('  ')})));
+  assert.deepEqual(s.rows!.slice(-4),rows.map((x,i)=>({label:'Whole circuit, row '+['00','01','10','11'][i],value:x.join('  ')})));
  }
  assert.deepEqual(guess,{question:'Start with 10. Apply CNOT, then H on the first qubit. Which results can a measurement give?',choices:['00 or 11','01 or 11','10 or 11'],answer:1,
   why:'CNOT turns 10 into 11. H then gives the first qubit equal chances of 0 and 1, and the second qubit stays 1. In the lab, set Input bits to 10 and Circuit to CNOT then H, and go to step 3.'});

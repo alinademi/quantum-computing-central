@@ -1,18 +1,19 @@
 ---
-// Every stop opens by breaking one common myth.
+// A common myth and what is true, right after the labs. Its words are the FAQPage's second question too (faq.ts).
 interface Props { claim: string; truth: string }
 const { claim, truth } = Astro.props;
 ---
 <aside class="myth" aria-label="Myth trap">
   <p class="label">Myth trap</p>
-  <p class="claim"><s>{claim}</s></p>
+  <h3>Is this true? <s>{claim}</s></h3>
+  <p class="label">What is true</p>
   <p class="truth">{truth}</p>
 </aside>
 
 <style>
-  .myth { margin-top: var(--s5); max-width: var(--read) }
-  .label { font-size: var(--text-xl); color: var(--ink) }
-  .claim { margin-top: var(--s2); font-size: clamp(1.1875rem, 1.6vw, 1.375rem); font-weight: 600; line-height: 1.35 }
-  s { text-decoration: line-through; text-decoration-color: var(--hot); text-decoration-thickness: 3px }
+  .myth { margin-top: var(--s6); max-width: calc(var(--read) + 2 * var(--s5)); padding: var(--s5) clamp(var(--s3), 4cqi, var(--s5)); background: var(--plate); border-radius: .75rem }
+  h3 { margin-top: var(--s2); font-size: var(--text-xl); font-weight: 600; line-height: 1.35 }
+  s { text-decoration: line-through; text-decoration-color: var(--hot); text-decoration-thickness: 2px }
+  h3 + .label { margin-top: var(--s4) }
   .truth { margin-top: var(--s2); font-size: var(--text-l); line-height: 1.6 }
 </style>

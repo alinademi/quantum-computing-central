@@ -2,6 +2,9 @@
 // Overview, Core or Deep dive (saved and written in code as kid, student, engineer). CSS shows the matching Depth blocks; the choice is remembered across stops.
 // Tabs on the lower edge of the lesson's midnight top. StopLayout puts them first in the box around the text, so they stick only while it is read.
 const levels = [['kid', 'Overview'], ['student', 'Core'], ['engineer', 'Deep dive']];
+// The id of the lesson's first lab. "Go to lab" is a link to it, in the shape of the tabs but not one of them: a tab changes the text, this goes down the page. A gap and the arrow say so.
+interface Props { tryIt?: string }
+const { tryIt } = Astro.props;
 ---
 <div class="levels midnight">
   <fieldset class="dial">
@@ -12,6 +15,7 @@ const levels = [['kid', 'Overview'], ['student', 'Core'], ['engineer', 'Deep div
       {levels.map(([value, name]) => <label class="radio-label"><input type="radio" name="depth" value={value} checked={value === 'kid'} />{name}</label>)}
     </div>
   </fieldset>
+  {tryIt && <a class="try-it" href={`#${tryIt}`}><span class="long">Go to lab</span><span class="short">Lab</span> <span aria-hidden="true">↓</span></a>}
 </div>
 
 <script>
@@ -45,29 +49,40 @@ const levels = [['kid', 'Overview'], ['student', 'Core'], ['engineer', 'Deep div
 
 <style>
   /* The midnight behind the tabs is the lesson top's, so it shows only once they stick. Pulled up onto the top by its own height; full width on a phone. */
-  .levels { position: sticky; top: var(--bar-h, 0px); z-index: 3; margin: calc(-1 * (var(--tabs-h) + var(--head-gap))) calc(-1 * var(--gut-r)) var(--head-gap) calc(-1 * var(--gut-l)); padding: var(--s2) var(--gut-r) 0 var(--gut-l); transition: top .2s ease-out }
+  .levels { display: flex; flex-wrap: wrap-reverse; align-items: flex-start; column-gap: var(--s1); position: sticky; top: var(--bar-h, 0px); z-index: 3; margin: calc(-1 * (var(--tabs-h) + var(--head-gap))) calc(-1 * var(--gut-r)) var(--head-gap) calc(-1 * var(--gut-l)); padding: var(--s2) var(--gut-r) 0 var(--gut-l); transition: top .2s ease-out }
   /* The sticky header slid away: the tabs take the top. */
   :global(body:has(> header[data-away]:not(:focus-within))) .levels { top: 0 }
   .levels[data-tall] { position: static }
-  .dial { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: var(--s3); min-width: 0; margin: 0; padding: 0; border: 0 }
+  .dial { display: flex; flex: 1 1 13em; flex-wrap: wrap; align-items: flex-end; column-gap: var(--s3); min-width: 0; margin: 0; padding: 0; border: 0 }
+  /* "Go to lab", "Lab" on a phone: a link in the shape of a tab, set a little apart. Without room beside the tabs (large text) it takes its own row above them: wrap-reverse, so the tabs stay on the lower edge. */
+  .try-it { flex: none; gap: .3em; margin-left: auto; padding-inline: .5rem; white-space: nowrap; text-decoration: none }
+  .long { display: none }
   .name { display: none; align-self: center; font-weight: 600 }
   .tabs { display: flex; flex: 1; flex-wrap: wrap; align-items: flex-end; gap: var(--s1); min-width: 0 }
-  label { display: flex; flex: 1 1 0; align-items: center; justify-content: center; min-height: 2.875rem; padding: .25rem var(--s1); border-top: .3125rem solid transparent; border-radius: calc(2 * var(--r)) calc(2 * var(--r)) 0 0; background: var(--brand-2); overflow-wrap: break-word }
-  label:hover { background: color-mix(in srgb, var(--brand-2), var(--on-brand) 12%) }
+  label, .try-it { display: flex; align-items: center; justify-content: center; min-height: 2.875rem; border-top: .3125rem solid transparent; border-radius: calc(2 * var(--r)) calc(2 * var(--r)) 0 0; background: var(--brand-2); font-weight: 600 }
+  label { flex: 1 1 0; padding: .25rem var(--s1); overflow-wrap: break-word }
+  label:hover, .try-it:hover { background: color-mix(in srgb, var(--brand-2), var(--on-brand) 12%) }
   /* The chosen tab is the page's own paper, taller, with a copper edge, and joins the text under it. */
   label:has(:checked) { min-height: 3.375rem; border-top-color: var(--trail); background: var(--paper); color: var(--ink); font-weight: 700 }
+  /* A phone: three equal tabs and the link in one row from 320px. */
+  @media (max-width: 39.99rem) { .levels:has(.try-it) label { padding-inline: 2px } }
+  @media (max-width: 22.49rem) { .try-it { padding-inline: .375rem } .levels:has(.try-it) :is(label, .try-it) { font-size: var(--text-s) } }
   @media (min-width: 40rem) {
+    .long { display: inline }
+    .short { display: none }
     .name { display: block }
+    .dial { flex: 0 1 auto }
     .tabs { flex: 0 1 auto; gap: var(--s2) }
     label { flex: 0 0 auto; min-width: 7rem; padding-inline: 1.25rem }
   }
+  @media (min-width: 40rem) { .try-it { margin-left: var(--s4); padding-inline: 1.25rem } }
   @media (min-width: 64rem) { .levels { top: 0 } }
   /* With no script the header's height is unknown, so on a narrow screen the tabs scroll away like any block. */
   @media (max-width: 63.99rem) and (scripting: none) { .levels { position: static } }
-  @media print { .levels { position: static } }
+  @media print { .levels { position: static } .try-it { display: none } }
   /* Paper has no midnight, and forced colors drop it: no tab is filled, and the chosen level is underlined. */
   @media print, (forced-colors: active) {
-    label, label:hover, label:has(:checked) { background: none; color: var(--on-brand) }
+    :is(label, .try-it), :is(label, .try-it):hover, label:has(:checked) { background: none; color: var(--on-brand) }
     label:has(:checked) { text-decoration: underline }
   }
 </style>

@@ -1,7 +1,7 @@
 ---
 import { stableId } from '../../lib/uid.ts';
 import { room } from '../../lib/room.ts';
-import { longest } from '../../lib/sims/polarization.ts';
+import { longest, readout } from '../../lib/sims/polarization.ts';
 // Fires single lamp photons through ideal polarizing filters, each a Born rule measurement that passes a photon
 // with chance |<axis|state>|^2 and leaves it polarized along the axis, or absorbs it.
 const id = stableId('tf-', Astro.url.pathname);
@@ -9,7 +9,6 @@ const id = stableId('tf-', Astro.url.pathname);
 ---
 <qce-three-filters class="tool">
   <canvas aria-hidden="true"></canvas>
-  <p class="key">Each dot is one photon. Dots under a filter: photons it absorbed. Dots under the screen: photons that got through. Filters are ideal and drawn face on, with lines along the axis. A tick through a flying photon shows its polarization; lamp photons are unpolarized, so they get no tick.</p>
   <div class="tool-controls">
     <label class="toggle"><input type="checkbox" name="middle" /> Add filter B</label>
     <div class="angle">
@@ -25,7 +24,7 @@ const id = stableId('tf-', Astro.url.pathname);
     <button type="button" class="btn btn-sm fire" data-wide={'Fire 1,000 more\nFull: change a filter'}>Fire 1,000 more</button>
   </div>
   {/* Also the room for filter B put in at its starting angle, so that first choice moves nothing. */}
-  <p class="tool-readout" aria-live="polite" data-room={room([longest(null), longest(45)])}>Filter A is at 0° and filter C at 90°, so they are crossed. Born rule prediction: no photon gets through.</p>
+  <p class="tool-readout" aria-live="polite" data-room={room([longest(null), longest(45)])}>{readout(null, [0, 0, 0, 0])}</p>
 </qce-three-filters>
 
 <script>
@@ -248,7 +247,6 @@ const id = stableId('tf-', Astro.url.pathname);
 <style>
   qce-three-filters { display: grid }
   canvas { height: 17rem }
-  .key { font-size: .875rem; color: var(--ink-2); max-width: var(--read) }
   .tool-controls { display: grid; gap: var(--s3); align-items: start }
   .toggle { display: inline-flex; align-items: center; gap: var(--s2); min-height: 2.75rem; cursor: pointer }
   .toggle input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--signal); cursor: pointer }

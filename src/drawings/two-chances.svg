@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<rect class="copper fill" x="42" y="18" width="28" height="48" rx="2"/>
+<rect class="teal fill" x="90" y="50" width="28" height="16" rx="2"/>
+<path d="M30 66H130"/>
+<text x="56" y="13">¾</text><text x="104" y="45">¼</text>
+<text x="56" y="82">0</text><text x="104" y="82">1</text>
+</svg>

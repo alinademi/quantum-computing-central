@@ -1,15 +1,19 @@
 ---
 // The timeline: every event, oldest first, under its decade, on one line with a dot each (a classical reply is hollow).
-// Chips filter it by kind. Without JavaScript the chips stay hidden and every event shows. The slot sits above the first decade.
+// Each kind has a color, on its dot, beside its word and on its chip. A title opens its first lesson that is out;
+// with none out it is dim, and a press opens the "Coming soon" pop-up. Chips filter it by kind. Without JavaScript the chips stay hidden and every event shows. The slot sits above the first decade.
 import Part from '../site/Part.astro';
 import ChipRow from '../site/ChipRow.astro';
+import Coming from '../site/Coming.astro';
 import { events, kindLabel, registry } from '../../lib/timeline.ts';
 import { stop, href, isOpen } from '../../lib/curriculum.ts';
 const reg = registry();
+const color = { algorithm: '--quantum', theory: '--r-foundations', hardware: '--trail', crypto: '--r-math', claim: '--hot', reply: '--hot' };
 const eras = Map.groupBy(events, (e) => Math.floor(e.year / 10) * 10);
 // A claim and its classical replies are one chip, so a reply is never filtered away from its claim.
 const chips = [['algorithm'], ['theory'], ['hardware'], ['crypto'], ['claim', 'reply']].map((kinds) => ({
   kinds: kinds.join(' '),
+  color: color[kinds[0] as keyof typeof color],
   word: kinds.length > 1 ? 'Claims and replies' : kindLabel[kinds[0] as keyof typeof kindLabel],
   count: events.filter((e) => kinds.includes(e.kind)).length,
 }));
@@ -17,7 +21,7 @@ const chips = [['algorithm'], ['theory'], ['hardware'], ['crypto'], ['claim', 'r
 <div class="stack">
   <ChipRow label="Kind of event" hidden>
     <button type="button" class="btn btn-sm btn-line" data-kinds="" aria-pressed="true">All</button>
-    {chips.map((c) => <button type="button" class="btn btn-sm btn-line" data-kinds={c.kinds} aria-pressed="false">{c.word} ({c.count})</button>)}
+    {chips.map((c) => <button type="button" class="btn btn-sm btn-line" data-kinds={c.kinds} aria-pressed="false" style={`--k: var(${c.color})`}><i class="key" aria-hidden="true"></i>{c.word} ({c.count})</button>)}
   </ChipRow>
   <p class="found-line" id="found" aria-live="polite">{events.length} events</p>
   <slot />
@@ -26,13 +30,13 @@ const chips = [['algorithm'], ['theory'], ['hardware'], ['crypto'], ['claim', 'r
   {[...eras].map(([decade, list]) => (
     <Part id={`years-${decade}`} title={`${decade}s`}>
       <ol>
-        {list.map((e) => (
-          <li class="ev" data-kind={e.kind}>
+        {list.map((e) => { const lesson = e.lessons.find(isOpen); return (
+          <li class="ev" data-kind={e.kind} style={`--k: var(${color[e.kind]})`}>
             <span class="dot" aria-hidden="true"></span>
             <p class="when"><time datetime={String(e.year)}>{e.year}</time></p>
             <div class="what">
-              <h3>{e.title}</h3>
-              <p class="kind">{kindLabel[e.kind]}</p>
+              <h3>{lesson ? <a href={href(lesson)}>{e.title}</a> : <button type="button" popovertarget="coming">{e.title}<span class="visually-hidden">, coming soon</span></button>}</h3>
+              <p class="kind"><i class="key" aria-hidden="true"></i>{kindLabel[e.kind]}</p>
             </div>
             <div class="text">
               <p>{e.line}</p>
@@ -43,16 +47,17 @@ const chips = [['algorithm'], ['theory'], ['hardware'], ['crypto'], ['claim', 'r
                 <span>Source: {e.sources.map((k, i) => {
                   const c = reg.get(k)!;
                   const text = `${c.authors} ${c.year}`;
-                  return <>{i > 0 && '; '}{c.url ? <a href={c.url} rel="noopener">{text}</a> : text}</>;
+                  return <>{i > 0 && '; '}{c.url ? <a href={c.url}>{text}</a> : text}</>;
                 })}</span>
               </p>
             </div>
           </li>
-        ))}
+        ); })}
       </ol>
     </Part>
   ))}
 </div>
+<Coming />
 
 <script>
   const $$ = <T extends Element>(s: string) => [...document.querySelectorAll<T & HTMLElement>(s)];
@@ -72,17 +77,22 @@ const chips = [['algorithm'], ['theory'], ['hardware'], ['crypto'], ['claim', 'r
 <style>
   /* --x: the middle of the line, from the left of the dot's column. */
   .ev { --x: .6875rem; position: relative; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-content: start; gap: var(--s2) 0; min-width: 0; padding-bottom: 1.625rem }
-  .ev::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--x) - var(--line) / 2); border-left: var(--line) solid var(--ink) }
+  .ev::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--x) - var(--line) / 2); border-left: var(--line) solid color-mix(in srgb, var(--quantum) 55%, var(--paper)) }
   /* The line stops at the last dot shown in its decade. */
   .ev:not(:has(~ .ev:not([hidden])))::before { bottom: auto; height: 1.125rem }
   .ev > :not(.dot) { grid-column: 2; min-width: 0 }
-  .dot { grid-column: 1; grid-row: 1 / span 3; position: relative; align-self: start; width: 1.125rem; height: 1.125rem; margin: .5625rem 0 0 .125rem; border: var(--line) solid var(--ink); border-radius: 50%; background: var(--ink) }
+  .dot { grid-column: 1; grid-row: 1 / span 3; position: relative; align-self: start; width: 1.125rem; height: 1.125rem; margin: .5625rem 0 0 .125rem; border: var(--line) solid var(--k); border-radius: 50%; background: var(--k) }
   /* A classical reply: hollow, off the line, on a short branch. */
   [data-kind="reply"] .dot { margin-left: 1.375rem; background: var(--paper) }
-  [data-kind="reply"] .dot::before { content: ""; position: absolute; right: calc(100% + var(--line)); top: calc(50% - var(--line) / 2); width: calc(1.375rem - var(--x)); border-top: var(--line) solid var(--ink) }
+  [data-kind="reply"] .dot::before { content: ""; position: absolute; right: calc(100% + var(--line)); top: calc(50% - var(--line) / 2); width: calc(1.375rem - var(--x)); border-top: var(--line) solid var(--k) }
   [data-kind="reply"] > :not(.dot) { padding-left: .5rem }
-  .when { font-size: var(--text-2xl); font-weight: 700; line-height: 2.2rem; letter-spacing: -.02em }
+  .when { font-size: var(--text-2xl); font-weight: 700; line-height: 2.2rem; letter-spacing: -.02em; color: var(--signal) }
   h3 { font-size: var(--text-xl); line-height: 1.3; letter-spacing: -.01em }
+  h3 a { text-decoration: underline 1px var(--k); text-underline-offset: .25em }
+  h3 button { min-height: 1.5rem; padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer }
+  .key { display: inline-block; width: .6em; height: .6em; margin-right: .45em; border-radius: 50%; background: var(--k) }
+  .btn .key { margin-right: 0 }
+  .btn[aria-pressed="true"] .key { background: currentColor }
   .kind, .meta { font-size: var(--text-m); color: var(--ink-2) }
   .text { display: grid; gap: var(--s2) }
   .meta { display: grid; gap: var(--s1) }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<text x="38" y="14">qubits</text><text x="122" y="14">random pick</text>
+<path class="quiet" d="M80 10V82"/>
+<path class="teal" d="M38 24V40M33 35L38 40L43 35"/><text x="38" y="58">00</text><text x="38" y="78">every time</text>
+<path d="M122 24L97 40M122 24L113 40M122 24L131 40M122 24L147 40"/>
+<text x="97" y="58">00</text><text x="114" y="58">01</text><text x="131" y="58">10</text><text x="148" y="58">11</text>
+<text x="122" y="78">1 in 4 each</text>
+</svg>

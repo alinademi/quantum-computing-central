@@ -1,23 +1,47 @@
 ---
 description: "Read and write a ket as a column of amplitudes and its bra as the conjugate row."
-answer: "In an orthonormal basis, Dirac notation writes a complex vector as a ket |v⟩ and its conjugate-transpose row as a bra ⟨v|. A pure quantum state is represented by a unit ket up to an overall phase."
+answer: "Dirac notation is a short way to write columns and rows of numbers. A column is called a ket. Its partner row, the bra, holds the same numbers with the sign of each imaginary part reversed, when the measuring directions have length one and sit at right angles. A pure quantum state is a ket of length one, up to an overall phase that no measurement can see."
+hook: "Turn a column of numbers on its side and you get a row. With a qubit, that row can be the wrong one. What is missing?"
 myth:
   claim: "A bra is just a ket turned sideways."
-  truth: "The ket with 1 above i has bra (1, -i), not (1, i). Turning a column into a row must also reverse the sign of each imaginary part."
+  truth: "Take the ket with 1 above i. Its bra is the row (1, -i), not (1, i). Turning a column into a row must also reverse the sign of each imaginary part."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
+import Idea from '../../components/stop/Idea.astro';
+import Column from '../../drawings/dirac-notation-column.svg';
+import Length from '../../drawings/dirac-notation-length.svg';
+import Partner from '../../drawings/dirac-notation-partner.svg';
 import Guess from '../../components/stop/Guess.astro';
 import MathLab from '../../components/tools/MathLab.astro';
+import BraRow from '../../components/tools/BraRow.astro';
 import { mathLab, guess } from '../../lib/sims/dirac-notation.ts';
 
 <Depth level="kid">
 
-Think of a column of two slots, each holding a number. Such a column is called a ket. The name |0⟩ means 1 in the first slot and 0 in the second; |1⟩ means 0 in the first and 1 in the second. These names label two whole columns, not individual slots. The name |+⟩ means equal positive numbers in the two slots, scaled so the column has length one. A name like |ψ⟩ can mean any given column of length one.
+<Idea title="A ket is a column of numbers" art={Column}>
 
-With our usual measuring directions, each of length one and at right angles to the others, read the column as a row, changing the sign of each number's [imaginary part](/learn/complex-numbers/). That row is the ket's partner, called a bra, and written like ⟨ψ|. For example, 1 above i becomes a row with 1 followed by -i. Here i is our chosen number whose square is -1. The picture breaks if you only imagine real numbers: putting the entries sideways is not enough. There is a sign change to make too. A column of all zeros cannot be made into a column of length one.
+Write one number above another. For one qubit, a column like this describes a state, and it is called a ket. The ket named 0 has 1 on top and 0 below. The ket named 1 has 0 on top and 1 below. Each of these names stands for the whole column, never for one slot.
 
-In the lab, you type two coefficients: the numbers that say how much of |0⟩ and of |1⟩ the ket holds. These two, |0⟩ and |1⟩, are the basis kets. Changing the sign of a number's imaginary part is called taking its conjugate. A number's magnitude is its size, how far it is from zero. The squared length of a column is each magnitude squared, then added. The lab also calls the two numbers amplitudes. To normalize a ket is to divide both numbers by the column's length, so that its length becomes one. [1, 1]ᵀ is a short way to write the column with 1 above 1.
+</Idea>
+
+<Idea title="Every column has a length" art={Length}>
+
+Take the size of each number, which is how far it is from zero. Square the two sizes and add them: that is the squared length of the column. A qubit's state uses a column of length one. The column named plus has two equal positive numbers, chosen so that its length is one. A column of two zeros cannot be stretched to length one.
+
+</Idea>
+
+<Idea title="Each ket has a partner row, the bra" art={Partner}>
+
+Lay the column down as a row and reverse the sign of every [imaginary part](/learn/complex-numbers/). That row is the ket's partner, called a bra. Take 1 above i, where i is the number whose square is −1: its bra is the row 1, then minus i. With real numbers only, turning the column sideways would be enough. This works when you measure against directions of length one at right angles, as the usual ones are.
+
+</Idea>
+
+<Idea title="The short way to write it">
+
+Writing out a whole column each time is slow. So physicists give it a name and put the name between an upright bar and a pointed bracket: that is a ket. Turn the marks around and you have its bra. Core shows both signs and how to read them.
+
+</Idea>
 
 </Depth>
 
@@ -57,9 +81,58 @@ For any nonzero vector $v$, normalize by setting $|\psi\rangle=|v\rangle/\|v\|$,
 
 </Depth>
 
-Used in [Qubits](/learn/qubit/) and [Bases](/learn/bases/): ket names label states and their components in a basis.
+You meet kets again in [qubits](/learn/qubit/) and in [measuring in other bases](/learn/bases/), where their names tell states apart.
 
-<Lab title="Turn a ket into a bra" intro="Enter two complex coefficients with whole-number parts. See the conjugate row and normalize the ket exactly." model="Math calculation">
+<Lab title="Find the row that gives the length" model="Math calculation"
+  goal={'Make a row from your ket, and find out which way always gives the squared length.'}
+  start={'Drag the arrow in the square "Ket entry 1" up or down.'}
+  help={{
+    do: [
+      'Drag the arrow in "Ket entry 1" up or down. Where does the sum land?',
+      'Press "Row: mirrored" and look again.',
+      'Try other kets with both rows. Which row always hits the goal?',
+    ],
+    see: [
+      'Small square: flat is the number, up or down its i part. Arrow keys work too.',
+      'Big picture: one arrow for each product, solid then dashed. The ring is the goal, the squared length.',
+    ],
+    wrong: 'The sum misses the ring: that row cannot give this length.',
+    learn: 'Which row to multiply with a ket to find its length.',
+    signs: [
+      'Your two entries make the ket, a column. The sum is row entry 1 times ket entry 1, plus row entry 2 times ket entry 2.',
+      'i is the number whose square is −1. An entry such as 2+i is a [complex number](/learn/complex-numbers/). "Row: mirrored" reverses the sign of every i part, which is called taking the conjugate.',
+      'The squared length is the size of each entry, squared, and then added. The size is how far the number is from zero.',
+      'A bra is written ⟨v|, next to its ket |v⟩.',
+    ],
+    model: 'Each part of an entry is a whole number from −3 to 3, and the sum is worked out exactly.',
+    answer: 'The mirrored row gives the squared length for every ket. The row with the same numbers gives it only when both entries have no i part. The mirrored row is the bra.',
+  }}>
+  <BraRow />
+</Lab>
+
+<Lab title="Turn a ket into a bra" model="Math calculation"
+  goal={'Type the two numbers of a ket, and get its bra and a ket of length one.'}
+  start={'Make a guess, then type a new number in "Coefficient of |1⟩".'}
+  help={{
+    do: [
+      'Type "i" in "Coefficient of |1⟩" and press "Calculate".',
+      'Compare "Ket |v⟩ (column)" with "Bra ⟨v| (row)". What changed?',
+      'Type "0" in both boxes and press "Calculate". Read the last two lines.',
+    ],
+    see: [
+      '"Squared length (exact)" is each size squared, then added.',
+      '"Normalized ket |ψ⟩" is your ket divided by its length.',
+    ],
+    learn: 'How a ket, its bra and its length go together.',
+    signs: [
+      '|0⟩ is the column with 1 above 0, and |1⟩ the column with 0 above 1. These two are the basis kets. A coefficient says how much of one of them your ket holds. It is also called an [amplitude](/learn/superposition/).',
+      '[1, 1]ᵀ is a short way to write the column with 1 above 1. The sign √ means square root.',
+      'i is the number whose square is −1. Reversing the sign of an [imaginary part](/learn/complex-numbers/) is called taking the conjugate. The size of a number is how far it is from zero.',
+      '|v⟩ is the ket you typed and ⟨v| is its bra. |ψ⟩ is a ket of length one. To normalize a ket is to divide both numbers by the length of the column.',
+    ],
+    model: 'The lab takes numbers whose parts are whole, such as 3, i or 3-2i, and keeps square roots as they are, so nothing is rounded.',
+    answer: 'The bra has the same two numbers in a row, with the sign of each i part reversed. Dividing by the length gives a ket of length one. A column of two zeros cannot be normalized.',
+  }}>
   <Guess {...guess} />
   <MathLab id="dirac-notation" lab={mathLab} />
 </Lab>

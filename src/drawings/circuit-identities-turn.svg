@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path d="M6 22H16M30 22H46M60 22H70M6 66H16M30 66H46M60 66H70"/>
+<rect x="16" y="13" width="14" height="18" rx="3"/><rect x="46" y="13" width="14" height="18" rx="3"/><rect x="16" y="57" width="14" height="18" rx="3"/><rect x="46" y="57" width="14" height="18" rx="3"/>
+<text x="23" y="26">H</text><text x="53" y="26">H</text><text x="23" y="70">H</text><text x="53" y="70">H</text>
+<circle class="copper fill" cx="38" cy="22" r="4"/><circle class="copper" cx="38" cy="66" r="7"/><path class="copper" d="M38 22V73M31 66H45"/>
+<path class="teal" d="M84 40H94M84 50H94"/>
+<path d="M106 22H154M106 66H154"/>
+<circle class="teal fill" cx="130" cy="66" r="4"/><circle class="teal" cx="130" cy="22" r="7"/><path class="teal" d="M130 15V66M123 22H137"/>
+</svg>

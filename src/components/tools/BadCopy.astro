@@ -1,0 +1,101 @@
+---
+// Two copy machines, one score for one copy, drawn as a ring around the circle of inputs.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { START, STEP, copyArrow, label, point, report, reports, ring } from '../../lib/learn/no-cloning.ts';
+const id = stableId('copy-', Astro.url.pathname);
+const R = 100, { machine, theta, beta } = START;
+const [ix, iy] = point(theta, R), [cx, cy] = copyArrow(machine, theta, beta).map((v, i) => (i ? -v : v) * R);
+const names = [['0', 0], ['+', 90], ['1', 180], ['−', 270]] as const;
+---
+<qce-bad-copy class="tool">
+  <svg viewBox="-125 -125 250 250" role="img" aria-label={label(machine, theta, beta)}>
+    <circle class="guide" r={R} />
+    <circle class="guide" r={R / 2} />
+    <text class="pct" x={point(135, R / 2 + 4)[0]} y={point(135, R / 2 + 4)[1] + 6}>50%</text>
+    <text class="pct" x={point(135, R + 3)[0]} y={point(135, R + 3)[1] + 6}>100%</text>
+    {names.map(([name, a]) => { const [x, y] = point(a, R + 15); return <text class="state" x={x} y={y}>{name}</text>; })}
+    <line class="axis" x1={-point(beta, R)[0]} y1={-point(beta, R)[1]} x2={point(beta, R)[0]} y2={point(beta, R)[1]} />
+    <polygon class="ring" points={ring(machine, beta, R)} />
+    <line class="input" x1="0" y1="0" x2={ix} y2={iy} />
+    <circle class="tip" cx={ix} cy={iy} r="5" />
+    <line class="copy" x1="0" y1="0" x2={cx} y2={cy} />
+    <circle class="end" cx={cx} cy={cy} r="5" />
+  </svg>
+  <div class="controls">
+    <div class="pick" role="group" aria-label="Copy machine">
+      <button type="button" class="btn btn-sm btn-line" data-machine="read" aria-pressed="true">Read and remake</button>
+      <button type="button" class="btn btn-sm btn-line" data-machine="all" aria-pressed="false">Best for every qubit</button>
+    </div>
+    <div class="group">
+      <div class="row"><label for={`${id}-in`}>Input</label><output for={`${id}-in`} data-in>{theta}°</output></div>
+      <input id={`${id}-in`} type="range" min="-180" max="180" step={STEP} value={theta} />
+    </div>
+    <div class="group">
+      <div class="row"><label for={`${id}-read`}>Reading direction</label><output for={`${id}-read`} data-read>{beta}°</output></div>
+      <input id={`${id}-read`} type="range" min="0" max="180" step={STEP} value={beta} />
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(machine, theta, beta, 1)}</p>
+</qce-bad-copy>
+
+<script>
+  import { copyArrow, label, point, report, ring, type Machine } from '../../lib/learn/no-cloning.ts';
+
+  class BadCopy extends HTMLElement {
+    connectedCallback() {
+      const [input, read] = this.querySelectorAll<HTMLInputElement>('input');
+      const picks = [...this.querySelectorAll<HTMLButtonElement>('[data-machine]')], words = this.querySelector('.tool-readout')!;
+      const R = 100, tried = new Set<number>([+read.value]);
+      let machine: Machine = 'read';
+      const set = (selector: string, attrs: Record<string, number | string>) => { for (const [k, v] of Object.entries(attrs)) this.querySelector(selector)!.setAttribute(k, String(v)); };
+      const show = () => {
+        const theta = +input.value, beta = +read.value;
+        tried.add(beta);
+        read.disabled = machine === 'all';
+        picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.machine === machine)));
+        this.querySelector('[data-in]')!.textContent = `${theta}°`;
+        this.querySelector('[data-read]')!.textContent = `${beta}°`;
+        const [ix, iy] = point(theta, R), [x, y] = copyArrow(machine, theta, beta), [bx, by] = point(beta, R);
+        set('.input', { x2: ix, y2: iy }); set('.tip', { cx: ix, cy: iy });
+        set('.copy', { x2: x * R, y2: -y * R }); set('.end', { cx: x * R, cy: -y * R });
+        set('.axis', { x1: -bx, y1: -by, x2: bx, y2: by });
+        this.querySelector('.axis')!.toggleAttribute('hidden', machine === 'all');
+        set('.ring', { points: ring(machine, beta, R) });
+        set('svg', { 'aria-label': label(machine, theta, beta) });
+        words.textContent = report(machine, theta, beta, tried.size);
+      };
+      picks.forEach((b) => b.addEventListener('click', () => { machine = b.dataset.machine as Machine; show(); }));
+      input.addEventListener('input', show);
+      read.addEventListener('input', show);
+      show();
+    }
+  }
+  if (!customElements.get('qce-bad-copy')) customElements.define('qce-bad-copy', BadCopy);
+</script>
+
+<style>
+  svg { display: block; width: 100%; max-width: 22rem; height: auto; margin-inline: auto }
+  .guide { fill: none; stroke: var(--rule); stroke-width: 1; stroke-dasharray: 4 4 }
+  .pct { font-size: 9px; fill: var(--ink-2) }
+  .state { font: 600 14px var(--mono); fill: var(--ink); text-anchor: middle; dominant-baseline: central }
+  .axis { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 2 4 }
+  .axis[hidden] { display: none }
+  .ring { fill: none; stroke: var(--signal); stroke-width: 2.5 }
+  .input { stroke: var(--ink); stroke-width: 1.5 }
+  .tip { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5 }
+  .copy { stroke: var(--ink); stroke-width: 5 }
+  .end { fill: var(--ink) }
+  .controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); max-width: 30rem; width: 100%; margin-inline: auto }
+  .pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); gap: var(--s2) }
+  .group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1) }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2) }
+  input:disabled { opacity: .4 }
+  @media (forced-colors: active) {
+    .guide, .axis, .input { stroke: CanvasText }
+    .ring { stroke: Highlight }
+    .copy { stroke: CanvasText }
+    .end, .state, .pct { fill: CanvasText }
+    .tip { fill: Canvas; stroke: CanvasText }
+  }
+</style>

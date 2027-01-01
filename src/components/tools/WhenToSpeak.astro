@@ -1,0 +1,77 @@
+---
+// Move the moment when Alice says her bases. A spy measures every photon and sends on what she saw.
+import { room } from '../../lib/room.ts';
+import { MOMENTS, N, first, reports } from '../../lib/learn/bb84.ts';
+const rows = [['alice', 'Alice'], ['spy', 'Spy'], ['bob', 'Bob']], events = ['Alice sends', 'spy has them', 'Bob measures'], x = (i: number) => 62 + i * 112;
+---
+<qce-when class="tool">
+  <div class="cols">
+    <div class="side">
+      <svg viewBox="0 0 400 118" role="img" aria-label="Time line: Alice sends, the spy has the photons, Bob measures. The moment to say the bases is not chosen yet.">
+        <path class="line" d="M14 76H380M372 70L382 76L372 82" />
+        {events.map((e, i) => <><circle cx={x(i)} cy="76" r="7" /><text x={x(i)} y="106">{e}</text></>)}
+        {MOMENTS.map((_, i) => <g class="flag" data-flag={i} transform={`translate(${x(i) + 56} 76)`}><path d="M0 0V-30" /><rect x="-33" y="-58" width="66" height="28" rx="4" /><text y="-39">bases</text></g>)}
+      </svg>
+      <div class="pick" role="group" aria-label="When Alice says her bases">{MOMENTS.map((m, i) => <button type="button" data-moment={i} aria-pressed="false">{m}</button>)}</div>
+      <button type="button" class="waits" data-waits aria-pressed="false">Let the spy wait</button>
+    </div>
+    <table>
+      <caption class="visually-hidden">{N} kept photons: the bit Alice sent, what the spy is sure of, what Bob read</caption>
+      <colgroup><col class="who" /><col span={N} /></colgroup>
+      <tbody>{rows.map(([key, name]) => <tr data-row={key}><th scope="row">{name}</th>{Array.from({ length: N }, () => <td>·</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{first()}</p>
+</qce-when>
+
+<script>
+  import { MOMENTS, report, send } from '../../lib/learn/bb84.ts';
+
+  class WhenToSpeak extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!, all = <T extends Element>(s: string) => [...this.querySelectorAll<T>(s)];
+      const seen = new Set<number>();
+      let moment = -1, waits = false;
+      const go = () => {
+        if (moment < 0) return;
+        if (waits) seen.add(moment);
+        const run = send(moment, waits, Math.random);
+        all('[data-moment]').forEach((b, i) => b.setAttribute('aria-pressed', String(i === moment)));
+        all('[data-flag]').forEach((f, i) => f.classList.toggle('on', i === moment));
+        $('svg').setAttribute('aria-label', `Time line: Alice sends, the spy has the photons, Bob measures. Alice says her bases ${MOMENTS[moment].toLowerCase().replace('bob', 'Bob')}.`);
+        const fill = (row: string, words: string[]) => all<HTMLElement>(`[data-row="${row}"] td`).forEach((td, i) => { td.textContent = words[i]; td.classList.toggle('wrong', row === 'bob' && run[i].bob !== run[i].alice); });
+        fill('alice', run.map((p) => String(p.alice))); fill('spy', run.map((p) => (p.spy === null ? '?' : String(p.spy)))); fill('bob', run.map((p) => String(p.bob)));
+        $('.tool-readout').textContent = report(run, moment, waits, seen);
+      };
+      all<HTMLElement>('[data-moment]').forEach((b) => b.addEventListener('click', () => { moment = +b.dataset.moment!; go(); }));
+      $('[data-waits]').addEventListener('click', (e) => { waits = !waits; (e.currentTarget as HTMLElement).setAttribute('aria-pressed', String(waits)); go(); });
+    }
+  }
+  if (!customElements.get('qce-when')) customElements.define('qce-when', WhenToSpeak);
+</script>
+
+<style>
+  .cols, .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-content: start }
+  .side { gap: var(--s3) }
+  svg { display: block; width: 100%; max-width: 30rem; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r) }
+  .line { fill: none; stroke: var(--ink-2); stroke-width: 2 }
+  circle { fill: var(--ink) }
+  text { font: 500 16px var(--sans); fill: var(--ink); text-anchor: middle }
+  .flag { display: none }
+  .flag.on { display: inline }
+  .flag path { stroke: var(--signal); stroke-width: 3 }
+  .flag rect { fill: var(--signal) }
+  .flag text { fill: var(--paper) }
+  .pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2) }
+  button { min-height: 2.75rem; padding: var(--s1); border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 .9375rem/1.2 var(--sans); cursor: pointer }
+  button:hover { border-color: var(--ink) }
+  [aria-pressed="true"] { background: var(--ink); color: var(--paper) }
+  table { width: 100%; max-width: 30rem; table-layout: fixed; border-collapse: collapse; font: 500 1.0625rem/1 var(--mono); align-self: center }
+  .waits { justify-self: start; padding-inline: var(--s4) }
+  .who { width: 3.4rem }
+  th { text-align: left; font: 500 1rem/1 var(--sans); color: var(--ink-2) }
+  td { height: 2.4rem; padding: 0; text-align: center; border-bottom: 1px solid var(--rule) }
+  [data-row="spy"] td { color: var(--quantum) }
+  .wrong { outline: 3px solid var(--signal); outline-offset: -3px }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: var(--s5) } }
+</style>

@@ -1,26 +1,53 @@
 ---
 description: "A full pure-state vector for n qubits has 2ⁿ amplitudes, one per bit string. Learn what they mean and which bit belongs to each qubit."
-answer: "A full pure-state vector of n qubits has 2ⁿ amplitudes, one for each string of n bits: 00, 01, 10 and 11 for two qubits. An ideal measurement of every qubit as 0 or 1 (the standard basis) gives one string, with probability |amplitude|². A mixed state, a random mix of different states, is not one such vector."
+answer: "Qubits in one definite state, called a pure state, are described in full by a list with one number, an amplitude, for every pattern of 0s and 1s. Each new qubit doubles the length of the list. An ideal measurement of every qubit as 0 or 1 gives just one pattern, and the size of its amplitude, squared, is its chance. A random mix of different states, called a mixed state, is not one such list."
+hook: "Three qubits come with a list of eight numbers. Read them and you get just three bits. What is the list for?"
 myth:
   claim: "50 qubits hold 2⁵⁰ numbers, so a quantum computer reads them all at once."
-  truth: "A full pure-state vector for 50 qubits has 2⁵⁰ amplitude slots, but measuring the qubits in the standard basis gives just one string of 50 bits. Some pure states have shorter descriptions. The amplitudes set the odds; they are not read out."
+  truth: "Measure 50 qubits as 0 or 1 and you get one string of 50 bits, as short as the result of 50 coins. The full pure-state list for 50 qubits does have 2⁵⁰ amplitude slots, but they set the odds and are not read out. Some pure states also have shorter descriptions."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/multi-qubit.ts';
 import Lab from '../../components/stop/Lab.astro';
+import Idea from '../../components/stop/Idea.astro';
+import Doubles from '../../drawings/multi-qubit-doubles.svg';
+import List from '../../drawings/multi-qubit-list.svg';
+import Twice from '../../drawings/multi-qubit-twice.svg';
 import QubitRegister from '../../components/tools/QubitRegister.astro';
+import TwoMachines from '../../components/tools/TwoMachines.astro';
 
 <Depth level="kid">
-Three coins can land in 8 patterns, from heads-heads-heads to tails-tails-tails. Add a fourth coin and there are 16. Each new coin doubles the count.
 
-Qubits have patterns too: 000, 001, 010 and so on, up to 111 for three qubits. For a pure state (one definite quantum state, not a random mix of several), the full list, called a vector, has 8 numbers called amplitudes, one for each pattern. Measure each qubit as 0 or 1 and you get just one pattern. The squared sizes of the amplitudes set the odds (the Born rule). A random mix of states, called a mixed state, needs a different description. Some pure states have a shorter description, such as the product states in this lab, where each qubit is set on its own. The lab calls its row of qubits a register.
+<Idea title="Each new coin doubles the patterns" art={Doubles}>
 
-People must also agree which qubit is written first. Think of a date: in some countries 3/4 means March 4, in others April 3. This site writes qubit 0 on the left. Qiskit, a kit for programming quantum computers, uses qubit 0 on the right in its basis strings.
+Three coins can land in 8 patterns, from three heads to three tails. Add a fourth coin and there are 16. Qubits have patterns too: 000, 001, 010 and so on, up to 111 for three qubits.
 
-The coins are only a picture. A pure state is not the same as a random mix of bit patterns. For example, start two ideal qubits, with no errors, at 0 and use a [Hadamard gate](/learn/hadamard/) on each. All four bit patterns have equal odds, just like a random choice of the four patterns. But use a Hadamard on each again before measuring: the pure state always gives 00, while the random mix still gives equal odds.
+</Idea>
 
-The lab writes states of one qubit as [kets](/learn/dirac-notation/): |0⟩ is 0, |1⟩ is 1, and |+⟩ is what a Hadamard gate makes from 0.
+<Idea title="One number for every pattern" art={List}>
+
+Put three qubits in one definite quantum state, called a pure state. Its full description is a list of 8 numbers, one for each pattern. The numbers are called amplitudes, and the list is called a vector. Measure each qubit as 0 or 1 and you get just one pattern. The size of its amplitude, squared, is the chance of that pattern.
+
+</Idea>
+
+<Idea title="Equal odds can hide a difference" art={Twice}>
+
+Start two ideal qubits, with no errors, at 0 and send each through a [Hadamard gate](/learn/hadamard/). All four patterns are now equally likely, as if someone had picked one at random. Send each qubit through a Hadamard gate once more before you measure. Now the qubits give 00 every time, while a random pick still gives all four equally often.
+
+</Idea>
+
+<Idea title="Some lists have a short version">
+
+When each qubit is set on its own, two numbers for each qubit are enough to describe them all. This is called a product state. Not every state is like that. A random mix of states, called a mixed state, needs a different description.
+
+</Idea>
+
+<Idea title="Agree which qubit comes first">
+
+In some countries 3/4 means March 4, in others April 3. Bit strings have the same trouble. This site writes qubit 0 on the left. Qiskit, a kit for programming quantum computers, writes it on the right in its bit strings.
+
+</Idea>
 
 </Depth>
 
@@ -56,7 +83,55 @@ $$
 The factors use only $2n$ complex coefficients, 2 per qubit, fewer than $2^n$ once $n \ge 3$. The full explicit pure-state vector always has $2^n$ entries; this is neither a minimum storage claim nor a count of independent parameters. Pure states that do not factor are [entangled](/learn/entanglement/). Some special families, such as [stabilizer states](https://www.scottaaronson.com/qclec.pdf#page=252), also have compact descriptions.
 </Depth>
 
-<Lab title="Set the qubits, flip the order" intro="Set each pure qubit, then flip the bit order. See the same 100 shots move to new entries of the pure-state vector." notShown="Mixed or entangled state preparation; this lab uses pure product states only." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Set the qubits, flip the order" model={["Exact simulation", "Sampled from ideal model"]} notShown="Mixed or entangled state preparation; this lab uses pure product states only."
+  goal={'Set each qubit, then change the bit order, and find out what happens to the list and the shots.'}
+  start={'Make a guess, then press "3" under "Number of qubits".'}
+  help={{
+    do: [
+      'Press "3" under "Number of qubits" and count the rows of the list.',
+      'For each qubit press "|+⟩", and watch the amplitudes and the dots.',
+      'Press "Qubit 0 on the right". Where do the shots go?',
+    ],
+    see: [
+      'Each row is one entry of the list: its number, bit string and amplitude, then one dot for each shot that gave that string.',
+      'Small numbers over the strings say which qubit each bit belongs to. The one you last set is underlined.',
+      'The thin line in a row marks the expected count: the chance of that row times 100.',
+    ],
+    learn: 'How long the list is, and what the bit order changes.',
+    signs: [
+      '|0⟩, |1⟩ and |+⟩ are [kets](/learn/dirac-notation/), names for the state of one qubit. |0⟩ is 0, |1⟩ is 1, and |+⟩ is what a [Hadamard gate](/learn/hadamard/) makes from 0.',
+      'The row of qubits is called a register. A shot is a fresh copy of the register with every qubit measured.',
+      'From Core on, a line also shows the state written out, one qubit at a time and then as a sum. Amplitudes are rounded to two decimals.',
+      'Qubits that cannot be set one by one are [entangled](/learn/entanglement/). These labs never make them.',
+    ],
+    model: 'Your browser draws each shot at random by the Born rule, for ideal qubits. Each qubit is set on its own, in a pure state. Mixed and entangled states are not simulated.',
+    answer: 'The list has 2 rows for one qubit, 4 for two, 8 for three and 16 for four. Changing the order changes no result: each shot keeps its bits, now written the other way round, so it can move to a new row.',
+  }}>
   <Guess {...guess} />
   <QubitRegister />
+</Lab>
+
+<Lab title="Compare three bits with three qubits" model={["Exact simulation", "Sampled from ideal model"]} notShown="Entangled states; each qubit is set on its own."
+  goal={'Both have the same eight patterns. Find out what is different.'}
+  start={'Press the first button under "Three bits".'}
+  help={{
+    do: [
+      'Flip the buttons under "Three bits" one at a time until you have seen all eight patterns.',
+      'Press each button under "Three qubits" and watch the squares.',
+      'Press "Read the qubits". What do you get?',
+    ],
+    see: [
+      'For the bits, a full square is the pattern they show now. A small dot is a pattern they have shown before.',
+      'For the qubits, the side of a square is the size of the amplitude. Its area is the chance to read that pattern.',
+      'After a reading, your next press starts the qubits again at 000.',
+    ],
+    learn: 'What three bits and three qubits do with the same patterns.',
+    signs: [
+      '|0⟩ and |+⟩ are [kets](/learn/dirac-notation/). Pressing a qubit puts a [Hadamard gate](/learn/hadamard/) on it: |0⟩ becomes |+⟩, and back.',
+      'An [amplitude](/learn/superposition/) is one number of the list. Square its size and you get the chance of that pattern.',
+    ],
+    model: 'The qubits are ideal and each is set on its own. A reading is drawn at random by the Born rule. A second press of "Read the qubits" gives the same pattern again.',
+    answer: 'Three bits are in one pattern at a time, so you meet the eight one by one. With all three qubits pressed, all eight amplitudes are there at once. A reading still gives only one pattern, three bits, and ends the list.',
+  }}>
+  <TwoMachines />
 </Lab>

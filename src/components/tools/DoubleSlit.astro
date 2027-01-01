@@ -7,29 +7,31 @@ import { SPACING_UM, LAMBDA, WIDTH, SCREEN, EDGE, describe, plainWords } from '.
 
 // start: photons fired when the tool first comes into view (the home hero can pass more). Canvas height: set --ds-h.
 // plain: the home page's words, a full screen at once, and the note about the model behind "How it works".
+// Without it (the lesson), the lab's own "How it works" says what the picture shows (double-slit.mdx).
 interface Props { start?: number; plain?: boolean }
 const { start = 5000, plain = false } = Astro.props;
 const say = plain
   ? { pause: 'Pause', go: 'Go on', more: 'Add 1,000 dots', dots: 'dots', mark: 'Record which slit each photon uses', gap: 'Distance between slit centers' }
   : { pause: 'Pause sampling', go: 'Resume sampling', more: 'Sample 1,000 more', dots: 'detections in window', mark: 'Mark which slit', gap: 'Slit spacing' };
-const Note = plain ? 'details' : Fragment;
 const uid = stableId('ds-', Astro.url.pathname);
 const um0 = plain ? SPACING_UM.start : SPACING_UM.lesson, d0 = um0 / 1000;
-const gaps = Array.from({ length: (SPACING_UM.max - SPACING_UM.min) / SPACING_UM.step + 1 }, (_, i) => (SPACING_UM.min + i * SPACING_UM.step) / 1000);
-const reports = gaps.flatMap((d) => [describe(d, false, 30000), describe(d, true, 30000)]);
+// The room the script keeps at load, so nothing changes size when it runs.
+const report = describe(d0, false, start);
 ---
 <qce-double-slit class:list={["tool", { plain }]} data-start={start} data-say={JSON.stringify(say)} data-plain={plain ? "" : undefined}>
   <figure>
     <canvas aria-hidden="true"></canvas>
-    <figcaption>
-      {plain && <p class="key">Bars count the dots. The line is what quantum theory predicts, on average.</p>}
-      <Note>
-      {plain && <summary>How it works</summary>}
-      Simulated: green light ({Math.round(LAMBDA * 1e6)} nm), slits {WIDTH.toFixed(3)} mm wide, screen {SCREEN / 1000} m away, shown {Math.round(EDGE)} mm each side of center.
-      Equal coherent illumination of both slits, far-field and small-angle model; no real data. Each dot is a simulated detection sampled from the model, conditional on landing in this window. Vertical jitter is for display only.
-      Bars count detections per strip of screen; the line is the Born-rule prediction for that many.
-      </Note>
-    </figcaption>
+    {plain && (
+      <figcaption>
+        <p class="key">Bars count the dots. The line is what quantum theory predicts, on average.</p>
+        <details>
+          <summary>How it works</summary>
+          Simulated: green light ({Math.round(LAMBDA * 1e6)} nm), slits {WIDTH.toFixed(3)} mm wide, screen {SCREEN / 1000} m away, shown {Math.round(EDGE)} mm each side of center.
+          Equal coherent illumination of both slits, far-field and small-angle model; no real data. Each dot is a simulated detection sampled from the model, conditional on landing in this window. Vertical jitter is for display only.
+          Bars count detections per strip of screen; the line is the Born-rule prediction for that many.
+        </details>
+      </figcaption>
+    )}
   </figure>
 
   <p class="count"><span class="doto" data-n>0</span> {say.dots}</p>
@@ -45,7 +47,7 @@ const reports = gaps.flatMap((d) => [describe(d, false, 30000), describe(d, true
     </div>
     <input id={`${uid}-d`} type="range" min={SPACING_UM.min} max={SPACING_UM.max} step={SPACING_UM.step} value={um0} aria-valuetext={`${d0.toFixed(2)} millimeters`} />
   </div>
-  <p class="tool-readout" aria-live="polite" data-room={plain ? undefined : room(reports)}>{plain ? plainWords(d0, false) : describe(d0, false)}</p>
+  <p class="tool-readout" aria-live="polite" data-room={plain ? undefined : room([report])}>{plain ? plainWords(d0, false) : describe(d0, false)}</p>
 </qce-double-slit>
 
 <script>
@@ -243,6 +245,8 @@ const reports = gaps.flatMap((d) => [describe(d, false, 30000), describe(d, true
   .plain summary { width: fit-content; min-height: 1.75rem; padding-block: .25rem; font-weight: 600; color: var(--signal); cursor: pointer }
   .count { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; color: var(--ink-2) }
   .count .doto { font-size: clamp(2rem, 1.6rem + 2vw, 3rem); line-height: 1; color: var(--ink) }
+  /* Narrow: the words always stand under the number. Beside it they fit by a few pixels, and a wider font wraps them late. */
+  @container (max-width: 17rem) { qce-double-slit:not(.plain) .count { flex-direction: column } }
 
   .switch { position: relative; display: inline-flex; align-items: center; gap: .7rem; min-height: 2.75rem; cursor: pointer }
   .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0 }

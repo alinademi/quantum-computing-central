@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle class="teal" cx="24" cy="38" r="17"/><path class="teal" d="M24 38V25"/>
+<path d="M46 38h14m-4 -4l4 4l-4 4"/>
+<circle class="copper" cx="80" cy="38" r="17"/><path class="copper" d="M80 38h13"/>
+<path d="M100 38h14m-4 -4l4 4l-4 4"/>
+<circle class="teal" cx="136" cy="38" r="17"/><path class="teal" d="M136 38V25"/>
+<text x="53" y="74">gate</text>
+<text x="107" y="74">undo</text>
+</svg>

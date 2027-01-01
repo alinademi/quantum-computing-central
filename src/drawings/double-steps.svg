@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle class="teal" cx="19" cy="45" r="13"/><circle class="teal" cx="60" cy="45" r="13"/><circle class="teal" cx="101" cy="45" r="13"/><circle class="copper" cx="141" cy="45" r="13"/>
+<text x="19" y="49">1</text><text x="60" y="49">2</text><text x="101" y="49">4</text><text x="141" y="49">8</text>
+<path d="M19 27Q39 8 58 27M60 27Q80 8 99 27M101 27Q121 8 139 27M52 24l6 3l1 -7M93 24l6 3l1 -7M133 24l6 3l1 -7"/>
+<text x="39" y="74">1</text><text x="80" y="74">2</text><text x="121" y="74">3</text>
+</svg>

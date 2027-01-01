@@ -41,7 +41,7 @@ const kets = Array.from({ length: 181 }, (_, t) => Array.from({ length: 360 }, (
       </fieldset>
 
       <dl class="views">
-        <div><dt class="label">State</dt><dd><code data-ket data-room={room(kets)}>{ket(T0, P0)}</code></dd></div>
+        <div class="from-core"><dt class="label">State</dt><dd><code data-ket data-room={room(kets)}>{ket(T0, P0)}</code></dd></div>
         <div><dt class="label">Point (x, y, z)</dt><dd><code data-vec>{vecText(pointOf(T0, P0))}</code></dd></div>
       </dl>
 
@@ -61,8 +61,7 @@ const kets = Array.from({ length: 181 }, (_, t) => Array.from({ length: 360 }, (
     </div>
   </div>
 
-  <p class="tool-readout" aria-live="polite" data-room={room(reports)}>{describe(T0, P0)}</p>
-  <p class="key">Faint dots only draw the sphere; they are not measurements. The large dot is the state. Arcs mark θ, down from |0⟩, and φ, around from |+⟩. Under the sphere, each of the {COPIES} dots is a fresh copy measured once: filled gave 0, open gave 1. Each copy keeps its own random draw, so moving θ flips dots instead of re-rolling them. A named state slides into place only so you can follow it; the path is not a gate. Drag the sphere, or use the view sliders, to turn it. Numbers are rounded.</p>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports)}>{describe(T0, P0)} {COPIES} fresh copies are measured, each once, and their counts are written here.</p>
 </qce-bloch-sphere>
 
 <script>
@@ -176,7 +175,6 @@ const kets = Array.from({ length: 181 }, (_, t) => Array.from({ length: 360 }, (
   .stage { display: grid; gap: var(--s3); align-content: start; min-width: 0 }
   canvas { aspect-ratio: 4 / 5; max-width: 26rem; justify-self: center; touch-action: pan-y; cursor: grab }
   canvas:active { cursor: grabbing }
-  .key { font-size: .875rem; color: var(--ink-2); max-width: var(--read) }
   .tool-controls { display: grid; gap: var(--s4); align-content: start; align-items: start; min-width: 0 }
   fieldset { display: grid; gap: var(--s3); min-width: 0; margin: 0; padding: 0; border: 0 }
   legend { padding: 0; margin-bottom: var(--s2) }

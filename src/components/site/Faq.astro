@@ -1,7 +1,7 @@
 ---
 // Question and answer pairs: each question is a heading, each answer one paragraph. The same text goes into FAQPage JSON-LD.
 import type { SiteQa } from '../../lib/faq.ts';
-// `rows` is the FAQ page: each question is a section heading over a line, with its answer beside it on a wide screen.
+// `rows` is the FAQ page: each question is a large heading over a line, with its answer beside it on a wide screen.
 interface Props { items: SiteQa[]; level: 2 | 3; rows?: boolean }
 const { items, level, rows } = Astro.props;
 const H = `h${level}` as const;

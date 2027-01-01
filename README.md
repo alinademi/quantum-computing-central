@@ -29,6 +29,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licenses
 
-Code is under the [MIT license](LICENSE). Written content is under [CC BY 4.0](LICENSE-CONTENT.md).
-The logo and the pictures are not under an open license.
+Code is under the [MIT license](LICENSE). Written content and the drawings in the lessons are under [CC BY 4.0](LICENSE-CONTENT.md).
+The logo, the share picture and the home page pictures are not under an open license.
 Paths are in [LICENSES.md](LICENSES.md).

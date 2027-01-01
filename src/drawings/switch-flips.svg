@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle class="copper fill" cx="40" cy="38" r="15"/>
+<circle class="teal" cx="118" cy="38" r="15"/>
+<path d="M61 38h30m-6 -6l6 6l-6 6"/>
+<path class="teal" d="M139 27a16 16 0 0 1 0 22m0 0v-8m0 8h8"/>
+<text x="40" y="76">on</text>
+<text x="118" y="76">flips</text>
+</svg>

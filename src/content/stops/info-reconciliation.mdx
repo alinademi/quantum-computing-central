@@ -1,27 +1,52 @@
 ---
 description: "How two nearly equal keys are made equal over a public line, how much that must leak, and how Cascade and LDPC codes compare."
-answer: "Information reconciliation fixes the differences between two raw keys by sending check information over a public channel. Whatever is sent tells a spy something, so it is counted and later removed. With one message and many independent errors at rate Q, about n times h(Q) bits is the least that can work."
+answer: "Information reconciliation is how two people fix the differences between their copies of a secret key, by sending check information that others can hear. What they send can tell a spy something, so they count it and later shorten the key to make up for it. For long keys with mistakes at random places, a single message has to be longer when mistakes are more common."
+hook: "You and a friend have the same long list, except for a few mistakes. How can you fix them while a stranger listens?"
 myth:
   claim: "Correcting errors in public gives the key away."
-  truth: "r bits sent in public raise a spy's best chance of guessing the key at most 2 to the r times. The bits are counted and the key is shortened to make up for them."
+  truth: "Say you send three odd or even answers out loud. A stranger's best chance of guessing the key grows at most 8 times: at most twice for each answer. So you count the answers and shorten the key to make up for them."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import KeyTwoLists from '../../drawings/key-two-lists.svg';
+import HalvingBlock from '../../drawings/halving-block.svg';
 import CalcLab from '../../components/tools/CalcLab.astro';
+import HuntErrors from '../../components/tools/HuntErrors.astro';
 import { mathLab, guess } from '../../lib/sims/info-reconciliation.ts';
 
 <Depth level="kid">
 
-Two friends each have a long list of heads and tails. The lists are meant to be the same, but a few places differ. They want to make them match by talking across a room where a stranger can hear, saying as little as they can.
+<Idea title="A few places on your lists differ" art={KeyTwoLists}>
 
-Reading the whole list aloud would fix it, and give the stranger everything. So they say something smaller. "In your first ten places, is the number of heads odd or even?" If the answers differ, something there is wrong. They ask about half of those places, then half again, until they find the wrong one. That method is called Cascade.
+You and a friend each have a long list of heads and tails. The lists should be the same, but a few places differ. You want to make them match by talking across a room where a stranger can hear, and to say as little as you can.
 
-Another way is to send one long batch of such odd-or-even answers, chosen so that the places can be worked out from them. Those are called LDPC codes. The lab sends three such answers about seven bits: is the number of 1s in a chosen group odd (1) or even (0)? These three are its "check bits", or "check value".
+</Idea>
 
-The stranger hears every answer, so the friends count them and later make their secret shorter to match. They also need to be sure that it really is their friend speaking. That is a separate job.
+<Idea title="Ask if a count is odd or even">
 
-Where the picture breaks: real lists have many thousands of places, and computers choose the questions.
+Reading the whole list aloud would fix it, and give the stranger everything. So you ask something smaller: in your first ten places, is the number of heads odd or even? If your friend's answer differs from yours, something there is wrong.
+
+</Idea>
+
+<Idea title="Halve the group to find a mistake" art={HalvingBlock}>
+
+Now ask about half of those places, then half again, until you reach one wrong place. This is the heart of a method called Cascade.
+
+</Idea>
+
+<Idea title="Or send many answers at once">
+
+Another way is to send one long batch of odd or even answers. The groups are chosen so that your friend can usually work out the wrong places from them. Methods like this are called LDPC codes.
+
+</Idea>
+
+<Idea title="The stranger hears every answer">
+
+So you count the answers and later make your secret shorter to match. You also need to be sure that it really is your friend who is speaking. That is a separate job. Real lists have many thousands of places, and computers choose the questions.
+
+</Idea>
 
 </Depth>
 
@@ -63,7 +88,51 @@ where $h(Q) = -Q\log_2 Q - (1-Q)\log_2(1-Q)$. Proof: $\ell \ge H(M) \ge I(X;M\mi
 
 </Depth>
 
-<Lab title="Three bits that find one error" intro="Type Alice's seven bits and choose where Bob's differ. See the check values, the place Bob flips and what is left wrong." model="Math calculation" notShown="Long codes, Cascade, the final check, authentication and privacy amplification.">
+<Lab title="Hunt the errors" model="Classical demo"
+  goal={'Some of Bob\'s bits are wrong. Make his list the same as Alice\'s, which you never see.'}
+  start={'Press "Ask" next to the first block.'}
+  help={{
+    do: [
+      'Press "Ask". While a block differs, press its button again, until it offers to flip a bit. Flip it.',
+      'Do this for all four blocks. Then press "Check all 16".',
+      'Press "Pass 2: mixed" and go on. After each flip, look at both passes again.',
+    ],
+    see: [
+      'Each small box is a place and Bob\'s bit. An ask compares a group with Alice\'s, in public.',
+      '"Told the stranger" counts the answers that are news. One that follows from earlier answers counts 0.',
+      'A heavy frame marks the part being halved, a double frame a flipped bit.',
+    ],
+    learn: 'How odd or even questions find wrong bits.',
+    signs: [
+      'An ask is one question: is the number of 1s in this group odd or even, like Alice\'s? The answer is called a parity.',
+      'Pass 2 takes the same 16 bits and mixes them into two groups of 8.',
+    ],
+    answer: 'A block with two wrong bits looks fine, because its count is still right. Mixing the bits can split them up. After you fix one, the old block shows that the other is still there.',
+    model: 'Real Cascade uses much longer blocks and more passes. The last check also tells a little, and that is not counted.',
+  }}>
+  <HuntErrors />
+</Lab>
+
+<Lab title="Fix Bob's bits with three check bits" model="Math calculation" notShown="Long codes, Cascade, the final check, authentication and privacy amplification."
+  goal={'Alice sends only three check bits. Find out when they are enough for Bob to fix his seven bits.'}
+  start={'Make a guess, then press "Calculate".'}
+  help={{
+    do: [
+      'Press "Calculate". Compare "Alice\'s check value, sent in public" with "Bob\'s check value".',
+      'Under "Positions where Bob\'s bits differ", type 2. Calculate and read "Position Bob flips".',
+      'Now type 5 6 there and read "Places still different".',
+    ],
+    see: [
+      'Places are numbered 1 to 7, from the left.',
+      'Of all these bits, only Alice\'s three check bits go over the public line.',
+    ],
+    learn: 'How a few check bits can point to a wrong place.',
+    signs: [
+      'A check bit says whether the number of 1s in a chosen group of places is odd (1) or even (0). The three together are the check value.',
+      'To get the check value, write in binary the number of each place that holds a 1. In each column, write 1 for an odd count of ones, else 0.',
+    ],
+    answer: 'With one wrong bit, Bob flips the right place. With two, the check bits point to a third place, and he ends with three wrong bits.',
+  }}>
   <Guess {...guess} />
   <CalcLab id="info-reconciliation" lab={mathLab} />
 </Lab>

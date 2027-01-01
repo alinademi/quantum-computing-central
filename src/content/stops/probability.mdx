@@ -1,27 +1,58 @@
 ---
 description: "Work with chances, conditional probability, independent events, average values and spread in finite distributions."
-answer: "In a finite probability model, outcomes have nonnegative chances that sum to one. Event chances add outcome chances; dependence, mean and spread describe how results relate and vary."
+answer: "Each thing that can happen gets a share of one whole chance. The chance of an event is the sum of the shares of the ways it can happen. Learning one fact can change the chance of another. The average says where the numbers center, and the spread says how far they stray."
+hook: "A friend peeks at half of your card and tells you. Does that change your chances for the other half?"
 myth:
   claim: "Two fair bits must be independent."
-  truth: "A bag with equally likely labels 00 and 11 gives each bit a fair chance of 1, but knowing one bit tells you the other."
+  truth: "Picture a bag with two cards, 00 and 11, each as likely as the other. Each mark is 1 half of the time, so both are fair. Yet once you know one mark, you know the other."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import FourCards from '../../drawings/four-cards.svg';
+import TwoCardsLeft from '../../drawings/two-cards-left.svg';
 import MathLab from '../../components/tools/MathLab.astro';
+import TwoWholes from '../../components/tools/TwoWholes.astro';
 import { mathLab, guess } from '../../lib/sims/probability.ts';
 
 <Depth level="kid">
 
-Put cards marked 00, 01, 10 and 11 into a bag, one of each. Pick one uniformly at random (each card has the same chance). Each of the four labels is a possible result, with chance one quarter. Their chances add up to one whole. To ask whether the first mark is 1, count the two matching cards. The chance is one half.
+<Idea title="Four cards share one whole chance" art={FourCards}>
 
-Now suppose a friend tells you the second mark is 1. Keep only those cards in mind. One of the two left has its first mark also 1, so the chance stays one half. The two marks are independent in this bag: learning the second mark does not change the chance of the first. With only cards 00 and 11, the two marks still have equal chances of being 1, but learning the second is 1 tells you the first is 1 for sure. If no card has second mark 1, asking for the chance given that mark makes no sense. The chance of two things at once is called their joint chance. The chance of one thing once you know another is a conditional chance.
+Put four cards in a bag, marked 00, 01, 10 and 11. Draw one without looking, so that each card has the same chance. That chance is one quarter, and the four quarters add up to one whole.
 
-Count the ones on each of the four original cards. The counts are 0, 1, 1 and 2, whose average is 1. To measure spread, square each count's distance from the average; the square distances are 1, 0, 0 and 1. Their average is one half. This average is called the variance. The standard deviation is the square root of that half. A bag with only one kind of card has no spread in its count of ones.
+Is the first mark 1? Two of the four cards say yes, so the chance is one half.
 
-The bag picture needs equally likely cards. For repeated independent draws, replace each card and make a fresh random choice independent of earlier draws. Not every real experiment uses cards or has equally likely result labels. The average describes the chances, not what a single draw must give.
+</Idea>
 
-The lab calls the cards tickets, their counts weights, and the two marks bits. A bit is "set" when it is 1.
+<Idea title="A hint can leave your chance as it was" art={TwoCardsLeft}>
+
+Your friend peeks and says that the second mark is 1. Now only 01 and 11 are possible. One of these two has 1 as its first mark, so the chance is still one half. The hint told you nothing about the first mark, and we say that the two marks are independent.
+
+</Idea>
+
+<Idea title="A hint can also settle it">
+
+Now the bag holds only 00 and 11. The first mark is still 1 half of the time. But when your friend says the second mark is 1, you know that the first is 1 too.
+
+A chance you work out after a hint is called a conditional chance. The chance that two things are both true is their joint chance. If no card has 1 as its second mark, that hint cannot come, and there is no chance to work out after it.
+
+</Idea>
+
+<Idea title="The average is taken over all the cards">
+
+Go back to the four cards and count the 1s on each: 0, 1, 1 and 2. The average of these counts is 1. One draw can still give 0 or 2. The average tells you about many draws together.
+
+</Idea>
+
+<Idea title="Spread is how far the cards are from the average">
+
+The four counts are 1, 0, 0 and 1 away from the average. Multiply each distance by itself and take the average, and you get one half. This number is called the variance, and its square root is the standard deviation. In a bag with only one kind of card the spread is zero.
+
+The bag only works like this when every card is equally likely. To draw again, put the card back and mix afresh, so that one draw has no effect on the next. Many real experiments have no cards and no equal chances.
+
+</Idea>
 
 </Depth>
 
@@ -52,9 +83,54 @@ In the lab $\Omega=\{00,01,10,11\}$ and each probability is its integer ticket c
 
 </Depth>
 
-Used in [probabilistic bits](/learn/probabilistic-bits/), [partial measurement](/learn/partial-measurement/) and [expectation values](/learn/expectation-values/), where the probabilities of quantum outcomes describe what we can read.
+You meet this again in [bits and coins](/learn/probabilistic-bits/), [measuring one of two qubits](/learn/partial-measurement/) and [expectation values](/learn/expectation-values/), where chances say what a quantum measurement gives.
 
-<Lab title="Calculate chances and spread" intro="Change how many tickets carry each of the four labels. Every ticket is equally likely. Compare the joint and conditional chances of their bits, and the average and spread of the number of ones." model="Math calculation">
+<Lab title="Ask the same question both ways round" model="Math calculation"
+  goal={'Two questions sound alike. Find settings where both have the same chance.'}
+  start={'Move "First bit is 1" to the right.'}
+  help={{
+    do: [
+      'Move "First bit is 1" and watch the two bars.',
+      'Move "Second bit is 1, if the first is 0" and watch them again.',
+      'Make both bars show the same percent. Then read the four areas under the square.',
+    ],
+    see: [
+      'The square holds all pairs of bits, and each area is a chance. Each bar is one whole, stretched to the same length.',
+      'The first slider moves the cut from left to right, the second one the cut in the right column. In the left column it stays at 90%.',
+      'Percents are rounded.',
+    ],
+    learn: 'What happens to a chance when you swap the two things in it.',
+    signs: [
+      'A bit is one mark, 0 or 1. Each card here has two of them.',
+      'A "whole" is the group you count inside, such as all pairs whose first bit is 1.',
+    ],
+    answer: 'The two chances are equal when the first bit is 1 as often as the second. Then the areas "only first 1" and "only second 1" are the same size. If not, one piece is shared by two wholes of different sizes.',
+  }}>
+  <TwoWholes />
+</Lab>
+
+<Lab title="Calculate chances and spread" model="Math calculation"
+  goal={'Find out how the cards in the bag set the chances, the average and the spread.'}
+  start={'Make a guess, then press "Calculate".'}
+  help={{
+    do: [
+      'Press "Calculate" with one card of each kind, and read the lines.',
+      'Set "Tickets marked 01" and "Tickets marked 10" to 0 and calculate again. Read "Chance of A given B".',
+      'Try other counts. "Reset" brings the first ones back.',
+    ],
+    see: [
+      'A ticket is a card, and all are equally likely. A is "the first bit is 1", B is "the second is 1".',
+      '"Chance of A given B" is the chance of A once you know B.',
+      'The last three lines are about the number of 1s on a card.',
+    ],
+    learn: 'What changes when you put more of one card in the bag.',
+    signs: [
+      'A bit is "set" when it is 1. The number of tickets with one mark is its weight.',
+      '"Chance of both A and B" is also called their joint chance.',
+      '1/4 means one of four equal parts. √ means the square root.',
+    ],
+    answer: 'With one card of each kind, both bits are 1 with chance 1/4, and A and B are independent. With only 00 and 11, A given B is 1, so they are not. The average stays 1, and the variance grows from 1/2 to 1.',
+  }}>
   <Guess {...guess} />
   <MathLab id="probability" lab={mathLab} />
 </Lab>

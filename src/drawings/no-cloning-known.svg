@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<rect x="8" y="24" width="56" height="42" rx="6"/><text x="36" y="43">how it</text><text x="36" y="58">was made</text>
+<path d="M68 45H96M90 40L96 45L90 50"/>
+<circle class="copper" cx="124" cy="24" r="17"/><circle class="copper" cx="124" cy="66" r="17"/>
+<text x="124" y="28">qubit</text><text x="124" y="70">qubit</text>
+</svg>

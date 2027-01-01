@@ -1,0 +1,142 @@
+---
+// A Mach-Zehnder box whose second beam splitter the reader adds or leaves out only after the photon is inside.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { BATCH, PHASE, READY, reports } from '../../lib/learn/mach-zehnder.ts';
+const id = stableId('cl-', Astro.url.pathname);
+const phases = Array.from({ length: PHASE.max / PHASE.step + 1 }, (_, i) => i * PHASE.step);
+const px = (deg: number) => 46 + (deg / PHASE.max) * 260;
+---
+<qce-choose-late class="tool">
+  <div class="cols">
+    <svg class="box" viewBox="0 0 320 196" role="img" aria-label="A box with two arms. BS2 not chosen yet." data-state="ready">
+      <path class="beam" d="M40 38L100 98L160 38L280 158M100 98L160 158L280 38" />
+      <path class="mirror" d="M146 38H174M146 158H174" />
+      <path class="splitter" d="M82 98H118" />
+      <g class="bs2"><path class="splitter" d="M202 98H238" /></g>
+      <g class="ask"><circle cx="220" cy="98" r="13" /><text x="220" y="103">?</text></g>
+      <circle class="source" cx="40" cy="38" r="7" />
+      <g class="det" data-d="0"><circle cx="280" cy="38" r="15" /><text x="280" y="43">D0</text><text class="click" x="280" y="17">click</text></g>
+      <g class="det" data-d="1"><circle cx="280" cy="158" r="15" /><text x="280" y="163">D1</text><text class="click" x="280" y="188">click</text></g>
+      <g class="photon"><circle cx="134" cy="64" r="7" /><circle cx="134" cy="132" r="7" /></g>
+      <text x="40" y="22">source</text><text x="92" y="126">BS1</text><text x="127" y="166">φ</text>
+      <text x="220" y="136" data-bs2>BS2 ?</text>
+    </svg>
+    <div class="side">
+      <div class="buttons">
+        <button type="button" class="btn btn-sm" data-send>Send a photon</button>
+        <button type="button" class="btn btn-sm btn-line" data-choose="in" aria-disabled="true">Put BS2 in</button>
+        <button type="button" class="btn btn-sm btn-line" data-choose="out" aria-disabled="true">Leave it out</button>
+        <button type="button" class="btn btn-sm btn-line" data-batch>{BATCH} more, coin picks</button>
+      </div>
+      <div class="group">
+        <div class="row"><label for={`${id}-phi`}>Phase φ in the lower arm</label><output for={`${id}-phi`}>{PHASE.start}°</output></div>
+        <input id={`${id}-phi`} type="range" min={PHASE.min} max={PHASE.max} step={PHASE.step} value={PHASE.start} aria-valuetext={`${PHASE.start} degrees`} />
+      </div>
+    </div>
+    <svg class="plot" viewBox="0 0 320 176" aria-hidden="true">
+      <path class="grid" d="M46 24H306M46 84H306" />
+      <path class="axis" d="M46 18V144H312" />
+      <text x="4" y="12" class="start">Share of clicks at D1</text>
+      <text x="40" y="28" class="end">100%</text><text x="40" y="88" class="end">50%</text><text x="40" y="148" class="end">0</text>
+      <text x={px(0)} y="160">0°</text><text x={px(180)} y="160">180°</text><text x={px(360)} y="160">360°</text>
+      <text x="176" y="174">φ</text>
+      {phases.map((d) => <circle class="in" data-in={d} cx={px(d)} cy="0" r="4.5" />)}
+      {phases.map((d) => <rect class="out" data-out={d} x={px(d) - 4.5} y="0" width="9" height="9" />)}
+    </svg>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{READY}</p>
+</qce-choose-late>
+
+<script>
+  import { INSIDE, PHASE, READY, batch, count, report, shoot, type Choice, type Tally } from '../../lib/learn/mach-zehnder.ts';
+  import { rng } from '../../lib/quantum.ts';
+
+  class ChooseLate extends HTMLElement {
+    connectedCallback() {
+      const box = this.querySelector<SVGElement>('.box')!, phi = this.querySelector<HTMLInputElement>('input')!;
+      const words = this.querySelector('.tool-readout')!, label = box.querySelector('[data-bs2]')!;
+      const send = this.querySelector<HTMLButtonElement>('[data-send]')!, choose = [...this.querySelectorAll<HTMLButtonElement>('[data-choose]')];
+      const rand = rng(Math.floor(Math.random() * 2 ** 32));
+      let tally: Tally = {}, inside = false;
+      const set = (state: 'ready' | 'inside' | Choice, d1?: boolean) => {
+        inside = state === 'inside';
+        box.dataset.state = state;
+        box.querySelectorAll<SVGElement>('.det').forEach((det) => det.toggleAttribute('data-click', d1 !== undefined && +det.dataset.d! === +d1));
+        label.textContent = state === 'in' ? 'BS2 in' : state === 'out' ? 'BS2 out' : 'BS2 ?';
+        box.setAttribute('aria-label', `A box with two arms. ${state === 'ready' ? 'BS2 not chosen yet.' : state === 'inside' ? 'The photon is past BS1, with an amplitude in each arm. BS2 not chosen yet.' : `BS2 ${state}. D${+d1!} clicked.`}`);
+        for (const b of choose) b.setAttribute('aria-disabled', String(!inside));
+        send.setAttribute('aria-disabled', String(inside));
+      };
+      const plot = () => {
+        for (const bs2 of ['in', 'out'] as const) for (let d = PHASE.min; d <= PHASE.max; d += PHASE.step) {
+          const [k, n] = count(tally, d, bs2), mark = this.querySelector<SVGElement>(`[data-${bs2}="${d}"]`)!;
+          mark.style.visibility = n ? 'visible' : 'hidden';
+          if (n) mark.setAttribute(bs2 === 'in' ? 'cy' : 'y', String(144 - (k / n) * 120 - (bs2 === 'in' ? 0 : 4.5)));
+        }
+      };
+      send.addEventListener('click', () => { if (inside) return; set('inside'); words.textContent = INSIDE; });
+      for (const b of choose) b.addEventListener('click', () => {
+        if (!inside) return;
+        const bs2 = b.dataset.choose as Choice, shot = shoot(tally, +phi.value, bs2, rand);
+        tally = shot.tally;
+        set(bs2, shot.d1); plot(); words.textContent = report(tally, +phi.value, shot.d1);
+      });
+      this.querySelector('[data-batch]')!.addEventListener('click', () => { tally = batch(tally, +phi.value, rand); set('ready'); plot(); words.textContent = report(tally, +phi.value); });
+      phi.addEventListener('input', () => {
+        this.querySelector('output')!.textContent = `${phi.value}°`;
+        phi.setAttribute('aria-valuetext', `${phi.value} degrees`);
+        set('ready');
+        words.textContent = Object.keys(tally).length ? report(tally, +phi.value) : READY;
+      });
+      set('ready'); plot();
+    }
+  }
+  if (!customElements.get('qce-choose-late')) customElements.define('qce-choose-late', ChooseLate);
+</script>
+
+<style>
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-items: start }
+  .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-width: 0 }
+  .box, .plot { display: block; width: 100%; max-width: 27rem; margin-inline: auto }
+  text { font: 500 13px var(--sans); fill: var(--ink-2); text-anchor: middle }
+  .plot text.start { text-anchor: start }
+  .plot text.end { text-anchor: end }
+  .beam { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 1 5; stroke-linecap: round }
+  .mirror { stroke: var(--ink); stroke-width: 4 }
+  .splitter { stroke: var(--ink); stroke-width: 4; stroke-dasharray: 8 6 }
+  .source { fill: var(--ink) }
+  .det circle { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.5 }
+  .det text { fill: var(--ink) }
+  .det[data-click] circle { fill: var(--signal); stroke: var(--signal) }
+  .det[data-click] text { fill: var(--paper) }
+  .det .click { fill: var(--ink); visibility: hidden }
+  .det[data-click] .click { fill: var(--ink); visibility: visible }
+  .photon { fill: var(--signal); opacity: .6; visibility: hidden }
+  .ask circle { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 3 3 }
+  .ask text { fill: var(--ink) }
+  .bs2 { visibility: hidden }
+  [data-state="inside"] .photon { visibility: visible }
+  [data-state="in"] .bs2 { visibility: visible }
+  [data-state="in"] .ask, [data-state="out"] .ask { visibility: hidden }
+  .buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: var(--s2) }
+  .buttons .btn { justify-content: center; text-align: center; min-height: 2.75rem }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--s2) }
+  .grid { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 4 }
+  .axis { fill: none; stroke: var(--rule); stroke-width: 1.5 }
+  .in { fill: var(--signal); visibility: hidden }
+  .out { fill: none; stroke: var(--quantum); stroke-width: 2; visibility: hidden }
+  @container (min-width: 38rem) {
+    .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s5) }
+    .box { grid-area: 1 / 1 }
+    .side { grid-area: 1 / 2 }
+    .plot { grid-area: 2 / 1 / auto / -1 }
+  }
+  @media (forced-colors: active) {
+    .beam, .mirror, .splitter, .det circle, .ask circle, .axis, .grid, .out { stroke: CanvasText }
+    text, .source, .photon, .in { fill: CanvasText }
+    .det[data-click] circle { fill: Highlight }
+    .det[data-click] text { fill: HighlightText }
+    .det[data-click] .click { fill: CanvasText }
+  }
+</style>

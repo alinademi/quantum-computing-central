@@ -1,0 +1,89 @@
+---
+// Two arrows of equal length, tip to tail. The reader turns the second one, and the length of the sum draws its own curve.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { START, TURN, report, reports } from '../../lib/learn/vectors.ts';
+const id = stableId('ts-', Astro.url.pathname);
+const grid = Array.from({ length: 12 * 7 }, (_, i) => [20 + 20 * (i % 12), 10 + 20 * Math.floor(i / 12)]);
+const heads = [['ink', 'var(--ink)', 9], ['w', 'var(--quantum)', 9], ['sum', 'var(--signal)', 16]] as const;
+---
+<qce-turn-second class="tool">
+  <div class="cols">
+    <svg class="arrows" viewBox="0 0 260 150" aria-hidden="true">
+      <defs>{heads.map(([n, c, s]) => <marker id={`${id}-${n}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth={s} markerHeight={s} markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style={`fill:${c}`} /></marker>)}</defs>
+      {grid.map(([x, y]) => <circle cx={x} cy={y} r="1" />)}
+      <line class="sum" marker-end={`url(#${id}-sum)`} />
+      <circle class="nought" cx="20" cy="110" r="6" />
+      <line class="v" x1="20" y1="110" x2="120" y2="110" marker-end={`url(#${id}-ink)`} />
+      <line class="w" x1="120" y1="110" marker-end={`url(#${id}-w)`} />
+      <text x="70" y="130">first</text><text class="tag">second</text>
+    </svg>
+    <svg class="chart" viewBox="0 0 260 150" aria-hidden="true">
+      <path class="axis" d="M34 10V122H248" /><path class="one" d="M34 66H248" />
+      <text x="28" y="14" class="end">10</text><text x="28" y="70" class="end">5</text><text x="28" y="126" class="end">0</text>
+      <text x="244" y="60" class="end">one arrow</text>
+      <text x="38" y="142">0°</text><text x="141" y="142">90°</text><text x="240" y="142">180°</text>
+      <g data-seen></g><circle class="now" r="5" />
+    </svg>
+  </div>
+  <div class="group">
+    <div class="row"><label for={`${id}-t`}>Turn the second arrow</label><output for={`${id}-t`}>{START}°</output></div>
+    <input id={`${id}-t`} name="turn" type="range" {...TURN} value={START} aria-valuetext={`${START} degrees`} />
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(START)}</p>
+</qce-turn-second>
+
+<script>
+  import { report, second, sum } from '../../lib/learn/vectors.ts';
+
+  class TurnSecond extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!, slider = $<HTMLInputElement>('input'), seen = $('[data-seen]');
+      const set = (el: Element, box: Record<string, number>) => { for (const [k, v] of Object.entries(box)) el.setAttribute(k, v.toFixed(2)); };
+      const tried = new Set<number>();
+      const draw = () => {
+        const turn = +slider.value, [x, y] = second(turn), tip = { x: 120 + 20 * x, y: 110 - 20 * y };
+        set($('.w'), { x2: tip.x, y2: tip.y });
+        set($('.sum'), { x1: 20, y1: 110, x2: tip.x, y2: tip.y });
+        this.toggleAttribute('data-nought', turn === 180);
+        // The word stands beside the middle of the arrow, on its outer side.
+        set($('.tag'), { x: 120 + 10 * x + 4 * y + 2, y: 110 - 10 * y + 4 * x });
+        const at = { cx: 34 + (214 * turn) / 180, cy: 122 - 11.2 * sum(turn) };
+        set($('.now'), at);
+        if (!tried.has(turn)) {
+          tried.add(turn);
+          const p = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          p.setAttribute('class', 'seen'); p.setAttribute('r', '3'); set(p, at); seen.append(p);
+        }
+        $('output').textContent = `${turn}°`;
+        slider.setAttribute('aria-valuetext', `${turn} degrees`);
+        $('.tool-readout').textContent = report(turn);
+      };
+      slider.addEventListener('input', draw);
+      draw();
+    }
+  }
+  if (!customElements.get('qce-turn-second')) customElements.define('qce-turn-second', TurnSecond);
+</script>
+
+<style>
+  .cols, .group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3) }
+  .group { gap: var(--s1); width: 100%; max-width: 32rem }
+  .row { display: flex; justify-content: space-between; gap: var(--s2) }
+  svg { display: block; width: 100%; max-width: 26rem; margin-inline: auto }
+  circle { fill: var(--rule) }
+  line { stroke-width: 2.5; stroke-linecap: round }
+  .v { stroke: var(--ink) }
+  .w { stroke: var(--quantum) }
+  .sum { stroke: var(--signal); stroke-width: 7; opacity: .75 }
+  .nought { fill: var(--signal); visibility: hidden }
+  [data-nought] .nought { visibility: visible }
+  [data-nought] .sum { visibility: hidden }
+  text { font: 500 12px var(--sans); fill: var(--ink-2); text-anchor: middle }
+  .end { text-anchor: end }
+  .axis, .one { fill: none; stroke: var(--ink-2); stroke-width: 1 }
+  .one { stroke-dasharray: 4 4 }
+  .chart :global(.seen) { fill: var(--signal); opacity: .6 }
+  .now { fill: var(--signal); stroke: var(--ink); stroke-width: 1.5 }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s5) } }
+</style>

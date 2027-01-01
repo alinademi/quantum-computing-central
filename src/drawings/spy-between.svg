@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<text x="22" y="66">Alice</text><text x="80" y="66">spy</text><text x="138" y="66">Bob</text>
+<rect class="copper" x="64" y="20" width="32" height="28" rx="6"/>
+<circle class="teal fill" cx="22" cy="34" r="8"/><circle class="teal" cx="138" cy="34" r="8"/>
+<path class="teal" d="M36 34H56M50 28L56 34L50 40M104 34H124M118 28L124 34L118 40"/>
+<circle class="copper fill" cx="80" cy="34" r="3"/>
+</svg>

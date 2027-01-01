@@ -1,12 +1,13 @@
 ---
 // Top of a lesson, on midnight: breadcrumb, title, direct answer, level word, and where the lesson is on its path.
+// A lesson with a `hook` shows that question at Overview and the answer at Core and Deep dive (DepthDial.astro). Both stay in the HTML.
 // Its lower edge holds the reading level tabs (DepthDial.astro), which StopLayout.astro puts right after it.
 import PageTop from '../site/PageTop.astro';
 import { lines, regionName, href, isOpen, type Stop } from '../../lib/curriculum.ts';
 import type { LineStep } from '../../lib/line-steps.ts';
 // `at` is the one path the top shows; a lesson on no path has none.
-interface Props { stop: Stop; answer: string; at?: LineStep }
-const { stop, answer, at } = Astro.props;
+interface Props { stop: Stop; answer: string; hook?: string; at?: LineStep }
+const { stop, answer, hook, at } = Astro.props;
 const firstSteps = at?.name === 'First steps';
 // The path's length is said, and pictured, only when all of it is out.
 const path = at ? lines[at.lineIndex].stops : [];
@@ -20,6 +21,7 @@ const whole = path.every(isOpen);
       <li aria-current="page">{stop.name}</li>
     </ol>
   </nav>
+  {hook && <p class="hook">{hook}</p>}
   <p class="answer">{answer}</p>
   <p class="level label">{stop.level}</p>
   {at && (
@@ -41,7 +43,11 @@ const whole = path.every(isOpen);
   .crumbs li + li::before { content: "/"; margin-right: .4rem }
   .crumbs li a { display: inline-block; padding-block: .125rem; color: var(--on-brand-2) }
   /* :global(.page-head): these must beat PageTop's own look for a paragraph. */
-  :global(.page-head) .answer { max-width: 30em; line-height: 1.42 }
+  :global(.page-head) :is(.answer, .hook) { max-width: 30em; line-height: 1.42 }
+  /* The question invites: larger and white. */
+  :global(.page-head) .hook { font-size: var(--text-xl); color: var(--on-brand) }
+  :global(.page-head) .hook, :global(main:has([name="depth"][value="kid"]:checked)) .hook ~ .answer { display: none }
+  :global(main:has([name="depth"][value="kid"]:checked) .page-head) .hook { display: block }
   .path { margin-top: var(--s4) }
   /* The words, the bar, the way back: a line each on a phone, one row where there is room. */
   /* minmax(0, 1fr): an auto column grows to the bar's 8rem, past a phone with large text. */

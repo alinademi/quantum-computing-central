@@ -115,15 +115,7 @@ export const pair = (src: Source, a: Setting, b: Setting, rand: () => number): P
 export const resultName = (r: Result): string => (r === 0 ? 'up' : 'down');
 export const settingWords = (s: Setting): string => (s === 'Z' ? 'Z (upright)' : 'X (on its side)');
 
-/** What stands until the first report: the setting, and what its source predicts. */
-export function intro(src: Source, alice: Setting, bob: Setting): string {
-  const chance = pct(opposite(theory(src, alice, bob)));
-  return src === 'quantum'
-    ? `Each pair starts in the singlet state. Alice measures ${alice} and Bob measures ${bob}. Quantum theory says their results are opposite ${chance} of the time.`
-    : `Each pair starts with a random card of set answers, Bob's the opposite of Alice's. Alice measures ${alice} and Bob measures ${bob}. The model says their results are opposite ${chance} of the time.`;
-}
-
-/** What the readout says after a batch. cells counts the pairs by result, in the order of jointAt: index 2a + b. */
+/** What the readout says after a batch, and before the first pair lands. cells counts the pairs by result, in the order of jointAt: index 2a + b. */
 export function report(src: Source, alice: Setting, bob: Setting, cells: readonly number[]): string {
   const n = cells.reduce((t, x) => t + x, 0), opp = cells[1] + cells[2], same = n - opp, bobUp = cells[0] + cells[2];
   const other: Setting = alice === 'Z' ? 'X' : 'Z';

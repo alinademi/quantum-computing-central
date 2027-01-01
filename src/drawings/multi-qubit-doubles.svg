@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<text x="39" y="20">3 coins</text><text x="119" y="20">4 coins</text>
+<rect x="21" y="32" width="7" height="7" rx="1"/><rect x="31" y="32" width="7" height="7" rx="1"/><rect x="41" y="32" width="7" height="7" rx="1"/><rect x="51" y="32" width="7" height="7" rx="1"/><rect x="21" y="42" width="7" height="7" rx="1"/><rect x="31" y="42" width="7" height="7" rx="1"/><rect x="41" y="42" width="7" height="7" rx="1"/><rect x="51" y="42" width="7" height="7" rx="1"/>
+<rect x="101" y="32" width="7" height="7" rx="1"/><rect x="111" y="32" width="7" height="7" rx="1"/><rect x="121" y="32" width="7" height="7" rx="1"/><rect x="131" y="32" width="7" height="7" rx="1"/><rect x="101" y="42" width="7" height="7" rx="1"/><rect x="111" y="42" width="7" height="7" rx="1"/><rect x="121" y="42" width="7" height="7" rx="1"/><rect x="131" y="42" width="7" height="7" rx="1"/><rect x="101" y="52" width="7" height="7" rx="1"/><rect x="111" y="52" width="7" height="7" rx="1"/><rect x="121" y="52" width="7" height="7" rx="1"/><rect x="131" y="52" width="7" height="7" rx="1"/><rect x="101" y="62" width="7" height="7" rx="1"/><rect x="111" y="62" width="7" height="7" rx="1"/><rect x="121" y="62" width="7" height="7" rx="1"/><rect x="131" y="62" width="7" height="7" rx="1"/>
+<path class="quiet" d="M80 14V76"/>
+<text x="39" y="68">8</text><text x="119" y="84">16</text>
+</svg>

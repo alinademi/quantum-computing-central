@@ -1,25 +1,56 @@
 ---
 description: "Multiply matrices by vectors or other matrices, use identity and transpose, and see when a matrix can be undone."
-answer: "A matrix is a rectangular table of real or complex numbers. It acts on a column vector by weighted row sums. Matrix products combine these actions in order, and a square matrix has an inverse only when its action is reversible."
+answer: "A matrix is a table of real or complex numbers that turns one column of numbers into another. Each new number takes a set amount of each old one and adds them up. When you use two matrices one after the other, the order can matter. A square matrix can be undone only when nothing gets lost."
+hook: "Two pockets hold 5 coins together. Can you tell how many coins are in each one?"
 myth:
-  claim: "Matrix multiplication always gives the same result in either order."
-  truth: "With rows (1, 1), (0, 1) for A and (1, 0), (1, 1) for B, AB has top-left entry 2 while BA has top-left entry 1."
+  claim: "Two matrices give the same result in either order."
+  truth: "Take the table with rows 1, 1 and 0, 1, and the one with rows 1, 0 and 1, 1. Joined in one order, the top left number is 2. Joined in the other order, it is 1."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import TableRule from '../../drawings/table-rule.svg';
+import SameTotal from '../../drawings/same-total.svg';
 import MathLab from '../../components/tools/MathLab.astro';
+import CoverTile from '../../components/tools/CoverTile.astro';
 import { mathLab, guess } from '../../lib/sims/matrices.ts';
 
 <Depth level="kid">
 
-Think of a table as a rule for changing a list of numbers. Each row tells you how much of each old number to use in one new number. Try a table with rows (1, 1) and (0, 1), and a column with 2 above 3. The first row says add the two numbers, giving 5. The second says keep the lower number, giving 3.
+<Idea title="A table can make two new numbers from two old ones" art={TableRule}>
 
-You can join tables by applying one rule and then the other, but the order can matter. Such a table is called a matrix, and the column is called a [vector](/learn/vectors/). You can also make a table that leaves every number as it was, called the identity, I. Switching a table's rows and columns is called transposing it.
+Write two numbers in a column, 2 on top and 3 below. Next to it, take a small table with the rows 1, 1 and 0, 1. Each row makes one new number, and says how much of each old number to take. Such a table is called a matrix.
 
-Sometimes a second table can undo the first; sometimes information is lost, so no table can undo it. Finding the table that undoes it is called inverting, and that table is the inverse. One number, the determinant, tells which case you have: for a table with rows (a, b) and (c, d) it is ad − bc, and it is 0 exactly when no table can undo it. The rule picture works even with numbers that have a real and an imaginary part, not just numbers you can count on your fingers. You need the right number of inputs for each rule. The picture breaks for other rules: a table can only scale numbers and add them, so it cannot square a number or add a fixed amount.
+The first row takes both, so 2 + 3 = 5. The second takes only the lower one, so it gives 3. The column of numbers is called a [vector](/learn/vectors/).
 
-In the lab, (2, 3)ᵀ is a short way to write the column with 2 above 3.
+</Idea>
+
+<Idea title="Use one table after another">
+
+You can apply one table, and then a second one to what comes out. Together they work as one new table. The order can matter, just as socks and shoes go on in one order.
+
+</Idea>
+
+<Idea title="Change nothing, or swap rows and columns">
+
+One table leaves every number as it was. It is called the identity, and written I. You can also turn the rows of a table into its columns. This is called transposing. The numbers only move to new places.
+
+</Idea>
+
+<Idea title="Some tables cannot be undone" art={SameTotal}>
+
+A table with the rows 1, 1 and 1, 1 gives you the total of your two numbers, twice. From a total of 5 you cannot know if you began with 2 and 3 or with 4 and 1. No second table can bring them back.
+
+A table that does undo another is called its inverse, and finding it is called inverting. For a table of two rows and two columns, one number called the determinant tells you which case you have. It is zero exactly when there is no inverse.
+
+</Idea>
+
+<Idea title="A table only multiplies and adds">
+
+Each new number is made by multiplying the old ones by fixed amounts and adding. So a table cannot multiply a number by itself, and it cannot add 1 to every answer. The amounts may be complex numbers, which have two parts. A row with two entries needs a column with two numbers.
+
+</Idea>
 
 </Depth>
 
@@ -54,9 +85,52 @@ If $\Delta=0$, there is no inverse. For example a matrix with both rows $(1,1)$ 
 
 </Depth>
 
-Used in [Quantum gates](/learn/gates/): an ideal gate acts on amplitudes by matrix multiplication.
+You meet this again in [quantum gates](/learn/gates/), where an ideal gate is a matrix that changes the amplitudes.
 
-<Lab title="Try matrix rules" intro="Enter two integer matrices and a vector. Apply, combine, transpose and try to invert the first matrix. All results are exact, including fractions." model="Math calculation">
+<Lab title="Cover the faint tile" model="Math calculation" notShown="Matrices with other numbers than −1, 0, 1 and 2."
+  goal={'Set the four numbers so that your tile covers the faint one, letter and all.'}
+  start={'Press "+" or "−" under "The matrix".'}
+  help={{
+    do: [
+      'Change one number under "The matrix" with "+" or "−", and see which mark moves.',
+      'Change the others until your tile covers the faint one.',
+      'Then try "Tile 2" and "Tile 3", and compare the two matrices you find.',
+    ],
+    see: [
+      'The tile starts as a square. The round mark is its corner 1 across, the square mark its corner 1 up.',
+      'A place such as (1, 0) is read across first, then up.',
+      'The letter shows if the tile was turned or flipped.',
+    ],
+    learn: 'What the four numbers of a matrix do to a shape.',
+    answer: 'The first column is where the round corner lands, and the second is where the square corner lands. Tiles 2 and 3 slant and stretch in the other order, and need different matrices.',
+  }}>
+  <CoverTile />
+</Lab>
+
+<Lab title="Multiply, swap and undo matrices" model="Math calculation"
+  goal={'Find out what two matrices do to a column and to each other.'}
+  start={'Make a guess, then press "Calculate".'}
+  help={{
+    do: [
+      'Press "Calculate" and compare "AB" with "BA".',
+      'Type 1,1;1,1 into "Matrix A", calculate, and read "Determinant of A" and "Inverse of A".',
+      'Press "Reset" and try numbers of your own.',
+    ],
+    see: [
+      '"Av (column)" is A applied to the column v. "AB" means B first, then A.',
+      '"Transpose of A" swaps rows and columns, and "Inverse of A" is the table that undoes A.',
+      'In the boxes, a comma splits columns and a semicolon splits rows.',
+    ],
+    learn: 'What happens when you apply, join, transpose and undo matrices.',
+    signs: [
+      '[2, 3]ᵀ is the column with 2 above 3. The small ᵀ turns a row into a column.',
+      '[[1, 1]; [0, 1]] is a table with the rows 1, 1 and 0, 1.',
+      'I is the identity, which changes nothing.',
+      'The determinant of a table with rows (a, b) and (c, d) is ad − bc.',
+    ],
+    model: 'Both matrices are 2 by 2, with whole numbers. All results are exact, fractions included.',
+    answer: 'With the first values, Av is [5, 3]ᵀ, and AB and BA differ. With all four numbers of A at 1, the determinant is 0 and there is no inverse.',
+  }}>
   <Guess {...guess} />
   <MathLab id="matrices" lab={mathLab} />
 </Lab>

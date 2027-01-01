@@ -1,29 +1,54 @@
 ---
 description: "Why quantum key distribution needs an ordinary line that cannot be faked, how a shared secret or signatures give one, and what each costs."
-answer: "QKD protects a key only if Eve cannot change or fake the messages on the ordinary line. With no check, she can run one key exchange with Alice and another with Bob, and learn both keys. The first run needs a short shared secret, used for message tags, or signatures checked with public keys that are already trusted. Later runs can use key from earlier runs."
+answer: "Quantum key distribution, or QKD, protects a key only if Eve cannot change or fake the messages on the ordinary line. With no check, she can run one key exchange with Alice and another with Bob, and learn both keys. The first run needs a short shared secret, used for message tags, or signatures checked with public keys that are already trusted. Later runs can use key from earlier runs."
+hook: "You and your friend make a new secret key over a quantum line. How do you know it is really your friend at the other end?"
 myth:
   claim: "QKD is protected by physics, so Alice and Bob need nothing in advance."
-  truth: "Physics does not say who is at the other end. With no check, Eve runs QKD with Alice and again with Bob, and with ideal devices neither sees an error. Before the first run they need a short shared secret, or signatures with public keys they already trust."
+  truth: "Picture Eve between them, with no check on the line. She runs QKD with Alice and again with Bob, and with ideal devices neither sees an error, because physics does not say who is at the other end. Before the first run they need a short shared secret, or signatures with public keys they already trust."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import TwoKeysEve from '../../drawings/two-keys-eve.svg';
+import NoteWithTag from '../../drawings/note-with-tag.svg';
 import CalcLab from '../../components/tools/CalcLab.astro';
+import KeyGrid from '../../components/tools/KeyGrid.astro';
 import { mathLab, guess } from '../../lib/sims/authentication.ts';
 
 <Depth level="kid">
 
+<Idea title="Eve pretends to be each of them" art={TwoKeysEve}>
+
 Alice and Bob want a shared secret. In [BB84](/learn/bb84/) they send quantum bits, and then talk over an ordinary line.
 
-Now put a stranger, Eve, in the middle of both lines. To Alice she acts as Bob. To Bob she acts as Alice. She does the whole exchange once with each of them. Alice ends with a secret, and so does Bob, but each secret is shared with Eve. With perfect equipment, neither of them sees a mistake.
+Now put a stranger, Eve, in the middle of both lines. To Alice she acts as Bob, and to Bob as Alice. She does the whole exchange once with each of them. Each of them ends with a secret that is shared with Eve, and with perfect equipment neither sees a mistake.
+
+</Idea>
+
+<Idea title="They need a way to spot fakes">
 
 So Alice and Bob must be able to tell each other's messages from fakes. There are two usual ways. They can share a short secret beforehand, and use it to add a tag to each message. Or they can use digital signatures, checked with public keys they already trust.
 
-Think of a tag as a secret mark at the end of a note. The picture breaks in two places. A real mark looks the same each time, but a tag is worked out from the note and the secret. With large numbers, a change to the note almost always calls for a different tag. And with the tags on this page, the whole secret of one tag must not be used again for the next, or Eve can work out a new tag herself.
+</Idea>
 
-With the first way, the secret is small. When a run goes well, part of the new key can be kept for tags in the next run.
+<Idea title="A tag is worked out from the note" art={NoteWithTag}>
 
-In the lab, a tag is a number below p. That p is a prime: a number above 1 that only 1 and itself divide. The secret behind a tag is a pair of numbers, (a, b).
+Think of a tag as a secret mark at the end of a note. A real mark looks the same each time. A tag is worked out from the note and the secret. With large numbers, a change to the note almost always calls for a different tag.
+
+</Idea>
+
+<Idea title="Do not reuse the whole tag secret">
+
+With the tags on this page, one tag uses a secret, and the next tag must not use that whole secret again. If it does, Eve can work out a new tag herself.
+
+</Idea>
+
+<Idea title="Some of the new key pays for next time">
+
+With a shared secret, that secret is small. When a run goes well, part of the new key can be kept for the tags of the next run.
+
+</Idea>
 
 </Depth>
 
@@ -70,7 +95,51 @@ Tags from strongly universal hash families go back to Wegman and Carter (1981), 
 
 </Depth>
 
-<Lab title="Stand in the middle" intro="Choose how the ordinary line is checked, the size of p and the length of the message. See what Eve can get accepted." model="Math calculation" notShown="The qubits, noise, any signature scheme, blocking the line, the rest of the protocol and any real device. Messages and keys are small made-up numbers. Real tags use a far larger p.">
+<Lab title="Try to slip a fake past the check" notShown="Messages longer than one number, and a second try against the same single tag." model={["Math calculation", "Classical demo"]}
+  goal={'Alice tags her messages. You are Eve: get a fake message accepted.'}
+  start={'Press "Send the fake".'}
+  help={{
+    do: [
+      'Set "Your message" and "Your tag", and press "Send the fake". Try a few times.',
+      'Press "Two tags, same key", and choose your fake again.',
+      'If you are caught, look at the one key that fits, and work out the right tag.',
+    ],
+    see: [
+      'Each cell is one secret key (a, b). A dot: the key fits what Alice sent.',
+      'A frame: the key lets your fake pass. After you send, the thick cell is the real key.',
+      'The tag of message m is the remainder of a·m + b after dividing by 11.',
+    ],
+    learn: 'What Eve can do after one tag, and after two.',
+    signs: [
+      'The secret behind a tag is a pair of numbers, a and b. The tag here is a number below 11.',
+      '11 is a prime: a number above 1 that only 1 and itself divide.',
+    ],
+    answer: 'After one tag, 11 keys still fit, and your fake passes with only 1 of them. After two tags with the same key, only one key fits. Then you can tag any message, so a tag key must be used once.',
+  }}>
+  <KeyGrid />
+</Lab>
+
+<Lab title="Compare ways to check the line" model="Math calculation" notShown="The qubits, noise, any signature scheme, blocking the line, the rest of the protocol and any real device. Messages and keys are small made-up numbers. Real tags use a far larger p."
+  goal={'Choose how the ordinary line is checked. Find out what Eve can get accepted.'}
+  start={'Make a guess, then press "Calculate".'}
+  help={{
+    do: [
+      'Press "Calculate" with no check, the way the lab starts.',
+      'Under "How the public line is checked", pick each kind of tag and calculate again.',
+      'Change "Tags are numbers below this prime p" and "Numbers in one message".',
+    ],
+    see: [
+      'The chance of a changed message is for one try, counted over every key that still fits.',
+      '"Secret randomness" is how much secret the tags use up.',
+      'The numbers are small and made up. Real tags use a far larger p.',
+    ],
+    learn: 'What Eve can get accepted with each kind of check.',
+    signs: [
+      'p is a prime: a number above 1 that only 1 and itself divide. A tag is a number below p.',
+      'The secret behind a tag is a pair of numbers, (a, b).',
+    ],
+    answer: 'With no check, every change is accepted. With a fresh key, or the same a and a new b, one try passes with chance L divided by p, where L counts the numbers in a message. With the whole key used twice, it is certain.',
+  }}>
   <Guess {...guess} />
   <CalcLab id="authentication" lab={mathLab} />
 </Lab>

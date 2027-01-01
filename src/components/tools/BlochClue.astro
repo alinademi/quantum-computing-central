@@ -1,0 +1,103 @@
+---
+// From the odds back to the sphere: the reader looks for every place that gives the clue, and finds a ring.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { pct } from '../../lib/draw.ts';
+import { CLUES, START, STEP, report, reports } from '../../lib/learn/bloch.ts';
+const id = stableId('bc-', Astro.url.pathname);
+---
+<qce-bloch-clue class="tool">
+  <div class="cols">
+    <canvas aria-hidden="true"></canvas>
+    <div class="side">
+      <div class="clues">
+        <span class="label" id={`${id}-c`}>The clue: chance of 0</span>
+        <div class="presets" role="group" aria-labelledby={`${id}-c`}>
+          {CLUES.map((p, i) => <button type="button" data-clue={p} aria-pressed={i === 0 ? 'true' : 'false'}>{pct(p)}</button>)}
+        </div>
+      </div>
+      <div class="slider">
+        <div class="row"><label for={`${id}-t`}>θ, down from |0⟩</label><output for={`${id}-t`} data-out="theta">{START.theta}°</output></div>
+        <input id={`${id}-t`} name="theta" type="range" min="0" max="180" step={STEP} value={START.theta} aria-valuetext={`${START.theta} degrees`} />
+      </div>
+      <div class="slider">
+        <div class="row"><label for={`${id}-p`}>φ, around from |+⟩</label><output for={`${id}-p`} data-out="phi">{START.phi}°</output></div>
+        <input id={`${id}-p`} name="phi" type="range" min="0" max={360 - STEP} step={STEP} value={START.phi} aria-valuetext={`${START.phi} degrees`} />
+      </div>
+      <div class="tool-controls">
+        <button type="button" class="btn btn-sm" data-try>Try this place</button>
+        <button type="button" class="btn btn-sm btn-line" data-clear>Clear</button>
+      </div>
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(CLUES[0], [])}</p>
+</qce-bloch-clue>
+
+<script>
+  import { point, camera, project, type Vec } from '../../lib/sims/bloch.ts';
+  import { CLUES, add, fits, report, ring, type Spot } from '../../lib/learn/bloch.ts';
+  import { fit, palette, onResize, onTheme, dot } from '../../lib/draw.ts';
+  import { drawSphere, START as VIEW } from './bloch-draw.ts';
+
+  class BlochClue extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const canvas = $<HTMLCanvasElement>('canvas'), words = $('.tool-readout');
+      const theta = $<HTMLInputElement>('[name="theta"]'), phi = $<HTMLInputElement>('[name="phi"]');
+      const clues = [...this.querySelectorAll<HTMLButtonElement>('[data-clue]')];
+      let clue: number = CLUES[0], tried: Spot[] = [], col = palette();
+      let ctx: CanvasRenderingContext2D | null = null, w = 0, h = 0;
+
+      const draw = () => {
+        if (!ctx || !w) return;
+        const g = ctx, cam = camera(VIEW.yaw, VIEW.tilt), R = w / 2 - (14 + 0.07 * w); // the size drawSphere uses
+        drawSphere(g, { w, h }, { theta: +theta.value, phi: +phi.value }, VIEW, col);
+        const at = (p: Vec) => { const s = project(p, cam); g.globalAlpha = s.depth < 0 ? 0.45 : 1; return [w / 2 + R * s.x, w / 2 - R * s.y] as const; };
+        const found = ring(clue, tried);
+        if (found) for (let a = 0; a < 360; a += 3) { const [x, y] = at(point(found, a)); dot(g, x, y, 1.8, col.signal); }
+        g.lineWidth = 2.5; g.lineCap = 'round';
+        for (const s of tried) {
+          const [x, y] = at(point(s.theta, s.phi)), ok = fits(clue, s.theta), r = ok ? 7 : 5;
+          g.strokeStyle = ok ? col.signal : col.ink;
+          g.beginPath();
+          if (ok) g.arc(x, y, r, 0, 2 * Math.PI);
+          else { g.moveTo(x - r, y - r); g.lineTo(x + r, y + r); g.moveTo(x + r, y - r); g.lineTo(x - r, y + r); }
+          g.stroke();
+        }
+        g.globalAlpha = 1;
+      };
+      const show = () => { words.textContent = report(clue, tried); draw(); };
+
+      for (const [input, name] of [[theta, 'theta'], [phi, 'phi']] as const) input.addEventListener('input', () => {
+        $(`[data-out="${name}"]`).textContent = `${input.value}°`;
+        input.setAttribute('aria-valuetext', `${input.value} degrees`);
+        draw();
+      });
+      clues.forEach((b) => b.addEventListener('click', () => {
+        clue = +b.dataset.clue!; tried = [];
+        clues.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        show();
+      }));
+      $('[data-try]').addEventListener('click', () => { tried = add(tried, { theta: +theta.value, phi: +phi.value }); show(); });
+      $('[data-clear]').addEventListener('click', () => { tried = []; show(); });
+      const size = () => { ({ ctx, w, h } = fit(canvas)); draw(); };
+      onResize(canvas, size);
+      onTheme(() => { col = palette(); draw(); });
+      size();
+    }
+  }
+  if (!customElements.get('qce-bloch-clue')) customElements.define('qce-bloch-clue', BlochClue);
+</script>
+
+<style>
+  .cols, .side { display: grid; gap: var(--s4); min-width: 0; align-content: start }
+  canvas { aspect-ratio: 1; max-width: 24rem; justify-self: center }
+  .clues, .slider { display: grid; gap: var(--s1); min-width: 0 }
+  .clues { gap: var(--s2) }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2) }
+  .presets { display: flex; flex-wrap: wrap; gap: var(--s2) }
+  .presets button { min-width: 3.5rem; min-height: 2.75rem; padding: 0 var(--s2); border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem var(--mono); cursor: pointer }
+  .presets button:hover { border-color: var(--ink) }
+  .presets button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s5) } }
+</style>

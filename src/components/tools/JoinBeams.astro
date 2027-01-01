@@ -1,0 +1,100 @@
+---
+// Join the beams again: a sideways magnet splits, a second joins. The reader puts a detector or a wall into one beam.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { CHOICES, counts, first, reports } from '../../lib/learn/stern-gerlach.ts';
+const id = stableId('jb-', Astro.url.pathname);
+const names = { nothing: 'Nothing', detector: 'A detector', wall: 'A wall' };
+const c = counts('nothing');
+const kind = (i: number) => (i < c.up ? 'up' : i < c.up + c.down ? 'down' : 'stopped');
+---
+<qce-join-beams class="tool">
+  <svg class="bench" viewBox="0 0 320 132" aria-hidden="true">
+    <path class="beam" d="M8 66H62" />
+    <path class="beam" d="M86 66C110 66 110 30 134 30H178C202 30 202 66 226 66" />
+    <path class="beam" data-before d="M86 66C110 66 110 102 134 102H156" />
+    <path class="beam" data-after d="M156 102H178C202 102 202 66 226 66" />
+    <path class="beam" d="M250 66H264M288 66H312" />
+    {[[62, 'X'], [226, 'X'], [264, 'Z']].map(([x, name]) => <g><rect class="magnet" x={x} y="50" width="24" height="32" rx="3" /><text x={+x + 12} y="71">{name}</text></g>)}
+    <text x="30" y="56">Z up</text>
+    <text x="74" y="126">split</text><text x="238" y="126">join</text><text x="282" y="126">count</text>
+    <g data-put="detector" class="off"><rect class="box" x="144" y="89" width="24" height="26" rx="12" /><text x="156" y="107">D</text></g>
+    <g data-put="wall" class="off"><rect class="wall" x="152" y="84" width="8" height="36" /></g>
+  </svg>
+  <div class="pick">
+    <span class="label" id={`${id}-p`}>Put into one beam</span>
+    <div class="presets" role="group" aria-labelledby={`${id}-p`}>
+      {CHOICES.map((p, i) => <button type="button" data-choice={p} aria-pressed={i === 0 ? 'true' : 'false'}>{names[p]}</button>)}
+    </div>
+  </div>
+  <div class="result">
+    <svg class="atoms" viewBox="0 0 320 80" aria-hidden="true">
+      {Array.from({ length: 100 }, (_, i) => <circle class={kind(i)} cx={8 + 16 * (i % 20)} cy={8 + 16 * Math.floor(i / 20)} r="5" />)}
+    </svg>
+    <ul class="totals">
+      <li><i class="up" aria-hidden="true"></i>Up <b data-n="up">{c.up}</b></li>
+      <li><i class="down" aria-hidden="true"></i>Down <b data-n="down">{c.down}</b></li>
+      <li><i class="stopped" aria-hidden="true"></i>Stopped <b data-n="stopped">{c.stopped}</b></li>
+    </ul>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{first()}</p>
+</qce-join-beams>
+
+<script>
+  import { counts, report, type Choice } from '../../lib/learn/stern-gerlach.ts';
+
+  class JoinBeams extends HTMLElement {
+    connectedCallback() {
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+      const atoms = [...this.querySelectorAll<SVGCircleElement>('.atoms circle')];
+      const words = this.querySelector('.tool-readout')!;
+      buttons.forEach((b) => b.addEventListener('click', () => {
+        const choice = b.dataset.choice as Choice, c = counts(choice);
+        buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        for (const g of this.querySelectorAll<SVGGElement>('[data-put]')) g.classList.toggle('off', g.dataset.put !== choice);
+        this.querySelector('[data-after]')!.classList.toggle('gone', choice === 'wall');
+        atoms.forEach((a, i) => a.setAttribute('class', i < c.up ? 'up' : i < c.up + c.down ? 'down' : 'stopped'));
+        for (const key of ['up', 'down', 'stopped'] as const) this.querySelector(`[data-n="${key}"]`)!.textContent = String(c[key]);
+        words.textContent = report(choice);
+      }));
+    }
+  }
+  if (!customElements.get('qce-join-beams')) customElements.define('qce-join-beams', JoinBeams);
+</script>
+
+<style>
+  svg { width: 100%; max-width: 30rem; height: auto; justify-self: center; overflow: visible }
+  .bench { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r); padding-block: var(--s2) }
+  text { fill: var(--ink); font: 600 13px var(--sans); text-anchor: middle }
+  .beam { fill: none; stroke: var(--signal); stroke-width: 2.5; stroke-linecap: round }
+  .beam.gone { stroke: var(--rule); stroke-dasharray: 3 5 }
+  .magnet, .box { fill: var(--plate); stroke: var(--ink); stroke-width: 1.5 }
+  .wall { fill: var(--ink) }
+  .off { display: none }
+  .pick { display: grid; gap: var(--s2); justify-items: center }
+  .presets { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) }
+  .presets button { min-height: 2.75rem; padding: 0 var(--s3); border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 600 1rem var(--sans); cursor: pointer }
+  .presets button:hover { border-color: var(--ink) }
+  .presets button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+  .result { display: grid; gap: var(--s2); justify-items: center; min-width: 0 }
+  .atoms .up { fill: var(--signal); stroke: var(--signal) }
+  .atoms .down { fill: none; stroke: var(--ink); stroke-width: 2 }
+  .atoms .stopped { r: 2px; fill: var(--ink-2); stroke: none }
+  .totals { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) var(--s4); margin: 0; padding: 0; list-style: none }
+  .totals li { display: flex; align-items: center; gap: var(--s1) }
+  .totals b { display: inline-block; min-width: 3ch; font: 600 var(--text-m) var(--mono) }
+  .totals i { width: .75rem; height: .75rem; border-radius: 50% }
+  i.up { background: var(--signal) }
+  i.down { border: 2px solid var(--ink) }
+  .totals i.stopped { width: .35rem; height: .35rem; background: var(--ink-2) }
+  @media (forced-colors: active) {
+    .beam, .magnet, .box { stroke: CanvasText }
+    .wall { fill: CanvasText }
+    .atoms .up { fill: CanvasText; stroke: CanvasText }
+    .atoms .down { stroke: CanvasText }
+    .atoms .stopped { fill: GrayText }
+    .totals i { forced-color-adjust: none }
+    i.up, i.stopped { background: CanvasText }
+    i.down { border-color: CanvasText }
+  }
+</style>

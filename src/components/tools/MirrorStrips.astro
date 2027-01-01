@@ -1,0 +1,144 @@
+---
+// Cover strips of a mirror: 16 ways from a source to a detector, one arrow each. Fewer ways can give more light.
+import { room } from '../../lib/room.ts';
+import { ALL, DETECTOR, SOURCE, STRIPS, angles, report } from '../../lib/learn/interference.ts';
+const start = angles('side');
+// Every kind of sentence, for the room the lab keeps.
+const pick = (mask: number) => ALL.map((_, k) => !!((mask >> k) & 1));
+const reports = [ALL, pick(0), pick(1), pick(0b1100110011), pick(0b11001100110011)].flatMap((open) => [report('side', open), report('middle', open)]);
+---
+<qce-mirror-strips class="tool">
+  <svg class="setup" viewBox="0 0 320 138" aria-hidden="true">
+    <path class="ways" data-ways d="" />
+    <path class="mirror" d="M10 118H310" />
+    <path class="strips" data-mirror d="" />
+    <circle cx={160 + SOURCE[0] * 10} cy={118 - SOURCE[1] * 10} r="6" class="source" />
+    <rect x={160 + DETECTOR[0] * 10 - 6} y={118 - DETECTOR[1] * 10 - 6} width="12" height="12" class="detector" />
+    <text x={160 + SOURCE[0] * 10 + 12} y="22">source</text>
+    <text x={160 + DETECTOR[0] * 10 - 12} y="22" class="end">detector</text>
+    <text x="10" y="134">mirror</text>
+  </svg>
+  <div class="cols">
+    <svg class="chain" viewBox="0 0 320 200" aria-hidden="true">
+      <path class="arrows" data-chain d="" />
+      <path class="total" data-total d="" />
+      <circle class="begin" data-begin r="3.5" />
+    </svg>
+    <div class="side">
+      <div class="meter">
+        <div class="row"><span>Brightness</span><span class="val" data-value></span></div>
+        <div class="bar" aria-hidden="true"><i data-fill></i></div>
+        <span class="most" data-most></span>
+      </div>
+      <span class="label">Tap a strip to cover or open it</span>
+      <div class="buttons" role="group" aria-label="Mirror strips">
+        {Array.from({ length: STRIPS }, (_, k) => <button type="button" aria-pressed="false" aria-label={`Cover strip ${k + 1}`}>
+          <svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-9 0H9M3 -5L9 0L3 5" style={`transform:rotate(${((-start[k] * 180) / Math.PI).toFixed(1)}deg)`} /></svg>
+          <span>{k + 1}</span>
+        </button>)}
+      </div>
+      <div class="tool-controls">
+        <button type="button" class="btn btn-sm btn-line" data-move aria-pressed="false">Use the middle of the mirror</button>
+      </div>
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports)}>{report('side', ALL)}</p>
+</qce-mirror-strips>
+
+<script>
+  import { ALL, DETECTOR, MOST, SOURCE, STRIPS, angles, brightness, report, shown, where, type Piece } from '../../lib/learn/interference.ts';
+
+  // The picture's units per arrow: the longest chain of each piece fits the box.
+  const X = (x: number) => 160 + x * 10, Y = (y: number) => 118 - y * 10, UNIT = { side: 36, middle: 19 };
+
+  class MirrorStrips extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('.buttons button')], move = $<HTMLButtonElement>('[data-move]');
+      let piece: Piece = 'side', open = [...ALL];
+
+      const draw = () => {
+        const turns = angles(piece);
+        let ways = '', strips = '', chain = '', x = 0, y = 0;
+        const points: [number, number][] = [[0, 0]];
+        turns.forEach((a, k) => {
+          buttons[k].setAttribute('aria-pressed', String(!open[k]));
+          buttons[k].querySelector('path')!.style.transform = `rotate(${((-a * 180) / Math.PI).toFixed(1)}deg)`;
+          if (!open[k]) return;
+          const at = X(where(piece, k));
+          ways += `M${X(SOURCE[0])} ${Y(SOURCE[1])}L${at} 118L${X(DETECTOR[0])} ${Y(DETECTOR[1])}`;
+          strips += `M${at - 1} 118h2`;
+          x += Math.cos(a); y -= Math.sin(a);
+          points.push([x, y]);
+        });
+        $('[data-ways]').setAttribute('d', ways);
+        $('[data-mirror]').setAttribute('d', strips);
+        // The chain keeps its scale and sits in the middle of its box.
+        const xs = points.map((p) => p[0]), ys = points.map((p) => p[1]);
+        const dx = 160 - (UNIT[piece] * (Math.min(...xs) + Math.max(...xs))) / 2, dy = 100 - (UNIT[piece] * (Math.min(...ys) + Math.max(...ys))) / 2;
+        const at = ([px, py]: [number, number]) => [dx + UNIT[piece] * px, dy + UNIT[piece] * py];
+        const head = (from: number[], to: number[], size: number) => {
+          const t = Math.atan2(to[1] - from[1], to[0] - from[0]);
+          return `M${from[0].toFixed(1)} ${from[1].toFixed(1)}L${to[0].toFixed(1)} ${to[1].toFixed(1)}` + [2.6, -2.6].map((s) => `M${to[0].toFixed(1)} ${to[1].toFixed(1)}l${(size * Math.cos(t + s)).toFixed(1)} ${(size * Math.sin(t + s)).toFixed(1)}`).join('');
+        };
+        for (let i = 1; i < points.length; i++) chain += head(at(points[i - 1]), at(points[i]), 5);
+        $('[data-chain]').setAttribute('d', chain);
+        const [from, to] = [at([0, 0]), at([x, y])];
+        $('[data-total]').setAttribute('d', Math.hypot(x, y) > 0.5 ? head(from, to, 10) : '');
+        $('[data-begin]').setAttribute('cx', String(from[0]));
+        $('[data-begin]').setAttribute('cy', String(from[1]));
+        const b = brightness(piece, open);
+        $('[data-value]').textContent = shown(b);
+        $<HTMLElement>('[data-fill]').style.width = `${(100 * b) / MOST[piece]}%`;
+        $('[data-most]').textContent = `Full bar: ${shown(MOST[piece])}, the most this piece can give.`;
+        $('.tool-readout').textContent = report(piece, open);
+      };
+      buttons.forEach((b, k) => b.addEventListener('click', () => { open[k] = !open[k]; draw(); }));
+      move.addEventListener('click', () => {
+        piece = piece === 'side' ? 'middle' : 'side';
+        open = Array(STRIPS).fill(true);
+        move.setAttribute('aria-pressed', String(piece === 'middle'));
+        draw();
+      });
+      draw();
+    }
+  }
+  if (!customElements.get('qce-mirror-strips')) customElements.define('qce-mirror-strips', MirrorStrips);
+</script>
+
+<style>
+  .cols, .side, .meter { display: grid; gap: var(--s4); min-width: 0; align-content: start }
+  .meter { gap: var(--s1) }
+  .setup { width: 100%; max-width: 26rem; height: auto; justify-self: center }
+  .chain { width: 100%; max-width: 24rem; height: auto; justify-self: center; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r) }
+  path { fill: none; stroke-linecap: round; stroke-linejoin: round }
+  .ways { stroke: var(--quantum); stroke-width: .6; opacity: .55 }
+  .mirror { stroke: var(--rule); stroke-width: 4 }
+  .strips { stroke: var(--ink); stroke-width: 7; stroke-linecap: butt }
+  .source { fill: var(--signal) }
+  .detector { fill: var(--ink) }
+  text { fill: var(--ink-2); font: 500 12px var(--mono) }
+  .end { text-anchor: end }
+  .arrows { stroke: var(--quantum); stroke-width: 2 }
+  .total { stroke: var(--signal); stroke-width: 4 }
+  .begin { fill: var(--ink) }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s2) }
+  .val { font: 600 var(--text-m) var(--mono) }
+  .bar { height: .9rem; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden }
+  .bar i { display: block; height: 100%; background: var(--signal) }
+  .most { font-size: var(--text-xs); color: var(--ink-2); max-width: var(--read) }
+  .buttons { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px }
+  .buttons button { display: grid; justify-items: center; align-content: center; min-width: 0; min-height: 3.25rem; padding: 2px 0; overflow: hidden; border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 .75rem var(--mono); cursor: pointer }
+  .buttons button:hover { border-color: var(--ink) }
+  .buttons button[aria-pressed="true"] { border-style: dashed; border-color: var(--rule); color: var(--ink-2); background: repeating-linear-gradient(45deg, var(--plate) 0 3px, var(--rule) 3px 5px) }
+  .buttons svg { width: 100%; max-width: 1.6rem; aspect-ratio: 1 }
+  .buttons path { stroke: var(--quantum); stroke-width: 2.5 }
+  .buttons [aria-pressed="true"] path { stroke: var(--ink-2); opacity: .35 }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s5) } .chain { align-self: center } }
+  @media (forced-colors: active) {
+    .ways, .mirror, .strips, .arrows, .buttons path { stroke: CanvasText }
+    .total { stroke: Highlight }
+    text, .source, .detector, .begin { fill: CanvasText }
+    .bar i { forced-color-adjust: none; background: CanvasText }
+  }
+</style>

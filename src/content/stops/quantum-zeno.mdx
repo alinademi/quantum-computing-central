@@ -1,24 +1,48 @@
 ---
 description: "Measure a slowly turning qubit often and it barely changes. That is the quantum Zeno effect. Run 50 simulated qubits and count."
-answer: "The quantum Zeno effect is the slowing of a quantum change by frequent measurement. A qubit that slowly turns from 0 to 1, checked often with ideal 0 or 1 measurements, almost always reads 0, and each such result puts it back at 0, so it stays near where it started."
+answer: "The quantum Zeno effect is the slowing of a quantum change by frequent measurement. Take a qubit that slowly turns from 0 to 1 and check it often, with ideal checks that answer 0 or 1. It almost always reads 0, and each such answer puts it back at 0, so it stays near where it started."
+hook: "A qubit is slowly turning from 0 to 1. Can you hold it near 0 just by checking on it?"
 myth:
   claim: "A qubit freezes because someone is watching it."
-  truth: "No eyes or minds are needed: for this fixed drive, frequent ideal 0 or 1 checks do it, each one leaving the qubit in the state it just read. Even then, a small chance to change remains, and in some systems, checks can speed change up instead (the anti-Zeno effect)."
+  truth: "A machine that records the answers with nobody looking keeps the qubit near 0 just as well. No eyes or minds are needed: for this fixed drive, frequent ideal 0 or 1 checks do it, each one leaving the qubit in the state it just read. A small chance to change remains, and in some systems checks can speed change up instead (the anti-Zeno effect)."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/quantum-zeno.ts';
 import Lab from '../../components/stop/Lab.astro';
 import ZenoFreeze from '../../components/tools/ZenoFreeze.astro';
+import ZenoChecks from '../../components/tools/ZenoChecks.astro';
+import Idea from '../../components/stop/Idea.astro';
+import CheckedIon from '../../drawings/checked-ion.svg';
+import SnapBack from '../../drawings/snap-back.svg';
+import SmallSteps from '../../drawings/small-steps.svg';
 
 <Depth level="kid">
-Picture an arrow that slowly turns from pointing up to pointing down. What turns it is called the drive. Up is 0, down is 1. Left alone, it points down by the end.
 
-Now check it again and again. A check can only answer "up" or "down", nothing in between. Between two quick checks the arrow has barely moved, so the answer is almost always "up". And that answer snaps it back to up, so its turning starts over. Twice as many checks means half the turn each time. For small turns, that makes "down" about four times less likely at each check, not just two. So more checks, but less chance of "down" in all.
+<Idea title="Ions that were checked often changed less" art={CheckedIon}>
 
-Check often enough and it almost never gets to down. This is the quantum Zeno effect: checking a slowly changing qubit often, this way, almost always keeps it where it started.
+In 1990 Wayne Itano and colleagues held beryllium ions, atoms with a charge, in a trap. A radio signal slowly moved them from one state to another, and short laser pulses checked them on the way. The more often they checked, the fewer ions ended in the new state. The pulses also took some time away from the signal, which explains part of the drop.
 
-The arrow is only a picture. A real arrow points somewhere in between, and you could see where. A qubit only gives answers, 0 or 1, at random, with odds set by its [amplitudes](/learn/superposition/). The lab gives each turn as an angle on the [Bloch sphere](/learn/bloch/). And no eyes are needed: these ideal checks, with no errors, leave the qubit in the state it just answered.
+</Idea>
+
+<Idea title="Each check can put the arrow back" art={SnapBack}>
+
+Here is the ideal version. Picture an arrow that slowly turns from pointing up, which is 0, to pointing down, which is 1. What turns it is called the drive. A check can only answer "up" or "down". Between two quick checks the arrow has barely moved, so the answer is almost always "up". That answer snaps it back to up, and its turning starts over.
+
+</Idea>
+
+<Idea title="Why checking more often works" art={SmallSteps}>
+
+Twice as many checks means half the turn between them. For small turns, that makes "down" about four times less likely at each check, not just two. So there are more checks, but less chance of "down" in all. Check often enough and the arrow almost never gets down. This is called the quantum Zeno effect.
+
+</Idea>
+
+<Idea title="A qubit only answers 0 or 1">
+
+The arrow is only a picture. A real arrow points somewhere in between, and you could see where. A qubit only gives answers, 0 or 1, at random, with odds set by its [amplitudes](/learn/superposition/). And no eyes are needed. These ideal checks, with no errors, leave the qubit in the state it just answered.
+
+</Idea>
+
 </Depth>
 
 <Depth level="student">
@@ -53,10 +77,53 @@ Misra and Sudarshan (1977) showed that in the limit of ever more frequent ideal 
 
 Freezing holds for these repeated projective checks and this drive, not for every system: in some decaying systems, frequent checks speed decay instead (the anti-Zeno effect, which depends on the system's details and on the time between checks).
 
-Section 4.3 of Aaronson's notes calls this freezing the "watched pot effect", and uses the Zeno name for its twin: measuring in a basis that turns a little each time drags the qubit along.
+[Section 4.3 of Aaronson's notes](https://www.scottaaronson.com/qclec.pdf#page=32) calls this freezing the "watched pot effect", and uses the Zeno name for its twin: measuring in a basis that turns a little each time drags the qubit along.
 </Depth>
 
-<Lab title="Freeze a turning qubit" intro="Each qubit starts as 0 and turns toward 1. Set how many times each one is measured on the way, then count how many still read 0 at the end." model="Sampled from ideal model">
+<Lab title="Freeze a turning qubit" model="Sampled from ideal model"
+  goal={'Find out what more checks do to a qubit that is turning.'}
+  start={'Make a guess, then press "1".'}
+  help={{
+    do: [
+      'Press "1" to see the drive with a single check, at the end.',
+      'Press "4", "16" and "64", or move "Checks per qubit", and see how many read 1 at the end.',
+      'Press "Run 50 new qubits" to see how much luck changes the count.',
+    ],
+    see: [
+      'Each row is one qubit, started as 0. Time runs from left to right.',
+      'Each dot is one check, placed at its time. Its look shows whether it read 0 or read 1.',
+    ],
+    learn: 'What checking does to a slow change.',
+    signs: [
+      '0 and 1 are the two answers of a check. The drive is what turns the qubit from 0 toward 1.',
+      'The text under the picture gives each turn as an angle on the [Bloch sphere](/learn/bloch/), a drawing of the state of a qubit. The drive alone turns it half way round, which is 180°.',
+    ],
+    answer: 'More checks leave fewer qubits at 1. With 1 check all of them end at 1, with 4 checks about 4 in 10 on average, and with 64 about 4 in 100. The checks slow the turn a lot and never stop it fully.',
+    model: 'The qubits and checks are ideal: each check is an instant, perfect measurement of 0 or 1. Your browser draws each result with the Born rule. The checks are evenly spaced, and the last is at the end. In some other systems checks speed change up instead (anti-Zeno).',
+  }}>
   <Guess {...guess} />
   <ZenoFreeze />
+</Lab>
+
+<Lab title="Place the checks yourself" model="Ideal probabilities" notShown="Checks that take time, checks with errors, and the luck of a single run." source="https://tf.nist.gov/general/pdf/858.pdf#page=4"
+  goal={'Place three checks so that the chance of ending at 1 is as low as you can get it.'}
+  start={'Move "Check 1".'}
+  help={{
+    do: [
+      'Move "Check 1", "Check 2" and "Check 3" along the run.',
+      'Watch the chance to end at 1. A fourth check always waits at the end.',
+    ],
+    see: [
+      'The solid line is the chance to read 1, over many qubits.',
+      'The dashed line is the same with no check before the end.',
+      'Each check reads 0 or 1 and leaves the qubit in that state.',
+    ],
+    learn: 'Where checks do the most good.',
+    signs: [
+      '0 and 1 are the two answers of a check. The drive is what turns the qubit from 0 toward 1.',
+    ],
+    answer: 'Evenly spaced checks are best, because then no wait is long. Three of them and the one at the end leave 37.5% at 1.',
+    model: 'The checks are ideal and take no time. The 1990 number in the text under the picture comes from Table I of Itano and others, linked as the data source. Their checks were real laser pulses, and the number is uncertain by about 2 points.',
+  }}>
+  <ZenoChecks />
 </Lab>

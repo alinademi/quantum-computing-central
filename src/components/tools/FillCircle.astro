@@ -1,0 +1,107 @@
+---
+// Fill the circle: the reader takes the same turn again and again and looks for a dot on the mark.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { MARK, MOST, NAMES, START, figures, reports } from '../../lib/learn/universal.ts';
+const id = stableId('fc-', Astro.url.pathname);
+// 0° at the top, turning like a clock.
+const at = (angle: number, r: number) => `${(r * Math.sin((angle * Math.PI) / 180)).toFixed(2)} ${(-r * Math.cos((angle * Math.PI) / 180)).toFixed(2)}`;
+const FIGURES = ['Places', 'Nearest miss', 'Biggest hole'];
+---
+<qce-fill-circle class="tool">
+  <div class="cols">
+    <svg viewBox="-130 -130 260 260" role="img" aria-label={`A circle with a mark at ${MARK}°. One dot, at 0°.`}>
+      <circle class="rim" r="100" />
+      <path class="hole" data-hole d="" />
+      <path class="mark" d={`M${at(MARK, 110)}L${at(MARK, 127)}`} />
+      <text x="114" y="42">mark</text>
+      <text x="0" y="-113">0°</text>
+      <path class="hand" data-hand d="M0 0L0 -100" />
+      <path class="dots" data-dots d="M0 -100h0" />
+      <circle class="ring" data-near r="8" cx="0" cy="-100" />
+      <circle class="hub" r="3" />
+    </svg>
+    <div class="side">
+      <span class="label" id={`${id}-s`}>Step size</span>
+      <div class="sizes" role="group" aria-labelledby={`${id}-s`}>
+        {NAMES.map((name, i) => <button type="button" data-size={i} aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>)}
+      </div>
+      <div class="row"><label for={`${id}-n`}>Steps taken</label><output for={`${id}-n`}>0</output></div>
+      <input id={`${id}-n`} name="steps" type="range" min="0" max={MOST} step="1" value="0" aria-valuetext="0 steps" />
+      <dl>
+        {FIGURES.map((name, i) => <div><dt>{name}</dt><dd data-figure>{figures(0, 0)[i]}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{START}</p>
+</qce-fill-circle>
+
+<script>
+  import { MARK, NEAR, degrees, figures, hole, nearest, report, see, spots, type Seen } from '../../lib/learn/universal.ts';
+  import { quiet } from '../../lib/quiet.ts';
+
+  const at = (angle: number, r: number) => [r * Math.sin((angle * Math.PI) / 180), -r * Math.cos((angle * Math.PI) / 180)].map((v) => v.toFixed(2)).join(' ');
+
+  class FillCircle extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const words = $('.tool-readout'), steps = $<HTMLInputElement>('[name="steps"]');
+      const sizes = [...this.querySelectorAll<HTMLButtonElement>('[data-size]')];
+      let size = 0, seen: Seen = { home: false, hit: false };
+      const show = () => {
+        const n = +steps.value, all = spots(size, n), best = nearest(size, n), gap = hole(size, n);
+        seen = see(seen, size, n);
+        $('output').textContent = steps.value;
+        figures(size, n).forEach((text, i) => (this.querySelectorAll('[data-figure]')[i].textContent = text));
+        steps.setAttribute('aria-valuetext', `${n} steps`);
+        $('[data-dots]').setAttribute('d', all.map((a) => `M${at(a, 100)}h0`).join(''));
+        $('[data-hand]').setAttribute('d', `M0 0L${at(all[n], 100)}`);
+        const [x, y] = at(best.at, 100).split(' ');
+        $('[data-near]').setAttribute('cx', x);
+        $('[data-near]').setAttribute('cy', y);
+        $('[data-near]').classList.toggle('on', best.miss <= NEAR);
+        // With one dot the hole is the whole circle: no arc to draw.
+        $('[data-hole]').setAttribute('d', n ? `M${at(gap.from, 90)}A90 90 0 ${gap.width > 180 ? 1 : 0} 1 ${at(gap.from + gap.width, 90)}` : '');
+        $('svg').setAttribute('aria-label', `A circle with a mark at ${MARK}°. ${n ? `${n} steps. Nearest dot ${degrees(best.miss)} from the mark.` : 'One dot, at 0°.'}`);
+        words.textContent = report(size, n, seen);
+      };
+      quiet(steps, words);
+      steps.addEventListener('input', show);
+      sizes.forEach((b, i) => b.addEventListener('click', () => {
+        size = i;
+        sizes.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        show();
+      }));
+    }
+  }
+  if (!customElements.get('qce-fill-circle')) customElements.define('qce-fill-circle', FillCircle);
+</script>
+
+<style>
+  .cols, .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-width: 0; align-content: start }
+  svg { width: 100%; height: auto; max-width: 22rem; justify-self: center }
+  path, .rim, .ring { fill: none; stroke-linecap: round }
+  .rim { stroke: var(--rule); stroke-width: 1.5 }
+  .dots { stroke: var(--quantum); stroke-width: 5 }
+  .hand { stroke: var(--ink-2); stroke-width: 1.5 }
+  .hole { stroke: var(--hot); stroke-width: 5; stroke-linecap: butt }
+  .mark { stroke: var(--signal); stroke-width: 3 }
+  .ring { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 3 }
+  .ring.on { stroke: var(--signal); stroke-width: 3; stroke-dasharray: none }
+  .hub { fill: var(--ink-2) }
+  text { fill: var(--ink-2); font: 500 12px var(--mono); text-anchor: middle }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2) }
+  .sizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2) }
+  .sizes button { min-width: 0; min-height: 2.75rem; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 var(--text-m) var(--mono); cursor: pointer }
+  .sizes button:hover { border-color: var(--ink) }
+  .sizes button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+  dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); text-align: center }
+  dl div { display: grid; align-content: space-between; gap: var(--s1); min-width: 0 }
+  dt { font-size: var(--text-xs); color: var(--ink-2) }
+  dd { margin: 0; font: 600 var(--text-m) var(--mono) }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: var(--s5); align-items: center } }
+  @media (forced-colors: active) {
+    .rim, .dots, .hand, .hole, .mark, .ring { stroke: CanvasText }
+    .hub, text { fill: CanvasText }
+  }
+</style>

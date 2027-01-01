@@ -1,0 +1,81 @@
+---
+// Wire four secret bits into two key bits. Then the spy aims at the wiring, or it is picked after her look.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { AT_ONCE, N, START, first, names, reports } from '../../lib/learn/privacy-amplification.ts';
+const id = stableId('mx-', Astro.url.pathname);
+const bits = Array.from({ length: N }, (_, i) => i), keys = [0, 1], y = (i: number) => 30 + i * 46, ky = (j: number) => 60 + j * 78;
+---
+<qce-mixer class="tool">
+  <div class="cols">
+    <svg viewBox="0 0 320 200" role="img" aria-label={`k1 is ${names(START[0])}. k2 is ${names(START[1])}.`}>
+      {keys.map((j) => bits.map((i) => <path class:list={['wire', `w${j + 1}`, { on: (START[j] >> i) & 1 }]} data-wire={`${i}${j}`} d={`M84 ${y(i)}C150 ${y(i)} 170 ${ky(j)} 236 ${ky(j)}`} />))}
+      {bits.map((i) => <g data-bit={i}><circle class="look" cx="62" cy={y(i)} r="21" /><circle class="bit" cx="62" cy={y(i)} r="16" /><text x="62" y={y(i) + 5}>b{i + 1}</text></g>)}
+      {keys.map((j) => <g data-key={j}><rect class="bit" x="236" y={ky(j) - 19} width="48" height="38" rx="4" /><text x="260" y={ky(j) + 6}>k{j + 1}</text></g>)}
+    </svg>
+    <div class="side">
+      {keys.map((j) => <div class="row" role="group" aria-labelledby={`${id}-${j}`}>
+        <span class="label" id={`${id}-${j}`}>k{j + 1}</span>
+        {bits.map((i) => <button type="button" data-toggle={`${i}${j}`} aria-pressed={((START[j] >> i) & 1) === 1} aria-label={`b${i + 1} to k${j + 1}`}>b{i + 1}</button>)}
+      </div>)}
+      <button type="button" class="btn" data-aim>Let her aim</button>
+      <button type="button" class="btn btn-line" data-late aria-disabled="true">{AT_ONCE} wirings after her look</button>
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{first()}</p>
+</qce-mixer>
+
+<script>
+  import { AT_ONCE, N, START, aim, aimed, late, learns, names, pick, sound, wired, type Wiring } from '../../lib/learn/privacy-amplification.ts';
+
+  class Mixer extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!, all = <T extends Element>(s: string) => [...this.querySelectorAll<T>(s)];
+      let w: Wiring = START, look = 0, helped = 0, picks = 0;
+      const draw = (words: string) => {
+        const has = (at: string) => ((w[+at[1]] >> +at[0]) & 1) === 1;
+        all<SVGElement>('[data-wire]').forEach((p) => p.classList.toggle('on', has(p.dataset.wire!)));
+        all<HTMLElement>('[data-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(has(b.dataset.toggle!))));
+        all<SVGElement>('[data-bit]').forEach((g) => g.classList.toggle('seen', ((look >> +g.dataset.bit!) & 1) === 1));
+        $('svg').setAttribute('aria-label', `${w.map((m, j) => `k${j + 1} ${m ? `is ${names(m)}` : 'has no wire'}.`).join(' ')}${look ? ` The spy looked at ${names(look)}.` : ''}`);
+        $('[data-late]').setAttribute('aria-disabled', String(!look));
+        $('.tool-readout').textContent = words;
+      };
+      all<HTMLElement>('[data-toggle]').forEach((b) => b.addEventListener('click', () => {
+        const [i, j] = b.dataset.toggle!, bit = 1 << +i;
+        w = j === '0' ? [w[0] ^ bit, w[1]] : [w[0], w[1] ^ bit];
+        look = helped = picks = 0; draw(wired(w));
+      }));
+      $('[data-aim]').addEventListener('click', () => {
+        if (!sound(w)) return draw(wired(w));
+        look = aim(w); helped = picks = 0; draw(aimed(w));
+      });
+      $('[data-late]').addEventListener('click', () => {
+        if (!look) return;
+        for (let i = 0; i < AT_ONCE; i++) { w = pick(Math.random); picks++; if (learns(w, look)) helped++; }
+        draw(late(look, helped, picks));
+      });
+    }
+  }
+  if (!customElements.get('qce-mixer')) customElements.define('qce-mixer', Mixer);
+</script>
+
+<style>
+  .cols, .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-content: start }
+  .side { gap: var(--s3) }
+  svg { display: block; width: 100%; max-width: 28rem; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r) }
+  text { font: 500 16px var(--mono); fill: var(--ink); text-anchor: middle }
+  .bit { fill: var(--plate); stroke: var(--ink); stroke-width: 1.5 }
+  .look { fill: none; stroke: var(--signal); stroke-width: 4; display: none }
+  .seen .look { display: inline }
+  .wire { fill: none; stroke-width: 3; display: none }
+  .wire.on { display: inline }
+  .w1 { stroke: var(--ink) }
+  .w2 { stroke: var(--quantum); stroke-dasharray: 7 4 }
+  .row { display: grid; grid-template-columns: 2rem repeat(4, minmax(0, 1fr)); gap: var(--s2); align-items: center }
+  .row button { min-height: 2.75rem; padding: 0; border: 1.5px solid var(--ink-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem/1 var(--mono); cursor: pointer }
+  .row button:hover { border-color: var(--ink) }
+  .row [aria-pressed="true"] { background: var(--ink); color: var(--paper) }
+  .btn { justify-self: start }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--s6) } }
+</style>

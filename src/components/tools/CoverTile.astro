@@ -1,0 +1,92 @@
+---
+// The matrix is the control: each column is the place of one corner of the tile. The reader looks for the matrix of a given tile.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { LETTER, START, TILE, TILES, num, path, report, reports } from '../../lib/learn/matrices.ts';
+const id = stableId('ct-', Astro.url.pathname);
+const U = 40, lines = [-2, -1, 0, 1, 2, 3, 4], want = TILES[0].matrix;
+const cells = [['First column, top', 'one'], ['Second column, top', 'two'], ['First column, bottom', 'one'], ['Second column, bottom', 'two']] as const;
+---
+<qce-cover-tile class="tool">
+  <div class="cols">
+    <svg class="plane" viewBox="-92 -172 264 264" aria-hidden="true">
+      {lines.map((n) => <path class={n ? 'grid' : 'grid axis'} d={`M${n * U} -166V86M-86 ${-n * U}H166`} />)}
+      <g data-part="want"><path d={path(want, TILE, U, true)} />{LETTER.map((l) => <path class="letter" d={path(want, l, U)} />)}</g>
+      <g data-part="made"><path d={path(START, TILE, U, true)} />{LETTER.map((l) => <path class="letter" d={path(START, l, U)} />)}</g>
+      <circle class="one" r="7" /><rect class="two" x="-6.5" y="-6.5" width="13" height="13" />
+    </svg>
+    <div class="side">
+      <div class="group">
+        <span class="label" id={`${id}-t`}>The faint tile</span>
+        <div class="presets" role="group" aria-labelledby={`${id}-t`}>{TILES.map((_, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>Tile {i + 1}</button>)}</div>
+      </div>
+      <div class="group">
+        <span class="label" id={`${id}-m`}>The matrix</span>
+        <div class="matrix" role="group" aria-labelledby={`${id}-m`}>
+          <svg class="mark" viewBox="-8 -8 16 16" aria-hidden="true"><circle class="one" r="6.5" /></svg>
+          <svg class="mark" viewBox="-8 -8 16 16" aria-hidden="true"><rect class="two" x="-6" y="-6" width="12" height="12" /></svg>
+          {cells.map(([name], i) => (
+            <div class="cell">
+              <button type="button" data-cell={i} data-by="-1" aria-label={`${name}: less`}>−</button>
+              <b data-value={i}>{num(START[i])}</b>
+              <button type="button" data-cell={i} data-by="1" aria-label={`${name}: more`}>+</button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(0, START)}</p>
+</qce-cover-tile>
+
+<script>
+  import { LETTER, RANGE, START, TILE, TILES, num, path, report, step, type Matrix2 } from '../../lib/learn/matrices.ts';
+
+  const U = 40;
+  class CoverTile extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!, tiles = [...this.querySelectorAll('.presets button')];
+      const steps = [...this.querySelectorAll<HTMLButtonElement>('[data-cell]')];
+      let m: Matrix2 = START, tile = 0;
+      const shape = (part: string, matrix: Matrix2) => [...$(`[data-part="${part}"]`).children].forEach((p, i) => p.setAttribute('d', i ? path(matrix, LETTER[i - 1], U) : path(matrix, TILE, U, true)));
+      const draw = () => {
+        shape('want', TILES[tile].matrix); shape('made', m);
+        $('.plane .one').setAttribute('transform', `translate(${m[0] * U} ${-m[2] * U})`);
+        $('.plane .two').setAttribute('transform', `translate(${m[1] * U} ${-m[3] * U})`);
+        m.forEach((v, i) => { $(`[data-value="${i}"]`).textContent = num(v); });
+        for (const b of steps) b.setAttribute('aria-disabled', String(m[+b.dataset.cell!] === (b.dataset.by === '1' ? RANGE.max : RANGE.min)));
+        $('.tool-readout').textContent = report(tile, m);
+      };
+      for (const b of steps) b.addEventListener('click', () => { m = step(m, +b.dataset.cell!, b.dataset.by === '1' ? 1 : -1); draw(); });
+      tiles.forEach((b, i) => b.addEventListener('click', () => { tile = i; tiles.forEach((o) => o.setAttribute('aria-pressed', String(o === b))); draw(); }));
+      draw();
+    }
+  }
+  if (!customElements.get('qce-cover-tile')) customElements.define('qce-cover-tile', CoverTile);
+</script>
+
+<style>
+  .cols, .side, .group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-content: start }
+  .group { gap: var(--s2) }
+  .plane { display: block; width: 100%; max-width: 24rem; margin-inline: auto }
+  .plane path { fill: none; stroke-linejoin: round; stroke-linecap: round }
+  .grid { stroke: var(--rule); stroke-width: 1 }
+  .axis { stroke: var(--ink-2) }
+  [data-part="want"] path { stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 3 5 }
+  [data-part="want"] .letter { stroke-width: 5; stroke-dasharray: none; opacity: .4 }
+  [data-part="made"] path { stroke: var(--ink); stroke-width: 2 }
+  [data-part="made"] .letter { stroke-width: 3 }
+  .one { fill: var(--signal); stroke: var(--paper); stroke-width: 2 }
+  .two { fill: var(--quantum); stroke: var(--paper); stroke-width: 2 }
+  .presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.6rem, 1fr)); gap: var(--s2); max-width: 24rem }
+  button { min-height: 2.75rem; padding: 0; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem var(--sans); cursor: pointer }
+  button:hover { border-color: var(--ink) }
+  .presets [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+  .matrix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2) var(--s3); max-width: 20rem; padding: var(--s2) var(--s3); border: 2px solid var(--ink-2); border-block-color: transparent; border-radius: var(--r) }
+  .mark { width: 1.1rem; justify-self: center }
+  .cell { display: grid; grid-template-columns: minmax(28px, 1fr) 1.4rem minmax(28px, 1fr); align-items: center; gap: 2px }
+  .cell b { font: 500 1.125rem var(--mono); text-align: center; white-space: nowrap }
+  .cell button { font-size: 1.25rem }
+  .cell [aria-disabled="true"] { color: var(--ink-2); border-style: dashed; cursor: default }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s5); align-items: center } }
+</style>

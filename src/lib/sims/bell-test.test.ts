@@ -314,6 +314,16 @@ test('readout before any round: start, dials, prediction, limit', () => {
   assert.equal(bt.report('hidden', bt.SAME, bt.emptyTally()),
     `${PLAN} Dials: Alice 0° if asked 0 and 0° if asked 1; Bob 0° if asked 0 and 0° if asked 1. This model's chance: 75% (S = 2). ${LIMIT} Press Play to run rounds.`);
 });
+test('Given a held dial, then no rounds are counted and each question pair gets its predicted share', () => {
+  const held = bt.report('quantum', bt.BEST, bt.emptyTally(), false, true);
+  // cos² 22.5° for every pair at the best angles.
+  assert.match(held, /Predicted chance to win, by question pair: 0,0: about 85\.4%; 0,1: about 85\.4%; 1,0: about 85\.4%; 1,1: about 85\.4%\./);
+  assert.match(held, /each side alone answers 0 with chance 50%.*Let go, and new rounds play: /);
+  assert.doesNotMatch(held, /Won |Press Play/);
+  // All dials at 0: the pair always agrees, so it wins three pairs surely and the (1,1) pair never.
+  assert.match(bt.report('hidden', bt.SAME, bt.emptyTally(), false, true), /0,0: 100%; 0,1: 100%; 1,0: 100%; 1,1: 0%\. Let go/);
+});
+
 
 test('readout after rounds: uneven counts, uneven dials and each side alone land in the right places', () => {
   // Dials a = 0, 30 and b = 0, 60: angles 0, 60, 30, 30. Wins: 1, cos^2 60 = 1/4, cos^2 30 = 3/4, sin^2 30 = 1/4. Mean 9/16 = 56.25%, S = 1/2.
@@ -418,6 +428,7 @@ test('Given any count of rounds, either model and any dials, then no report is l
   const turned: bt.Dials = { a: [90, 45], b: [22.5, -22.5] };
   for (const model of ['quantum', 'hidden'] as const) for (const d of [bt.BEST, bt.SAME, turned, { a: [180, -45], b: [0, 67.5] } as bt.Dials]) {
     const room = bt.longest(model, d).length;
+    assert(bt.report(model, d, bt.emptyTally(), false, true).length <= room, `${model}: a held dial`);
     for (let n = 1; n <= 1000; n++) {
       const pairs = [0, 1, 2, 3].map((i) => ({ n: Math.floor((n + i) / 4), won: at(n + i, Math.floor((n + i) / 4)) }));
       for (const won of [at(n, n), Math.round(n * 0.539)]) for (const playing of [false, true]) {

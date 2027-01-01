@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<text x="44" y="18">Alice</text><text x="116" y="18">Bob</text>
+<rect class="copper" x="20" y="28" width="48" height="48" rx="4"/><rect class="copper" x="92" y="28" width="48" height="48" rx="4"/>
+<circle class="teal fill" cx="44" cy="52" r="13"/><circle class="teal fill" cx="116" cy="52" r="13"/>
+<path class="teal" d="M74 47H86M74 57H86"/>
+</svg>

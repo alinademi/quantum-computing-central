@@ -1,0 +1,75 @@
+---
+// Ben counts only clicks inside a time window: too wide lets in false clicks, too narrow loses photons.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { KM, WINDOW, first, reports, shape, x, y } from '../../lib/learn/qkd.ts';
+const id = stableId('tw-', Astro.url.pathname);
+const s = shape(KM.start), half = WINDOW.start / 20;
+---
+<qce-time-window class="tool">
+  <div class="cols">
+    <svg viewBox="0 0 360 200" role="img" aria-label="Clicks over time: a hump of real photons on a floor of false clicks, and the window that counts.">
+      <defs><clipPath id={`${id}-c`}><rect data-clip x={x(-half)} y="10" width={x(half) - x(-half)} height="140" /></clipPath></defs>
+      <path class="hump" data-hump d={s.path} />
+      <g clip-path={`url(#${id}-c)`}>
+        <path class="real" data-real d={`${s.path}L${x(2)} 150H${x(-2)}Z`} />
+        <rect class="false" data-floor x={x(-2)} y={y(s.floor)} width={x(2) - x(-2)} height={150 - y(s.floor)} />
+      </g>
+      <path class="edge" data-edges d={`M${x(-half)} 14V156M${x(half)} 14V156`} />
+      <path class="axis" d="M8 150H352" />
+      {[-2, -1, 0, 1, 2].map((t) => <text x={x(t)} y="174">{String(t).replace('-', '−')}</text>)}
+      <text class="unit" x="180" y="192">time of a click, in ns</text>
+    </svg>
+    <div class="side">
+      <div class="group">
+        <div class="row"><label for={`${id}-w`}>Window</label><output for={`${id}-w`} data-out="w">{(WINDOW.start / 10).toFixed(1)} ns</output></div>
+        <input type="range" id={`${id}-w`} data-in="w" min={WINDOW.min} max={WINDOW.max} step="1" value={WINDOW.start} aria-valuetext={`${(WINDOW.start / 10).toFixed(1)} ns`} />
+      </div>
+      <div class="group">
+        <div class="row"><label for={`${id}-km`}>Fiber</label><output for={`${id}-km`} data-out="km">{KM.start} km</output></div>
+        <input type="range" id={`${id}-km`} data-in="km" min={KM.min} max={KM.max} step={KM.step} value={KM.start} aria-valuetext={`${KM.start} km`} />
+      </div>
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{first()}</p>
+</qce-time-window>
+
+<script>
+  import { best, report, shape, x, y } from '../../lib/learn/qkd.ts';
+  import { quiet } from '../../lib/quiet.ts';
+
+  class TimeWindow extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const width = $<HTMLInputElement>('[data-in="w"]'), fiber = $<HTMLInputElement>('[data-in="km"]'), words = $('.tool-readout'), found = new Map<number, number>();
+      const show = (input: HTMLInputElement, text: string) => { $(`[data-out="${input.dataset.in}"]`).textContent = text; input.setAttribute('aria-valuetext', text); };
+      const draw = () => {
+        const w = +width.value, km = +fiber.value, { floor, path } = shape(km), l = x(-w / 20), r = x(w / 20);
+        show(width, `${(w / 10).toFixed(1)} ns`); show(fiber, `${km} km`);
+        if (w === best(km)) found.set(km, w);
+        $('[data-hump]').setAttribute('d', path); $('[data-real]').setAttribute('d', `${path}L${x(2)} 150H${x(-2)}Z`);
+        $('[data-floor]').setAttribute('y', String(y(floor))); $('[data-floor]').setAttribute('height', String(150 - y(floor)));
+        $('[data-clip]').setAttribute('x', String(l)); $('[data-clip]').setAttribute('width', String(r - l));
+        $('[data-edges]').setAttribute('d', `M${l} 14V156M${r} 14V156`);
+        words.textContent = report(km, w, found);
+      };
+      for (const input of [width, fiber]) { quiet(input, words); input.addEventListener('input', draw); }
+    }
+  }
+  if (!customElements.get('qce-time-window')) customElements.define('qce-time-window', TimeWindow);
+</script>
+
+<style>
+  .cols, .side, .group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-content: start }
+  .group { gap: var(--s1) }
+  .row { display: flex; justify-content: space-between }
+  svg { display: block; width: 100%; max-width: 32rem; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r) }
+  text { font: 500 15px var(--mono); fill: var(--ink-2); text-anchor: middle }
+  .unit { font: 500 14px var(--sans) }
+  .axis { stroke: var(--ink-2); stroke-width: 1.5 }
+  .hump { fill: none; stroke: var(--ink-2); stroke-width: 1.5 }
+  .real { fill: var(--quantum) }
+  .false { fill: var(--signal) }
+  .edge { stroke: var(--ink); stroke-width: 3 }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: var(--s6) } }
+</style>

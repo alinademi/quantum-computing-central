@@ -1,25 +1,52 @@
 ---
 description: "Try X, Y and Z on six qubit states and see how each rotates the Bloch arrow by half a turn."
-answer: "The Pauli X, Y and Z gates are three basic one-qubit gates. Each corresponds to a half turn around a Bloch sphere axis, up to global phase."
+answer: "The Pauli gates X, Y and Z are three basic gates for one qubit. Draw the qubit as an arrow in a ball, called the Bloch sphere. Each gate then turns the arrow half way around one of three lines, apart from a global phase that no measurement of the qubit can see."
+hook: "A bit has one way to flip: 0 becomes 1. Does a qubit have only one way too?"
 myth:
-  claim: "Z does nothing because the 0/1 odds stay the same."
-  truth: "From |+⟩, Z then H and then a measurement gives 1 with certainty, while H alone and then a measurement gives 0."
+  claim: "Z does nothing, because the chances of 0 and 1 stay the same."
+  truth: "Take the qubit called plus, which gives 0 or 1 with equal chance. Send it through a Hadamard gate and you always measure 0. Send it through Z first, then through the Hadamard gate, and you always measure 1."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import BlochGateStudy from '../../components/tools/BlochGateStudy.astro';
+import OneGate from '../../components/tools/OneGate.astro';
+import Idea from '../../components/stop/Idea.astro';
+import ArrowBall from '../../drawings/arrow-ball.svg';
+import ThreeLines from '../../drawings/three-lines.svg';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/pauli.ts';
 
 <Depth level="kid">
 
-Picture an arrow fixed at the center of a ball. Spin the ball halfway around a line through its center and the arrow changes direction unless it lies along that line. There are three special lines: one front to back, one left to right, and one top to bottom. A half turn around each line is a different operation.
+<Idea title="Give the ball half a turn" art={ArrowBall}>
 
-The gates for these turns are the Pauli gates: X (around the front-to-back line), Y (around the left-to-right line) and Z (around the top-to-bottom line). X swaps the up and down states, so it flips the value of a qubit prepared as 0 or 1. It is the quantum version of NOT. Y swaps up and down too, but it also flips an arrow that points to the front, and X does not. Z leaves up and down alone. Repeat any one of the turns without measuring in between and the arrow returns.
+Push an arrow out from the middle of a ball. It shows the state of a qubit: straight up means 0, straight down means 1. Now spin the ball half way round a line through its middle. The arrow points somewhere new, unless it lies along that line. The ball is called the [Bloch sphere](/learn/bloch/).
 
-The picture breaks because the arrow is a way of drawing an ideal qubit's [amplitudes](/learn/superposition/), the two numbers that set its odds; there is no little spinning object inside the qubit. The arrow also leaves something out: a gate can turn both amplitudes by the same angle, called a global phase. The arrow does not show it, and no measurement of the qubit does either.
+</Idea>
 
-The lab writes states as [kets](/learn/dirac-notation/): |0⟩ is up and |1⟩ is down. |+⟩, |+i⟩, |−⟩ and |−i⟩ lie on the equator of the ball, and an ideal measurement of each reads 0 or 1 with equal chance. The lab can also follow a turn with the [Hadamard gate](/learn/hadamard/), H. It calls the arrow the Bloch arrow, and the three numbers (x, y, z) that say where it points its Bloch coordinates: the ball is the [Bloch sphere](/learn/bloch/). In the numbers, i is the square root of −1. Each fresh copy that the lab measures is called a [shot](/learn/shots/).
+<Idea title="Three lines give three gates" art={ThreeLines}>
+
+One line runs from front to back, one from left to right, and one from top to bottom. A half turn around each is a Pauli gate. X uses the front to back line, Y the left to right line and Z the up and down line.
+
+</Idea>
+
+<Idea title="X flips 0 and 1">
+
+X turns an arrow that points up so that it points down, and the other way round. So X turns 0 into 1 and 1 into 0: it is the quantum version of NOT. Y swaps up and down too. It also throws an arrow that points to the front round to the back, and X leaves that arrow alone.
+
+</Idea>
+
+<Idea title="Turn twice and you are back">
+
+Z spins the ball around the up and down line, so an arrow that points up or down stays where it is. An arrow that points to a side does move. With any of the three gates, turn twice, with no measurement in between, and the arrow is back where it began.
+
+</Idea>
+
+<Idea title="Nothing inside the qubit really spins">
+
+The arrow is a drawing of two numbers, called [amplitudes](/learn/superposition/), that set the chances of 0 and 1. There is no little ball in there. A gate can also turn both numbers by the same angle. This is called a global phase. The arrow does not show it, and no measurement of the qubit does either.
+
+</Idea>
 
 </Depth>
 
@@ -41,7 +68,53 @@ The Bloch coordinates are the averages $x=\langle X\rangle$, $y=\langle Y\rangle
 
 </Depth>
 
-<Lab title="Try the Pauli axes" intro="Choose the input and axis, then repeat the gate or follow it with H to make some phase changes visible in the 0/1 odds." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Replace many turns with one gate" notShown="Global phase, and gates that are not I, X, Y or Z." model={["Exact simulation"]}
+  goal={'Turn the left box a few times. Then make the right box match with a single gate.'}
+  start={'Press "X" and then "Z" under "Many turns".'}
+  help={{
+    do: [
+      'Press "X" and then "Z" under "Many turns", and watch the left box.',
+      'Under "One gate", try the buttons until both boxes look the same.',
+      'Add more turns on the left and match them again.',
+    ],
+    see: [
+      'Each side of the box carries the state whose arrow points there.',
+      'A thick line is the one the box just turned around.',
+    ],
+    learn: 'What several half turns in a row add up to.',
+    signs: [
+      '|0⟩ is a [ket](/learn/dirac-notation/), a way to write a state. |0⟩ is the arrow straight up and |1⟩ straight down. |+⟩, |−⟩, |+i⟩ and |−i⟩ point to the four sides. Here i is the square root of −1.',
+      'X, Y and Z turn the box half way around their line. I does nothing.',
+      '"The same" means up to a global phase, which the box cannot show and no measurement of this qubit can.',
+    ],
+    model: 'Apart from a global phase, each of these gates only changes the signs of the arrow\'s three numbers, so the box can take only a few poses.',
+    answer: 'Every row of these half turns leaves the box in one of four poses: the ones that I, X, Y and Z make from the start. So one of the four always does the same job.',
+  }}>
+  <OneGate />
+</Lab>
+
+<Lab title="Turn the arrow and count 0s and 1s" model={["Exact simulation", "Sampled from ideal model"]}
+  goal={'Find out what X, Y and Z do to the arrow and to the chances of 0 and 1.'}
+  start={'Make a guess, then change "Start state" or "Axis".'}
+  help={{
+    do: [
+      'Pick a "Start state" and an "Axis", and compare the two balls.',
+      'Set "Second operation" to "Hadamard" to put an H gate after the turn.',
+      'Press "Measure 100 fresh copies of the selected state".',
+    ],
+    see: [
+      'The left ball is the start. The right ball is the state picked in "Show state".',
+      'The two piles of dots count the 0s and the 1s.',
+    ],
+    learn: 'What a half turn does to the arrow, and what a measurement can see of it.',
+    signs: [
+      '|0⟩ is a [ket](/learn/dirac-notation/): up on the ball, and |1⟩ is down. |+⟩, |−⟩, |+i⟩ and |−i⟩ lie on the equator, and each gives 0 or 1 with equal chance. Here i is the square root of −1.',
+      'H is the [Hadamard gate](/learn/hadamard/).',
+      'The ball is the [Bloch sphere](/learn/bloch/). The three numbers (x, y, z) say where the arrow points. They are its Bloch coordinates.',
+      'An [amplitude](/learn/superposition/) is the number a state has for 0 or for 1. Each fresh copy that is measured is a [shot](/learn/shots/).',
+    ],
+    answer: 'X, Y and Z each turn the arrow half way around their own line, and an arrow on that line stays put. Z keeps the chances of 0 and 1, while X and Y swap them. A Hadamard gate after the turn can show changes that these chances alone miss.',
+  }}>
   <Guess {...guess} />
   <BlochGateStudy pauli={true} />
 </Lab>

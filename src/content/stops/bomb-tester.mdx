@@ -1,28 +1,51 @@
 ---
 description: "Explore interaction-free measurement in an ideal interferometer: how interference can reveal an absorbing object without absorption."
-answer: "The Elitzur-Vaidman bomb tester is a thought experiment: a bomb that one photon can set off sits on one arm of an ideal, tuned interferometer. A click at the detector where the amplitudes normally cancel proves the bomb is live, and it did not go off. This is called an interaction-free measurement."
+answer: "The Elitzur-Vaidman bomb tester is a thought experiment. A bomb that one photon can set off sits on one path of an ideal, tuned interferometer, a setup where light takes two paths that meet again. With no bomb in the way, one detector never clicks, because the two amplitudes cancel there. A click at that detector proves that the bomb is live, and it did not go off. This is called an interaction-free measurement."
+hook: "One photon is enough to set off this bomb. Can you prove that it works without blowing it up?"
 myth:
   claim: "The quantum bomb tester checks every bomb safely."
-  truth: "With one photon, the simple version finds only 1 in 4 live bombs safely, and half of all live bombs go off. Many small steps can push the safe share close to 100%, but never all the way."
+  truth: "Test many live bombs the simple way, with one photon each. About half go off, about 1 in 4 are proven live and stay whole, and the rest give no answer. With ideal parts, many small steps can push the safe share close to 100%, but never all the way."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/bomb-tester.ts';
 import Lab from '../../components/stop/Lab.astro';
 import BombTester from '../../components/tools/BombTester.astro';
+import BombCrate from '../../components/tools/BombCrate.astro';
+import Idea from '../../components/stop/Idea.astro';
+import TouchyBomb from '../../drawings/touchy-bomb.svg';
+import QuietDoor from '../../drawings/quiet-door.svg';
+import BombOnPath from '../../drawings/bomb-on-path.svg';
+import FourBombs from '../../drawings/four-bombs.svg';
 
 <Depth level="kid">
-Picture a maze for light where two paths split and meet again. Send in one photon, a piece of light. Quantum rules give it an amplitude for each path, a number that can be plus or minus. The maze is perfect, and built so the two amplitudes cancel at one exit, the dark door. So the dark door never beeps.
 
-Now imagine a bomb on one path. A live bomb goes off if the photon hits it. A dud lets it pass, so the dark door stays dark. A live bomb blocks its path like a wall, so nothing cancels, and the dark door can beep. A beep means: live bomb, and it did not go off! This is called an interaction-free measurement.
+<Idea title="A puzzle about touchy bombs" art={TouchyBomb}>
 
-The catch: this works for only 1 in 4 live bombs. Half of all live bombs go off, and the last 1 in 4 gives no answer.
+Imagine bombs so touchy that a single photon, one piece of light, sets them off. Some are live and some are duds. Can you prove that a bomb is live and still keep it whole? Avshalom Elitzur and Lev Vaidman asked this in 1993, as a thought experiment. Nobody does it with real bombs. Labs test the idea with light and something that soaks it up.
 
-In the lab, the two doors are the dark and the bright detector, and a beep is a click. Balanced splitters are half mirrors that give the photon equal odds for each path. "One pass" is this maze. "Many small turns", or Zeno, is a second test. The photon starts as 0, each round turns it by the same step toward 1, and a live bomb checks it after each turn and goes off if it reads 1. If it still reads 0 at the end, the bomb is live and did not go off. With a dud, the turns add up and it reads 1. On the Bloch sphere, a drawing of the state of a qubit, each turn looks twice as big.
+</Idea>
 
-Nobody does this with real bombs. Labs test the idea with light and something that soaks it up.
+<Idea title="A maze with a door that never beeps" art={QuietDoor}>
 
-Where the picture breaks: a photon is not a ball rolling down one path. Balls never cancel.
+Picture a maze for light where two paths split and meet again. Send in one photon. Quantum rules give it an amplitude for each path, a number that can be plus or minus. The maze is perfect, and built so the two amplitudes cancel at one exit, the dark door. So the dark door never beeps.
+
+</Idea>
+
+<Idea title="A live bomb lets the dark door beep" art={BombOnPath}>
+
+Now put a bomb on one path. A dud lets the photon pass, so the dark door stays dark. A live bomb goes off if the photon hits it, and it blocks its path like a wall. Then nothing cancels, and the dark door can beep. A beep means a live bomb that did not go off. This is called an interaction-free measurement.
+
+A ball would roll down one path or the other, and balls never cancel. A photon is not a ball.
+
+</Idea>
+
+<Idea title="It works only some of the time" art={FourBombs}>
+
+In this maze, half of all live bombs go off. One live bomb in four is found and stays whole. The last one in four gives no answer. A second test with many small steps does better on ideal parts, but it never saves them all.
+
+</Idea>
+
 </Depth>
 
 <Depth level="student">
@@ -53,7 +76,56 @@ $$
 $N = 2$ gives $\tfrac14$, $N = 10$ about 78%, $N = 100$ about 97.6%. It tends to 1 but never reaches it. Each test costs $N$ rounds, and these are ideal numbers. A 1999 experiment used weak laser pulses and no bombs, and counted safe detections as a share of safe detections plus absorptions. Loss in each round lowered that share: the best observed was $74.4 \pm 1.2\%$, or $53.1 \pm 1.6\%$ after correcting for detector and filter losses. With the filter taken out it was $72.3 \pm 1.1\%$, or $62.9 \pm 1.3\%$ corrected ([Kwiat et al. 1999, page 3](https://arxiv.org/pdf/quant-ph/9909083v1#page=3)).
 </Depth>
 
-<Lab title="Test bombs with one photon" intro="Test live bombs and duds, see which piles grow, then switch to many small turns and raise N." model="Sampled from ideal model">
+<Lab title="Test bombs with one photon" model="Sampled from ideal model"
+  goal={'Find a result that proves a bomb is live and leaves it whole.'}
+  start={'Make a guess, then choose "Dud" and press "Test 100 bombs".'}
+  help={{
+    do: [
+      'Choose "Dud", press "Test 100 bombs" and see which piles grow.',
+      'Choose "Live", press "Test 100 bombs" again and compare the piles.',
+      'Choose "Many small turns (Zeno)" and move "Rounds, N".',
+    ],
+    see: [
+      'Each dot is one bomb, tested by one photon.',
+      'The dashed line is where the exact chance says each pile should reach.',
+      'In the drawing, "bright" and "dark" are the two detectors.',
+    ],
+    learn: 'What a click can tell you about a bomb.',
+    signs: [
+      'The two exits are the bright and the dark detector, and a beep is a click. A balanced splitter is a half mirror that gives the photon equal odds for each path.',
+      '"One pass" is the maze with two paths. "Many small turns (Zeno)" is a second test: the photon starts as 0, and each round turns it by the same step toward 1.',
+      'A live bomb checks the photon after each turn and goes off if it reads 1. If it still reads 0 at the end, the bomb is live and did not go off. With a dud the turns add up and it reads 1.',
+      '|0⟩ is the state that reads 0. On the [Bloch sphere](/learn/bloch/), a drawing of the state of a qubit, each turn looks twice as big.',
+    ],
+    answer: 'A dark click proves that the bomb is live, and it did not go off. With one pass that happens for 1 live bomb in 4, and half go off. With many small turns the safe share gets close to 100% as N grows, but never reaches it.',
+    model: 'The parts are ideal: no photon is lost. Every result is a random draw that follows the Born rule. No real bombs are used anywhere: labs test the idea with photons.',
+  }}>
   <Guess {...guess} />
   <BombTester />
+</Lab>
+
+<Lab title="Run a crate of bombs" model="Sampled from ideal model" notShown="Real parts, which lose photons, and the test with many small turns."
+  goal={'Some bombs are live and some are duds. Prove which are live, and keep them whole.'}
+  start={'Press a bomb with "50%" on it.'}
+  help={{
+    do: [
+      'Press a bomb to send one photon. Go on until it answers or you give up.',
+      'Press "Open the crate" to check. The same button then gives you a new crate.',
+      'Pick "20%" or "10%" at the top, and compare how many you can prove.',
+    ],
+    see: [
+      'The number on a bomb is the chance it is live, judged from its clicks alone.',
+      'Before any photon it is 50%, because a coin toss chose each bomb.',
+      'A tick means proven live. A new top chance brings a new crate.',
+    ],
+    wrong: 'A boom means that the photon set the bomb off, and you cannot get it back.',
+    learn: 'How many live bombs you can save.',
+    signs: [
+      'A dark click comes from the detector that stays dark when nothing is in the way. A bright click comes from the other one.',
+      'The chance at the top is how likely the photon is to go to the bomb side.',
+    ],
+    answer: 'A dark click proves a bomb is live, and a bright click proves nothing for sure. If you keep trying each bomb until it answers, a smaller chance at the top proves more of the live ones on average, but always fewer than half.',
+    model: 'The parts are ideal, and the second splitter undoes the first. Each bomb is live with chance 1/2. Your browser draws each click at random.',
+  }}>
+  <BombCrate />
 </Lab>

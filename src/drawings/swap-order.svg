@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path d="M12 22H24M44 22H52M72 22H80"/>
+<rect class="teal" x="24" y="12" width="20" height="20"/><rect class="copper" x="52" y="12" width="20" height="20"/>
+<path d="M12 66H24M44 66H52M72 66H80"/>
+<rect class="copper" x="24" y="56" width="20" height="20"/><rect class="teal" x="52" y="56" width="20" height="20"/>
+<path class="quiet" d="M92 22h14m-4 -4l4 4l-4 4M92 66h14m-4 -4l4 4l-4 4"/>
+<circle class="teal fill" cx="130" cy="22" r="10"/><circle class="copper" cx="130" cy="66" r="10"/>
+</svg>

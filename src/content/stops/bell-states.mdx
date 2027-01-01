@@ -1,25 +1,53 @@
 ---
 description: "Prepare and decode all four Bell states, then compare which outcomes their amplitudes allow."
-answer: "The four Bell states form an orthonormal basis of maximally entangled two-qubit states. H and CNOT can prepare and decode them."
+answer: "The four Bell states are states of two qubits that are entangled as much as two qubits can be, and every pure two-qubit state can be written as a sum of them, each with its own amplitude. With ideal gates, a Hadamard gate and a CNOT make each one from two starting bits, and the same two gates in the opposite order give those bits back."
+hook: "Two pairs of qubits both give matching answers every time you read them. Are they the same kind of pair?"
 myth:
   claim: "The two bits in a Bell state always have the same outcome in every basis."
-  truth: "Which results agree depends on the Bell state and on the basis. Φ− = (|00⟩ − |11⟩)/√2 always agrees in the Z basis and always disagrees in the X basis."
+  truth: "Take the Bell state called Φ−. Read both qubits as 0 or 1 and they always agree. Send each one through a Hadamard gate first and they always disagree. Which results agree depends on the Bell state and on how you read it."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import BellReader from '../../components/tools/BellReader.astro';
+import Idea from '../../components/stop/Idea.astro';
+import Dice from '../../drawings/bell-states-dice.svg';
+import Groups from '../../drawings/bell-states-groups.svg';
+import Steps from '../../drawings/bell-states-steps.svg';
 import { lab, guess } from '../../lib/sims/bell-states.ts';
 
 <Depth level="kid">
 
-Picture two special dice made together. Each die has two faces, 0 and 1. One die alone gives 0 or 1 with equal chance, but the pair has a pattern. There are four such pairs, called Bell states. Read both dice in the ordinary 0/1 way: in two of the four, the answers always agree, and in the other two they always disagree. So the 0/1 way sorts the four pairs into two groups, and cannot tell the two pairs in one group apart. They differ in how their waves add or cancel, and a second way of reading shows it. A pair that always agrees in the first way can always disagree in the second.
+<Idea title="Two dice with a shared pattern" art={Dice}>
 
-To make the four pairs, start with two definite marks: 00, 01, 10 or 11. First split the first mark into two equal wave parts, one with 0 and one with 1. If the first mark was 1, the part with 1 gets a minus sign. Then flip the second mark, but only in the part where the first is 1. To find out which pair you have, do the same steps backwards: the conditional flip, then the splitting step, which now joins the two parts again. Then read both marks. Each pair gives back the two marks it was made from.
+Picture two special dice made together, each with a 0 side and a 1 side. One die on its own gives 0 or 1 with equal chance. Yet the pair has a pattern. There are four such pairs, called Bell states.
 
-In the lab, q0 is the first qubit and q1 the second. H is the splitting step and CNOT is the conditional flip. Φ+, Φ−, Ψ+ and Ψ− are the names of the four pairs. Z is the 0/1 way of reading, and X is the second way: H on each qubit, then read 0 or 1. The lab calls such a way of reading a [basis](/learn/bases/). A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it. The lab writes states as [kets](/learn/dirac-notation/): |00⟩ means both marks are 0. The numbers of the shared wave are called [amplitudes](/learn/superposition/).
+</Idea>
 
-The dice picture breaks because the pair has one shared wave, not one wave for each die. Reading each die on its own never tells you for sure which of the four pairs you had. The backwards steps do, because the conditional flip acts on both qubits together.
+<Idea title="Read both and see if they match" art={Groups}>
+
+Read both dice the ordinary way, as 0 or 1. In two of the four pairs the answers always agree, and in the other two they always disagree. So this way of reading sorts the four pairs into two groups. It cannot tell apart the two pairs in one group.
+
+</Idea>
+
+<Idea title="A second way of reading tells more">
+
+The two pairs in a group differ in how their waves add or cancel, and a second way of reading shows it. A pair that always agrees the first way can always disagree the second way.
+
+</Idea>
+
+<Idea title="Two steps make a pair" art={Steps}>
+
+Start with two definite marks: 00, 01, 10 or 11. First split the first mark into two equal wave parts, one with 0 and one with 1. If that mark was 1, the part with 1 gets a minus sign. Then flip the second mark, only in the part where the first is 1.
+
+</Idea>
+
+<Idea title="Run the steps backwards to name the pair">
+
+To find out which pair you have, undo the flip first, and then the split, which now joins the two parts again. Read both marks: each pair gives back the two marks it was made from. The two dice share one wave, so reading each one on its own never tells you for sure which of the four you had. The backwards steps do, because the flip acts on both qubits together.
+
+</Idea>
 
 </Depth>
 
@@ -64,7 +92,54 @@ Measuring the qubits one by one cannot replace the CNOT. A result of such a meas
 
 </Depth>
 
-<Lab title="Prepare and decode the Bell basis" intro="Choose the start bits and step through the circuit. Decode the Bell state, or only prepare it and see how often the two outcomes agree in Z or in X." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Tell the four Bell pairs apart" model="Exact simulation" notShown="Other gates than H and CNOT, a CNOT from the bottom wire, and more than four gates."
+  goal={'A friend hands you one of four pairs. Add gates until every result can come from only one of them.'}
+  start={'Press "H on top" and watch the table.'}
+  help={{
+    do: [
+      'Press "H on top", "H below" or "CNOT" to put a gate on the wires, four at most.',
+      'Read the bottom row of the table, "Answer". It names a pair or shows "?".',
+      'Press "Take the last gate off" and try another gate.',
+    ],
+    see: [
+      'Each row of the table is a pair. Each column is a result, top wire first.',
+      'A filled cell is a result that pair can give. Here CNOT flips the bottom qubit when the top one is 1.',
+    ],
+    wrong: 'A "?" in the bottom row: that result does not tell you which pair you had.',
+    learn: 'Which gates let one reading tell the four pairs apart.',
+    signs: [
+      'Φ+, Φ−, Ψ+ and Ψ−, said "phi" and "psi", are the names of the four Bell states.',
+      'H is a [Hadamard gate](/learn/hadamard/), the split. [CNOT](/learn/cnot/) is the flip that depends on the other qubit.',
+      'Your best guess takes each of the four pairs as equally likely.',
+    ],
+    model: 'Ideal gates and readings, worked out exactly.',
+    answer: 'CNOT and then H on top does it: each of the four results then comes from one pair only. Gates on one wire at a time, any at all, leave your best guess at 50%.',
+  }}>
+  <BellReader />
+</Lab>
+
+<Lab title="Make a Bell pair and read it back" model={["Exact simulation", "Sampled from ideal model"]}
+  goal={'Make each of the four pairs, and find out how often its two results agree.'}
+  start={'Make a guess, then press "Next".'}
+  help={{
+    do: [
+      'Press "Next" to run one gate at a time, and read what stands under the circuit.',
+      'Pick another "Bell label (start bits)" and step through again.',
+      'Set "Circuit" to "Prepare only", pick a "Measurement basis" and go to the last step.',
+    ],
+    see: [
+      'q0 and q1 are the two qubits, one line each. The shaded column is the gate you just ran.',
+      '"Run shots" acts as if you measured for 0 or 1 at this step many times.',
+    ],
+    learn: 'How a Bell pair is made, and what its two results do.',
+    signs: [
+      'Φ+, Ψ+, Φ− and Ψ− are the names of the four pairs.',
+      'Z is the ordinary 0 or 1 way of reading. X is the second way: H on each qubit, then read 0 or 1. Such a way of reading is called a [basis](/learn/bases/).',
+      'A [ket](/learn/dirac-notation/) writes a state: |00⟩ means that both marks are 0. The numbers of the shared wave are [amplitudes](/learn/superposition/).',
+      'A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.',
+    ],
+    answer: '"Prepare and decode" gives the start bits back for all four. In Z the two Φ pairs agree and the two Ψ pairs disagree. In X the pairs with a plus in their name agree and those with a minus disagree.',
+  }}>
   <Guess {...guess} />
   <GateLab id="bell-states" lab={lab} />
 </Lab>

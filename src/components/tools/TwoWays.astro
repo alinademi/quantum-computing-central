@@ -61,8 +61,6 @@ const reports = roomReports();
   </div>
 
   <p class="tool-readout" aria-live="polite" data-room={room(reports)}>{describe(phi, 0, 0)}</p>
-  <p class="note">Each shot keeps its own random draw, so moving the slider moves shots from one pile to the other instead of re-rolling them. Arrow lengths are rounded to two decimals.</p>
-  <p class="key">Each way has an amplitude, drawn as an arrow. <span class="k k0">Solid line:</span> the way through 0. <span class="k k1">Dotted line:</span> the way through 1. <span class="k ks">Thick arrow:</span> the two added head to tail. Only the length of the sum matters: its chance is |sum|². Each dot below is one shot, a fresh qubit measured once. <span class="k kd">Dashed line:</span> 100 of {SHOTS} shots. Each way alone, with the other blocked, would give its result 25% of the time, so if chances just added, each pile would sit near this line. That is what happens when something records which way: a full record removes interference; coherent unmarked paths add amplitudes.</p>
 </qce-two-ways>
 
 <script>
@@ -231,8 +229,6 @@ const reports = roomReports();
   figcaption b { color: var(--ink); font-weight: 600 }
   figcaption .doto { color: var(--ink); font-size: 1.125rem }
 
-  .key, .note { max-width: var(--read); font-size: .9375rem; color: var(--ink-2) }
-  .k { color: var(--ink); font-weight: 600 }
   .tool-controls { display: grid; gap: var(--s3); align-items: start }
   .phase { display: grid; gap: var(--s1); min-width: 0 }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2) }

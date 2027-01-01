@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path class="quiet" d="M44 26q9 -18 18 0t18 0t18 0t18 0t18 0"/>
+<path class="copper" d="M56 66q9 -18 18 0t18 0t18 0t18 0t18 0"/>
+<path class="quiet" d="M44 66H56M56 56V76"/>
+<text x="20" y="30">0</text>
+<text x="20" y="70">1</text>
+</svg>

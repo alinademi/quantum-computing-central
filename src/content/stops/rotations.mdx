@@ -1,23 +1,52 @@
 ---
 description: "Choose an axis and angle to turn an ideal qubit, then reverse the rotation to return to the starting state."
-answer: "Rotation gates turn the Bloch vector around X, Y or Z by a chosen angle."
+answer: "Rotation gates turn the arrow of a qubit on the Bloch sphere around the X, Y or Z line, by any angle you choose. They are called RX, RY and RZ."
+hook: "A gate can turn a qubit a little, half way or all the way round. After one full turn, is the qubit exactly back?"
 myth:
-  claim: "An angle of 360 degrees always gives the identity matrix."
-  truth: "For RX, RY and RZ, a full Bloch rotation gives −I on the state vector. This global phase is unobservable when the gate acts unconditionally."
+  claim: "A turn of 360 degrees always leaves a qubit exactly as it was."
+  truth: "The arrow is back where it began, but the numbers behind it each got a minus sign. Turn the whole qubit and nothing can show it. Make the turn happen only when a second qubit says so, and the minus sign can show."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/rotations.ts';
 import BlochGateStudy from '../../components/tools/BlochGateStudy.astro';
+import TurnArms from '../../components/tools/TurnArms.astro';
+import Idea from '../../components/stop/Idea.astro';
+import TurnByAngle from '../../drawings/turn-by-angle.svg';
+import OneTwoTurns from '../../drawings/one-two-turns.svg';
 
 <Depth level="kid">
 
-Imagine an arrow fixed to a ball. You can spin the ball about a left-right line, a front-back line, or a vertical line. Choose how far you turn it. A quarter turn (90°) is different from a half turn (180°). You can also turn backwards by exactly the same amount and put the arrow back where it started.
+<Idea title="Turn the arrow as far as you like" art={TurnByAngle}>
 
-If the arrow starts on the vertical line, spinning around that line does not move it. A quarter turn around either horizontal line does move it. In the lab, Z is the vertical line, X the front-back line and Y the left-right line. RX, RY and RZ are the turns around X, Y and Z: RX(90°) is a quarter turn around X. The picture breaks because an ideal qubit is described by [complex numbers](/learn/complex-numbers/) called [amplitudes](/learn/superposition/); a full turn of the picture returns its arrow but multiplies all amplitudes by −1. For a turn applied to the whole state, that common sign makes no measurement difference. Two full turns restore the amplitudes.
+Push an arrow out from the middle of a ball. You can spin the ball around a line through its middle, as far as you choose: a little, a quarter turn or half a turn. Turn back by exactly the same amount and the arrow is where it began.
 
-The lab writes states as [kets](/learn/dirac-notation/): |0⟩ is 0 and |1⟩ is 1. |+⟩, |+i⟩, |−⟩ and |−i⟩ lie halfway between them, and an ideal measurement of each reads 0 or 1 with equal chance. In the numbers, i is the square root of −1. The lab calls the arrow the Bloch arrow, and the three numbers (x, y, z) that say where it points its Bloch coordinates: the ball is the [Bloch sphere](/learn/bloch/). Each fresh copy that the lab measures is called a [shot](/learn/shots/).
+</Idea>
+
+<Idea title="There are three lines to turn around">
+
+Z is the up and down line, X runs from front to back and Y from left to right. The turns around them are the rotation gates RZ, RX and RY. So RX by 90 degrees is a quarter turn around the front to back line.
+
+</Idea>
+
+<Idea title="Some turns leave the arrow where it is">
+
+Start with the arrow straight up. Spin around the up and down line and it does not move. Give it a quarter turn around either flat line, and it tips over to point sideways.
+
+</Idea>
+
+<Idea title="The tilt decides what you read">
+
+An arrow that points up reads 0 every time. Tip it a quarter turn and you read 0 or 1, half and half. Tip it all the way down and you read 1 every time.
+
+</Idea>
+
+<Idea title="A full turn leaves a minus sign" art={OneTwoTurns}>
+
+There is more to a qubit than its arrow. It is described by [complex numbers](/learn/complex-numbers/) called [amplitudes](/learn/superposition/). One full turn brings the arrow back, but every amplitude comes back with a minus sign. When the whole qubit is turned, no measurement can tell. Two full turns give the first numbers back.
+
+</Idea>
 
 </Depth>
 
@@ -39,11 +68,54 @@ For example $R_Y(\theta)|0\rangle=\cos(\theta/2)|0\rangle+\sin(\theta/2)|1\rangl
 $$
 \mathbf r'=\cos\theta\,\mathbf r+\sin\theta\,(\mathbf n\times\mathbf r)+(1-\cos\theta)\mathbf n(\mathbf n\cdot\mathbf r).
 $$
-In particular, rotating $|0\rangle$ about Y by $\pi/2$ gives the +X arrow, whereas X by $\pi/2$ gives −Y. The lab lets you vary integer-degree angles from −720° to 720°.
+In particular, rotating $|0\rangle$ about Y by $\pi/2$ gives the +X arrow, whereas X by $\pi/2$ gives −Y. The lab "Turn a qubit and turn it back" lets you vary integer-degree angles from −720° to 720°.
 
 </Depth>
 
-<Lab title="Turn a qubit" intro="Select an axis and angle. Compare the state and Bloch coordinates, then undo the turn." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Turn one arrow and watch the exits" model="Ideal probabilities" notShown="Lost particles, uneven splitters, and what turns the arrow in a real device."
+  goal={'A particle takes two paths. Find out what one full turn of its arrow does on one of them.'}
+  start={'Move the "Turn path A" slider.'}
+  help={{
+    do: [
+      'Move "Turn path A" until arrow A is back where it began, and look at the exits.',
+      'Keep going until it has turned twice.',
+      'Tick "Turn path B the same way" and turn again.',
+    ],
+    see: [
+      'A dial shows the particle’s spin arrow on one path, seen from above.',
+      'Where the paths meet again, exit 1 adds the two waves and exit 2 takes one from the other.',
+    ],
+    learn: 'Whether one full turn really brings everything back.',
+    signs: [
+      'A splitter sends the particle along two paths, with an [amplitude](/learn/superposition/) on each. The particle carries a small arrow, its spin.',
+    ],
+    answer: 'After one full turn on path A alone, arrow A looks the same, but every particle leaves by exit 2: that path got a minus sign. Two full turns bring it back. Turn both paths alike and the exits never change.',
+  }}>
+  <TurnArms />
+</Lab>
+
+<Lab title="Turn a qubit and turn it back" model={["Exact simulation", "Sampled from ideal model"]}
+  goal={'Find out where each axis and angle takes the arrow, and turn it back.'}
+  start={'Make a guess, then move "Angle (degrees)".'}
+  help={{
+    do: [
+      'Pick a "Start state" and an "Axis", and move "Angle (degrees)".',
+      'Set "Show state" to "After inverse rotation" to turn back.',
+      'Press "Measure 100 fresh copies of the selected state".',
+    ],
+    see: [
+      'The left ball is the start. The right ball is the state picked in "Show state".',
+      'The two piles of dots count the 0s and the 1s.',
+    ],
+    learn: 'Where a turn of a chosen size takes a qubit.',
+    signs: [
+      '|0⟩ is a [ket](/learn/dirac-notation/): up on the ball, and |1⟩ is down. |+⟩, |+i⟩, |−⟩ and |−i⟩ lie on the equator, and each gives 0 or 1 with equal chance. Here i is the square root of −1.',
+      'RX(90°) means a quarter turn around X.',
+      'The ball is the [Bloch sphere](/learn/bloch/). The three numbers (x, y, z) say where the arrow points. They are its Bloch coordinates.',
+      'An [amplitude](/learn/superposition/) is the number a state has for 0 or for 1. Each fresh copy that is measured is a [shot](/learn/shots/).',
+    ],
+    answer: 'Each angle turns the arrow by that much around the chosen line, and an arrow on that line stays put. The inverse turn brings every start back.',
+  }}>
   <Guess {...guess} />
   <BlochGateStudy />
 </Lab>

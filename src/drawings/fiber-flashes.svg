@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path class="quiet" d="M40 30H120M40 60H120"/>
+<circle class="copper fill" cx="58" cy="45" r="4"/><circle class="copper fill" cx="82" cy="45" r="4"/><circle class="copper fill" cx="106" cy="45" r="4"/>
+<text x="20" y="49">Ann</text><text x="140" y="49">Ben</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<rect class="copper" x="6" y="30" width="38" height="30" rx="5"/>
+<rect x="60" y="22" width="46" height="46" rx="8"/>
+<path class="quiet" d="M46 45H58M53 40L58 45L53 50M108 45H118M113 40L118 45L113 50"/>
+<text x="25" y="49">seed</text><text x="83" y="49">recipe</text>
+<text x="140" y="49">0110</text>
+</svg>

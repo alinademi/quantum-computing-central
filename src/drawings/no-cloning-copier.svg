@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<rect x="8" y="22" width="28" height="36" rx="3"/><text x="22" y="45">page</text>
+<path d="M40 40H54M50 36L54 40L50 44"/>
+<rect class="teal" x="58" y="18" width="44" height="46" rx="6"/><text x="80" y="45">copy</text>
+<path d="M106 40H120M116 36L120 40L116 44"/>
+<rect x="124" y="10" width="28" height="28" rx="3"/><rect x="124" y="46" width="28" height="28" rx="3"/>
+<text x="138" y="29">page</text><text x="138" y="65">page</text>
+</svg>

@@ -1,0 +1,115 @@
+---
+// Turn the ruler under the arrow: the state stays, the pair of axes turns, and the state's two numbers change.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { NAMED, RANGE, TIP, amplitudes, chances, drawn, first, names, num, reports } from '../../lib/learn/bases.ts';
+const id = stableId('tr-', Astro.url.pathname);
+const start = NAMED.zero;
+---
+<qce-turn-ruler class="tool">
+  <div class="cols">
+    <svg viewBox="0 0 320 320" aria-hidden="true">
+      <circle class="ring" cx="160" cy="160" r="108" />
+      {([0, 1] as const).map((i) => { const d = drawn(start, i); return <g class={`side${i}`}>
+        <path class="axis" data-axis={i} d={d.line} />
+        <path class="drop" data-drop={i} d={`M${TIP}L${d.foot}`} />
+        <path class={d.negative ? 'shadow neg' : 'shadow'} data-shadow={i} d={`M160 160L${d.foot}`} />
+        <text data-label={i} x={d.label[0]} y={d.label[1] + 5}>{names(start)[i]}</text>
+      </g>; })}
+      <path class="arrow" d={`M160 160L${TIP}`} />
+      <circle class="tip" cx={TIP[0]} cy={TIP[1]} r="5" />
+      <text class="psi" x={(160 + TIP[0]) / 2 + 12} y={(160 + TIP[1]) / 2 + 16}>ψ</text>
+    </svg>
+    <div class="side">
+      <div class="presets" role="group" aria-label="Turn the ruler to">
+        <button type="button" data-turn={NAMED.zero} aria-pressed="true">0 and 1</button>
+        <button type="button" data-turn={NAMED.plus} aria-pressed="false">+ and −</button>
+      </div>
+      <div class="slider">
+        <div class="row"><label for={`${id}-r`}>Turn the ruler</label><output for={`${id}-r`}>{start}°</output></div>
+        <input id={`${id}-r`} type="range" min={RANGE.min} max={RANGE.max} step={RANGE.step} value={start} aria-valuetext={`${start} degrees`} />
+      </div>
+      <dl>
+        {([0, 1] as const).map((i) => <div class={`side${i}`}>
+          <dt data-name={i}>{names(start)[i]}</dt>
+          <dd><span class="val" data-num={i}>{num(amplitudes(start)[i])}</span><span class="odds" data-odds={i}>chance {chances(start)[i]}</span></dd>
+        </div>)}
+      </dl>
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{first()}</p>
+</qce-turn-ruler>
+
+<script>
+  import { TIP, amplitudes, chances, drawn, names, num, report } from '../../lib/learn/bases.ts';
+  import { quiet } from '../../lib/quiet.ts';
+
+  class TurnRuler extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const slider = $<HTMLInputElement>('input'), words = $('.tool-readout');
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-turn]')];
+      const draw = () => {
+        const r = +slider.value;
+        $('output').textContent = `${r}°`;
+        slider.setAttribute('aria-valuetext', `${r} degrees`);
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.turn! === r)));
+        for (const i of [0, 1] as const) {
+          const d = drawn(r, i), name = names(r)[i];
+          $(`[data-axis="${i}"]`).setAttribute('d', d.line);
+          $(`[data-drop="${i}"]`).setAttribute('d', `M${TIP}L${d.foot}`);
+          $(`[data-shadow="${i}"]`).setAttribute('d', `M160 160L${d.foot}`);
+          $(`[data-shadow="${i}"]`).classList.toggle('neg', d.negative);
+          const label = $(`[data-label="${i}"]`);
+          label.setAttribute('x', String(d.label[0])); label.setAttribute('y', String(d.label[1] + 5));
+          label.textContent = name;
+          $(`[data-name="${i}"]`).textContent = name;
+          $(`[data-num="${i}"]`).textContent = num(amplitudes(r)[i]);
+          $(`[data-odds="${i}"]`).textContent = `chance ${chances(r)[i]}`;
+        }
+        words.textContent = report(r);
+      };
+      buttons.forEach((b) => b.addEventListener('click', () => { slider.value = b.dataset.turn!; draw(); }));
+      quiet(slider, words);
+      slider.addEventListener('input', draw);
+    }
+  }
+  if (!customElements.get('qce-turn-ruler')) customElements.define('qce-turn-ruler', TurnRuler);
+</script>
+
+<style>
+  .cols, .side { display: grid; gap: var(--s4); min-width: 0; align-content: start }
+  svg { width: 100%; max-width: 24rem; height: auto; justify-self: center; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r) }
+  path { fill: none; stroke-linecap: round }
+  .ring { fill: none; stroke: var(--rule); stroke-width: 1 }
+  .axis { stroke-width: 1.5 }
+  .side0 .axis { stroke: var(--signal) }
+  .side1 .axis { stroke: var(--quantum) }
+  .drop { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 2 4 }
+  .shadow { stroke-width: 7; opacity: .75 }
+  .side0 .shadow { stroke: var(--signal) }
+  .side1 .shadow { stroke: var(--quantum) }
+  .shadow.neg { stroke-dasharray: 2 10 }
+  .arrow { stroke: var(--ink); stroke-width: 2.5 }
+  .tip { fill: var(--ink) }
+  text { fill: var(--ink); font: 600 14px var(--mono); text-anchor: middle }
+  .psi { font-size: 18px }
+  .presets { display: flex; flex-wrap: wrap; gap: var(--s2) }
+  .presets button { min-height: 2.75rem; padding: 0 var(--s3); border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 600 1rem var(--mono); cursor: pointer }
+  .presets button:hover { border-color: var(--ink) }
+  .presets button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+  .slider { display: grid; gap: var(--s1); min-width: 0 }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s2) }
+  dl { display: grid; gap: var(--s2); margin: 0 }
+  dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s2); border-left: 4px solid var(--signal); padding-left: var(--s2) }
+  dl > div.side1 { border-left-color: var(--quantum) }
+  dt { font: 600 var(--text-m) var(--mono) }
+  dd { display: contents }
+  .val { font: 600 var(--text-m) var(--mono); min-width: 5ch; text-align: right }
+  .odds { color: var(--ink-2); min-width: 6.5em; text-align: right }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s5) } }
+  @media (forced-colors: active) {
+    .ring, .axis, .drop, .arrow, .side0 .shadow, .side1 .shadow { stroke: CanvasText }
+    .tip { fill: CanvasText }
+  }
+</style>

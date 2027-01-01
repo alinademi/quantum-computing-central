@@ -32,13 +32,11 @@ const first = summary(N0, { qubits: QUBITS, endZero: 45, endOne: 45, allZero: 45
     <canvas aria-hidden="true"></canvas>
     <figcaption>
       <span class="key"><span class="k0">read 0</span><span class="k1">read 1</span></span>
-      <span>Each row is one qubit, started as 0. Time runs left to right, from the start of the turn to its end. Each dot is one check, placed at its time.</span>
     </figcaption>
   </figure>
 
   <p class="tool-readout" aria-live="polite" data-room={room([first])}>Each run sends {QUBITS} fresh qubits through the turn.</p>
   <p class="theory" data-theory>{theory(N0)}</p>
-  <p class="note">A simulation of ideal qubits and ideal checks: instant, perfect measurements in the 0 and 1 basis. Each dot is a Born rule draw on the simulated qubit's state, from your browser's random numbers. Left alone, the drive turns every qubit from 0 to 1 by the end: half a turn (180°) on the Bloch sphere. Freezing is shown for these ideal, evenly spaced checks only; in some other systems, checks can speed change up (anti-Zeno).</p>
 </qce-zeno-freeze>
 
 <script>
@@ -103,7 +101,8 @@ const first = summary(N0, { qubits: QUBITS, endZero: 45, endOne: 45, allZero: 45
       }
 
       const hold = () => keepRoom(readout, summary(n, tally(rows)));
-      const say = () => { const t = summary(n, tally(rows)); if (readout.textContent !== t) readout.textContent = t; };
+      // While a sweep plays its words are not read aloud: only the summary that follows is.
+      const say = () => { const t = summary(n, tally(rows)); if (readout.textContent !== t) tell(readout, t); };
       const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
       /** Jump to the end of the turn: for reduced motion, and when the tool leaves the screen. */
       const finish = () => { stop(); progress = 1; paint(); say(); };
@@ -132,7 +131,7 @@ const first = summary(N0, { qubits: QUBITS, endZero: 45, endOne: 45, allZero: 45
       }
       function run() {
         rows = batch(n, Math.random);
-        if (seen && !reduceMotion()) readout.textContent = running(n);
+        if (seen && !reduceMotion()) tell(readout, running(n), true);
         hold();
         sweep();
       }

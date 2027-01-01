@@ -1,0 +1,98 @@
+---
+// Change AND so you can undo it: the reader keeps input bits until no two arrows meet, then places the arrows for t = 1.
+import { room } from '../../lib/room.ts';
+import { EMPTY, START, input, reports } from '../../lib/learn/toffoli.ts';
+const ROWS = [0, 1, 2, 3, 4, 5, 6, 7];
+---
+<qce-undo-and class="tool">
+  <div class="keeps" role="group" aria-label="Keep in the output">
+    <button type="button" class="btn btn-sm btn-line" data-keep="a" aria-pressed="false">Keep a</button>
+    <button type="button" class="btn btn-sm btn-line" data-keep="b" aria-pressed="false">Keep b</button>
+  </div>
+  <div class="map">
+    <span class="head">in: a b <span data-t-head>t = 0</span></span>
+    <span class="head out-head">out</span>
+    <div class="ins">
+      {ROWS.map((k) => k % 2
+        ? <button type="button" data-in={k} style={`grid-row:${k + 1}`} class="off" aria-label={`Input ${input(k)}. Change where it goes.`}>{input(k)}</button>
+        : <span data-in={k} style={`grid-row:${k + 1}`}>{input(k).slice(0, 2)} <i>{input(k)[2]}</i></span>)}
+    </div>
+    <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+      {ROWS.map((k) => <path data-arrow={k} d="" />)}
+    </svg>
+    <ul class="outs" aria-label="Outputs and the inputs that reach them"></ul>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{START}</p>
+</qce-undo-and>
+
+<script>
+  import { EMPTY, active, full, input, meetings, output, report, slots, type Table } from '../../lib/learn/toffoli.ts';
+
+  class UndoAnd extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const all = <T extends Element>(s: string) => [...this.querySelectorAll<T>(s)];
+      const keeps = all<HTMLButtonElement>('[data-keep]'), ins = all<HTMLElement>('[data-in]'), arrows = all<SVGPathElement>('[data-arrow]');
+      let table: Table = EMPTY, tapped = false;
+      const show = () => {
+        const on = active(table), list = slots(table), meet = meetings(table);
+        // A slot sits at the middle of its share of the eight rows.
+        const place = (out: string) => ((list.indexOf(out) + 0.5) * 8) / list.length;
+        $('[data-t-head]').textContent = full(table) ? 't' : 't = 0';
+        ins.forEach((el) => {
+          const k = +el.dataset.in!, live = on.includes(k);
+          el.classList.toggle('off', !live);
+          if (k % 2) el.setAttribute('aria-label', `Input ${input(k)} goes to ${output(table, k)}. Change where it goes.`);
+        });
+        arrows.forEach((path, k) => {
+          path.setAttribute('d', on.includes(k) ? `M0 ${k + 0.5}C50 ${k + 0.5} 50 ${place(output(table, k))} 100 ${place(output(table, k))}` : '');
+          path.classList.toggle('meet', meet.has(output(table, k)));
+        });
+        $('.outs').replaceChildren(...list.map((out) => {
+          const li = document.createElement('li'), count = meet.get(out)?.length;
+          li.style.top = `${(place(out) * 100) / 8}%`;
+          li.textContent = count ? `${out} ×${count}` : out;
+          li.classList.toggle('meet', !!count);
+          return li;
+        }));
+        $('.tool-readout').textContent = report(table, tapped);
+      };
+      keeps.forEach((b) => b.addEventListener('click', () => {
+        const name = b.dataset.keep as 'a' | 'b';
+        table = { ...table, [name]: !table[name] };
+        b.setAttribute('aria-pressed', String(table[name]));
+        show();
+      }));
+      ins.filter((el) => el.matches('button')).forEach((el) => el.addEventListener('click', () => {
+        const ab = +el.dataset.in! >> 1, ones = [...table.ones] as Table['ones'];
+        ones[ab] = ones[ab] ? 0 : 1;
+        table = { ...table, ones };
+        tapped = true;
+        show();
+      }));
+      show();
+    }
+  }
+  if (!customElements.get('qce-undo-and')) customElements.define('qce-undo-and', UndoAnd);
+</script>
+
+<style>
+  .keeps { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) }
+  .map { display: grid; grid-template-columns: minmax(0, 4.5rem) minmax(0, 1fr) minmax(0, 4rem); column-gap: var(--s2); width: 100%; max-width: 24rem; justify-self: center; font: 500 var(--text-s) var(--mono) }
+  .head { font: 600 var(--text-xs) var(--sans); color: var(--ink-2); text-align: center; align-self: end; margin-bottom: var(--s1) }
+  .out-head { grid-column: 3 }
+  .ins { grid-column: 1; display: grid; grid-template-rows: repeat(8, 2.75rem) }
+  .ins span, .ins button { display: grid; place-items: center; min-width: 0; white-space: nowrap }
+  .ins span { grid-auto-flow: column; justify-content: center; gap: .6ch }
+  .ins i { font-style: normal; color: var(--ink-2) }
+  .ins button { margin-block: 2px; border: 1.5px dashed var(--signal); border-radius: var(--r); background: var(--paper); color: var(--ink); font: inherit; cursor: pointer }
+  .ins button:hover { border-style: solid }
+  .ins .off { visibility: hidden }
+  svg { grid-column: 2; width: 100%; height: 100% }
+  path { fill: none; stroke: var(--quantum); stroke-width: 1.5; vector-effect: non-scaling-stroke }
+  path.meet { stroke: var(--hot); stroke-width: 3.5 }
+  .outs { grid-column: 3; position: relative; list-style: none; margin: 0; padding: 0 }
+  .outs :global(li) { position: absolute; left: 0; right: 0; transform: translateY(-50%); margin: 0; padding: 2px 0; text-align: center; white-space: nowrap; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper) }
+  .outs :global(li.meet) { border: 2.5px solid var(--hot); font-weight: 700 }
+  @media (forced-colors: active) { path { stroke: CanvasText } }
+</style>

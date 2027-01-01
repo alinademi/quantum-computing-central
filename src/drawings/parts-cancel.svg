@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path class="quiet" d="M22 45H100"/>
+<rect class="copper fill" x="34" y="15" width="22" height="30" rx="2"/>
+<rect class="teal fill" x="68" y="45" width="22" height="30" rx="2"/>
+<text x="45" y="61">+½</text><text x="79" y="37">−½</text>
+<text x="116" y="49">=</text><text x="136" y="49">0</text>
+</svg>

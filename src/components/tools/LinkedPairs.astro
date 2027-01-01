@@ -16,7 +16,7 @@ const presets = [[0, 'Quantum pair |00⟩, or a coin that always picks |00⟩'],
 <qce-linked-pairs class="tool" data-cnot={cnot}>
   <fieldset class="source">
     <legend>Make each pair as</legend>
-    <label><input type="radio" name={`${uid}-src`} value="quantum" checked /> <span>A quantum pair: <code>√(1−p)|00⟩ + √p|11⟩</code></span></label>
+    <label><input type="radio" name={`${uid}-src`} value="quantum" checked /> <span>A quantum pair<span class="from-core">: <code>√(1−p)|00⟩ + √p|11⟩</code></span></span></label>
     <label><input type="radio" name={`${uid}-src`} value="coin" /> <span>A coin pair: a coin picks <code>|00⟩</code> or <code>|11⟩</code></span></label>
   </fieldset>
 
@@ -33,7 +33,7 @@ const presets = [[0, 'Quantum pair |00⟩, or a coin that always picks |00⟩'],
     </div>
   </div>
 
-  <div class="state">
+  <div class="state from-core">
     <p><code data-ket>{ketLine('quantum', p)}</code></p>
     <ScrollTable><table data-amps>
       <caption>Amplitudes: A's bit by row, B's bit by column</caption>
@@ -52,7 +52,6 @@ const presets = [[0, 'Quantum pair |00⟩, or a coin that always picks |00⟩'],
     <button type="button" class="btn btn-sm" data-make="100">Make 100 pairs</button>
     <button type="button" class="btn btn-sm btn-line" data-clear>Clear</button>
   </div>
-  <p class="hint">Each new pair goes to one test, taking turns. The 0/1 test measures both qubits. The +/− test puts a Hadamard gate on each qubit first, which turns |+⟩ into |0⟩ and |−⟩ into |1⟩, so it asks each qubit "+ or −?"</p>
 
   <div class="tests">
     <figure>
@@ -76,7 +75,6 @@ const presets = [[0, 'Quantum pair |00⟩, or a coin that always picks |00⟩'],
   </dl>
 
   <p class="tool-readout" aria-live="polite">{readout('quantum', p, none, none)}</p>
-  <p class="note">A simulation of ideal, noise-free qubits. Each result is a Born rule draw from your browser's random numbers. A coin pair first flips a coin to pick |00⟩ or |11⟩, then measures the state it picked. The tool makes only these pairs: quantum pairs √(1−p)|00⟩ + √p|11⟩ with real, non-negative amplitudes, and coin pairs over |00⟩ and |11⟩. Other entangled pairs, like (|01⟩ + |10⟩)/√2, can score 150% or less, so a Born rule score over 150% proves entanglement but a lower one proves nothing. The score also trusts that both tests measure the qubits as described; a Bell test needs no trusted qubit axes, but assumes that no signal can pass between the two sides, that the questions are picked independently of the plan, and that every round is counted. Changing the pair clears both panels.</p>
 </qce-linked-pairs>
 
 <script>
@@ -279,7 +277,6 @@ const presets = [[0, 'Quantum pair |00⟩, or a coin that always picks |00⟩'],
   .state th { font-weight: 500; color: var(--ink-2) }
   .state thead td { border: 0 }
 
-  .hint, .note { max-width: var(--read); font-size: .9375rem; color: var(--ink-2) }
   [aria-disabled="true"] { opacity: .45; cursor: not-allowed }
 
   .tests { display: grid; gap: var(--s4) }

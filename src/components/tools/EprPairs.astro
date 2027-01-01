@@ -3,7 +3,7 @@ import { stableId } from '../../lib/uid.ts';
 // Pairs of spin one-half particles in Bohm's version of EPR. Each dot is one pair, and each result is a Born rule draw
 // from the singlet state in epr.ts (or a card from the hidden-answer model), so the counts are real shot noise.
 import { room } from '../../lib/room.ts';
-import { settingWords, intro, roomReports } from '../../lib/sims/epr.ts';
+import { settingWords, report, roomReports } from '../../lib/sims/epr.ts';
 const uid = stableId('epr-', Astro.url.pathname);
 const sides = [['alice', 'Alice measures'], ['bob', 'Bob measures']] as const;
 // Bob starts on X: the lesson's guess asks what happens when both measure Z.
@@ -41,8 +41,7 @@ const reports = roomReports();
     </fieldset>
   </div>
 
-  <p class="tool-readout" aria-live="polite" data-room={room(reports)}>{intro('quantum', first.alice, first.bob)}</p>
-  <p class="note">Bohm's spin version of EPR. A picture, not to scale. Quantum theory: each pair starts in the singlet state, and each result is drawn at random with the Born rule. Hidden answers: each pair starts with a random card of set answers, Bob's the opposite of Alice's; a model for comparison. Up means along the detector's arrow. The tool offers only two axes, Z and X, at right angles in one plane. With only these two axes, the cards give the same chances as quantum theory. With more axes, no such cards can match quantum theory at every angle, if no signal can pass between the two sides and the axes are picked independently of the cards: see the <a href="/learn/bell-test/">Bell test</a>.</p>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports)}>{report('quantum', first.alice, first.bob, [0, 0, 0, 0])}</p>
 </qce-epr-pairs>
 
 <script>

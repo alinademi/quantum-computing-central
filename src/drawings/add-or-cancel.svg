@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path class="quiet" d="M12 18q8 -9 16 0t16 0t16 0"/>
+<path class="quiet" d="M12 34q8 -9 16 0t16 0t16 0"/>
+<path class="teal" d="M12 55q8 -20 16 0t16 0t16 0"/>
+<path class="quiet" d="M100 18q8 -9 16 0t16 0t16 0"/>
+<path class="quiet" d="M100 34q8 9 16 0t16 0t16 0"/>
+<path class="copper" d="M100 55H148"/>
+<text x="36" y="83">add up</text>
+<text x="124" y="83">cancel</text>
+</svg>

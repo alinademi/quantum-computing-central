@@ -1,36 +1,52 @@
 ---
 description: "Build controlled Y, Z and phase gates from CNOT and single-qubit gates, including controls on zero."
-answer: "A controlled-U gate applies U to its target in a chosen control branch and leaves the other branch unchanged. Control and target are distinct wires; a common phase of U, invisible on one qubit alone, becomes a relative phase between the branches."
+answer: "A controlled gate runs a one-qubit gate on the target only in the part of the state where the control is 1. It can be built from CNOT and one-qubit gates. A phase on the whole rule, unseen on one qubit, does change what the controlled gate does."
+hook: "A machine runs only when a switch is on. What happens when the switch is a qubit that could be on or off?"
 myth:
-  claim: "Replacing U by a globally phase-shifted U never affects a controlled gate."
-  truth: "The phase lands only on the branch where U acts, so it becomes a relative phase and can change later results. X and −X do the same to a lone qubit, but controlled X and controlled −X can give opposite results."
+  claim: "A minus sign on a whole rule never matters, not even when the rule is controlled."
+  truth: "X and −X do the same to a lone qubit. Controlled by a second qubit they differ: the minus sign reaches only the part where the control is 1. So controlled X and controlled −X can give opposite results."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import OneBoxPhase from '../../components/tools/OneBoxPhase.astro';
+import Idea from '../../components/stop/Idea.astro';
+import SwitchRuns from '../../drawings/switch-runs.svg';
+import OnePartLate from '../../drawings/one-part-late.svg';
 import { lab, guess } from '../../lib/sims/controlled-gates.ts';
 
 <Depth level="kid">
 
-Imagine a switch that decides whether a machine changes a second object. You can arrange it so the machine runs when the switch is on, or when it is off. The machine might flip a token, or shift the timing of a wave. It follows the switch, but it never reads it aloud.
+<Idea title="A switch decides if a rule runs" art={SwitchRuns}>
 
-In the quantum version the switch and the object are two qubits, the control and the target, and one shared wave describes both. The rule changes only the part of the wave where the control is 1. Nobody reads the control, but the two qubits can become linked. A shift in timing that you could never notice on the target alone can matter here. Only one part of the wave gets it, so it can change how the parts add up later, even for the control.
+A switch decides whether a machine changes a second thing. The machine might flip a token or delay a wave. It can run when the switch is on, or when it is off. The machine follows the switch and never says out loud how it stands.
 
-The lab has six rules:
+</Idea>
 
-- CX flips the target. This is the CNOT gate.
-- CY flips the target and shifts the wave timing by a quarter turn, in opposite directions for the two marks.
-- CZ flips nothing. It reverses the sign of the wave part for 11.
-- CP flips nothing. It shifts the timing of the part for 11 by an angle you choose.
-- C(−X) flips the target and reverses the sign of the whole part where the control is 1.
-- C(U) uses any rule for one qubit, set by three angles.
+<Idea title="The control and target share one wave">
 
-All of them can be built, or decomposed, from CNOT and gates on one qubit. For CZ, mix the two wave parts of the target with H, the [Hadamard gate](/learn/hadamard/), do the CNOT, and mix again. For CY, turn the target’s 1 part back by a quarter turn, do the CNOT, then turn it forward by a quarter turn. For CP, turn the 1 part of each qubit by half the angle, do the CNOT, turn the target’s 1 part back by half the angle, and do the CNOT again. To run a rule when the control is 0, flip the control, do the usual rule, then flip the control back.
+In the quantum version the switch is a qubit called the control, and the thing it changes is a qubit called the target. One shared wave describes both. The rule changes only the part of the wave where the control is 1. Nobody reads the control, yet the two qubits can end up linked. A light switch is on or off, and the control can be in a wave of both.
 
-In the lab, q0 is the control and q1 is the target. The starts + and − have two equal wave parts, with the same sign or with opposite signs. They are written |+⟩ and |−⟩. Such marks are [kets](/learn/dirac-notation/): |10⟩ means control 1 and target 0. The numbers of the wave are called [amplitudes](/learn/superposition/). The gates S, P and RZ shift timing, RY changes how the target’s wave is shared between 0 and 1, and a small † marks the reverse of a gate. A matrix is the table of numbers that describes a gate, and a matrix row is one row of it. The direct matrix is written down from the rule, and the built matrix comes from the steps. The lab checks that the two agree.
+</Idea>
 
-The picture breaks because the rule acts on a shared wave, not on a known switch value.
+<Idea title="A delay that a control can reveal" art={OnePartLate}>
+
+Some rules only delay a wave. A delay of the whole wave cannot be noticed on a lone qubit. With a control, only one part of the shared wave gets the delay. That can change how the parts add up later, even for the control.
+
+</Idea>
+
+<Idea title="CNOT can build the others">
+
+[CNOT](/learn/cnot/) is the rule that flips the target when the control is 1. With gates on single qubits before and after CNOTs, you can build the other controlled gates. For a controlled Z you need one CNOT, with a [Hadamard gate](/learn/hadamard/) on the target before it and another one after it. Core has more of these recipes.
+
+</Idea>
+
+<Idea title="A rule can also wait for off">
+
+Say the rule has to run when the control is 0. Flip the control, run the rule, and flip the control back.
+
+</Idea>
 
 </Depth>
 
@@ -48,7 +64,7 @@ Check CP for φ = 90°. The state 11 gets 45° from each of the first two gates.
 
 A common phase of U matters here. X and −X do the same to a lone qubit. In C(−X) the minus sign goes only to the part where the control is 1, so C(−X) is CNOT and then Z on the control. Start both qubits in |+⟩ = (|0⟩ + |1⟩)/√2. X leaves the target |+⟩ alone, so CX changes nothing, and H then turns the control into 0. C(−X) turns the control into (|0⟩ − |1⟩)/√2, and H turns that into 1.
 
-In the lab, U first turns the target by λ about Z, then by θ about Y, then by φ about Z, and it has the common phase (φ + λ)/2. The last gate of the construction, P on the control, puts that phase in.
+In the lab "Build a controlled gate from CNOT", U first turns the target by λ about Z, then by θ about Y, then by φ about Z, and it has the common phase (φ + λ)/2. The last gate of the construction, P on the control, puts that phase in.
 
 </Depth>
 
@@ -76,11 +92,58 @@ $$
 
 Apply C, CNOT, B, CNOT, A to the target, and $P(\gamma)$ to the control. With control 0 the target gets $ABC=I$; with control 1 it gets $e^{i\gamma}AXBXC=U$. So two CNOTs are enough for every one-qubit $U$. This is the construction of [Barenco et al. (1995)](https://arxiv.org/pdf/quant-ph/9503016v1#page=9), Lemmas 4.3, 5.1 and 5.2 and Corollary 5.3, pp. 9 to 11, who write the angles of $R_Y$ and $R_Z$ with the opposite sign.
 
-Angles in the formulas are in radians, in the lab in degrees. The lab uses $\gamma=(\phi+\lambda)/2$, so its U has rows $(\cos\tfrac\theta2,\,-e^{i\lambda}\sin\tfrac\theta2)$ and $(e^{i\phi}\sin\tfrac\theta2,\,e^{i(\phi+\lambda)}\cos\tfrac\theta2)$.
+Angles in the formulas are in radians, in the labs in degrees. The lab "Build a controlled gate from CNOT" uses $\gamma=(\phi+\lambda)/2$, so its U has rows $(\cos\tfrac\theta2,\,-e^{i\lambda}\sin\tfrac\theta2)$ and $(e^{i\phi}\sin\tfrac\theta2,\,e^{i(\phi+\lambda)}\cos\tfrac\theta2)$.
 
 </Depth>
 
-<Lab title="Decompose controlled gates" intro="Choose the start states, a gate and the control value that activates it. Step through the construction from CNOT and one-qubit gates, then compare its matrix with the one from the definition." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Put the phase on one box" model="Math calculation"
+  goal={'Move the three sliders until only the hand of box 11 is turned.'}
+  start={'Move the "α, on the control" slider.'}
+  help={{
+    do: [
+      'Move "α, on the control", "β, on the target" and "γ, between the CNOTs" one at a time.',
+      'Watch which hands turn, and bring each one to its ring.',
+      'Then pick another angle under "Turn box 11 by".',
+    ],
+    see: [
+      'A box is one state of the pair, control first. Its hand shows how far its phase is turned.',
+      '0° points right and a plus angle turns up. The ring is where the hand should end.',
+      'A thick frame marks the boxes of the slider you use.',
+    ],
+    learn: 'How CNOT and three turns can act on just one state.',
+    signs: [
+      '00, 01, 10 and 11 are the states of two qubits, control first. α, β and γ are angles by which a [phase](/learn/phase/) is turned.',
+    ],
+    model: 'No chance changes: a measurement right after the circuit would look as if it were not there.',
+    answer: 'Give α and β half of the angle each, and γ minus half. γ takes back what α or β put on 01 and 10, and box 11 keeps both halves.',
+  }}>
+  <OneBoxPhase />
+</Lab>
+
+<Lab title="Build a controlled gate from CNOT" model={["Exact simulation", "Sampled from ideal model"]}
+  goal={'Find out how each gate is built from CNOT and gates on one qubit.'}
+  start={'Make a guess, then press "Next".'}
+  help={{
+    do: [
+      'Pick a "Controlled gate" and press "Next" through its steps.',
+      'At the last step, compare the direct and built matrix rows.',
+      'Set "Activate on" to 0 and go through the steps again.',
+    ],
+    see: [
+      'q0 is the control and q1 the target. The shaded column is the gate you just ran.',
+      'Direct rows come from the definition, Built rows from the steps.',
+      'The last row adds one more H on the control, then reads it.',
+    ],
+    learn: 'How a controlled gate is made, and when it changes the control.',
+    signs: [
+      '|10⟩ is a [ket](/learn/dirac-notation/): control 1 and target 0. |+⟩ and |−⟩ have two equal wave parts, with the same sign or opposite signs. The numbers of the wave are [amplitudes](/learn/superposition/).',
+      'CX flips the target: it is CNOT. CY flips the target and shifts the wave timing by a quarter turn, in opposite directions for the two marks. CZ flips nothing and reverses the sign of the part for 11.',
+      'CP shifts the timing of the part for 11 by an angle you pick. C(−X) flips the target and reverses the sign of the whole part where the control is 1. C(U) uses any rule for one qubit, set by three angles.',
+      'S, P and RZ shift timing. RY changes how the target’s wave is shared between 0 and 1. The sign † marks the reverse of a gate. A matrix is the table of numbers of a gate, and a matrix row is one row of it.',
+    ],
+    model: 'The direct matrix is written down from the rule and the built matrix from the steps. The lab checks that the two agree.',
+    answer: 'Every gate in the menu is built from CNOT and gates on one qubit, and the two matrices agree. The control can change: with CZ and a target of 1, a control that starts with two equal parts of the same sign ends with opposite signs.',
+  }}>
   <Guess {...guess} />
   <GateLab id="controlled-gates" lab={lab} />
 </Lab>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path class="copper" d="M44 14V54M24 34H64"/>
+<path class="teal" d="M102 20L130 48M130 20L102 48"/>
+<text x="44" y="77">straight</text><text x="116" y="77">slanted</text>
+</svg>

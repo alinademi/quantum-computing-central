@@ -1,0 +1,85 @@
+---
+// 16 kept BB84 signals. The reader is the spy and picks a basis for each, blind; then the card shows what happened.
+import { room } from '../../lib/room.ts';
+import { rng } from '../../lib/quantum.ts';
+import { BASIS, MANY, report, reports, signals } from '../../lib/learn/intercept-resend.ts';
+const alice = signals(rng(1));
+---
+<qce-be-the-spy class="tool" data-alice={alice.join('')}>
+  <ol class="signals">
+    {alice.map((_, i) => (
+      <li data-next={i ? undefined : 'true'}>
+        <span class="visually-hidden">Signal {i + 1}<span data-said>: not read</span></span>
+        <span class="num" aria-hidden="true">{i + 1}</span>
+        <span class="row" aria-hidden="true">A <b data-a>?</b></span>
+        <span class="row" aria-hidden="true">S <b data-s>?</b></span>
+        <span class="row" aria-hidden="true">B <b data-b>?</b></span>
+        <span class="mark" aria-hidden="true">other<br />basis</span>
+        <span class="bad" aria-hidden="true">error</span>
+      </li>
+    ))}
+  </ol>
+  <div class="controls">
+    {BASIS.map((b, i) => <button type="button" class="btn btn-sm" data-basis={i}>Read in {b}</button>)}
+    <button type="button" class="btn btn-sm btn-line" data-rest>Rest at random</button>
+    <button type="button" class="btn btn-sm btn-line" data-new>New signals</button>
+    <button type="button" class="btn btn-sm btn-line" data-many>Read {MANY.toLocaleString('en-US')}</button>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report([])}</p>
+</qce-be-the-spy>
+
+<script>
+  import { rng } from '../../lib/quantum.ts';
+  import { BASIS, KET, SIZE, many, manyReport, read, report, signals, type Read } from '../../lib/learn/intercept-resend.ts';
+
+  class BeTheSpy extends HTMLElement {
+    connectedCallback() {
+      const cards = [...this.querySelectorAll<HTMLElement>('li')], words = this.querySelector('.tool-readout')!;
+      const readers = [...this.querySelectorAll<HTMLButtonElement>('[data-basis], [data-rest]')];
+      const rand = rng(Math.floor(Math.random() * 2 ** 32));
+      let alice = [...this.dataset.alice!].map(Number), reads: Read[] = [];
+      const show = () => {
+        cards.forEach((card, i) => {
+          const r = reads[i];
+          card.querySelector('[data-a]')!.textContent = r ? KET[r.alice] : '?';
+          card.querySelector('[data-s]')!.textContent = r ? KET[r.sent] : '?';
+          card.querySelector('[data-b]')!.textContent = r ? KET[r.bob] : '?';
+          card.querySelector('[data-said]')!.textContent = r
+            ? `: Alice sent ${KET[r.alice]}, you read in ${BASIS[r.basis]} and sent ${KET[r.sent]}, Bob read ${KET[r.bob]}${r.other ? ', other basis' : ''}${r.wrong ? ', error' : ''}`
+            : ': not read';
+          card.toggleAttribute('data-other', !!r?.other);
+          card.toggleAttribute('data-wrong', !!r?.wrong);
+          card.toggleAttribute('data-next', i === reads.length);
+        });
+        for (const b of readers) b.setAttribute('aria-disabled', String(reads.length === SIZE));
+        words.textContent = report(reads);
+      };
+      const take = (basis: number) => { if (reads.length < SIZE) reads.push(read(alice[reads.length], basis, rand)); };
+      this.querySelectorAll<HTMLButtonElement>('[data-basis]').forEach((b) => b.addEventListener('click', () => { if (reads.length === SIZE) return; take(+b.dataset.basis!); show(); }));
+      this.querySelector('[data-rest]')!.addEventListener('click', () => { if (reads.length === SIZE) return; while (reads.length < SIZE) take(rand() < 0.5 ? 0 : 1); show(); });
+      this.querySelector('[data-new]')!.addEventListener('click', () => { alice = signals(rand); reads = []; show(); });
+      this.querySelector('[data-many]')!.addEventListener('click', () => { words.textContent = manyReport(many(rand)); });
+      show();
+    }
+  }
+  if (!customElements.get('qce-be-the-spy')) customElements.define('qce-be-the-spy', BeTheSpy);
+</script>
+
+<style>
+  .signals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s1); margin: 0; padding: 0; list-style: none }
+  li { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; min-width: 0; margin: 0; padding: var(--s1) 0 var(--s2); border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); font-size: var(--text-xs); line-height: 1.35; color: var(--ink-2) }
+  li[data-next] { outline: 2px solid var(--ink); outline-offset: -4px }
+  li[data-other] { border-style: dashed; border-color: var(--ink) }
+  .num { font-family: var(--mono) }
+  .row { white-space: nowrap }
+  .row b { font: 500 var(--text-s) var(--mono); color: var(--ink) }
+  .mark, .bad { visibility: hidden; text-align: center }
+  .mark { line-height: 1.2 }
+  .bad { margin-top: var(--s1); padding: 0 .3em; border-radius: var(--r); background: var(--hot); color: var(--paper); font-weight: 600 }
+  [data-other] .mark, [data-wrong] .bad { visibility: visible }
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: var(--s2) }
+  .controls .btn { justify-content: center; min-height: 2.75rem }
+  @container (max-width: 15rem) { .signals { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+  @container (min-width: 34rem) { .signals { grid-template-columns: repeat(8, minmax(0, 1fr)) } }
+  @media (forced-colors: active) { .bad { border: 1px solid CanvasText } li[data-next] { outline-color: Highlight } }
+</style>

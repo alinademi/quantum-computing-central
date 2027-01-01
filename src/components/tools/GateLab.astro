@@ -1,7 +1,7 @@
 ---
 // An accessible step-by-step lab shared by circuit stops: each stop supplies its own math and controls.
 import { defaults, complex, stepDistribution, alternateReadout, stepAmplitude, type Lab } from '../../lib/sims/gate-lab.ts';
-import { shown, shownRow, rowLabel, noteText, readoutText, chanceText, modelNote } from '../../lib/sims/gate-lab-text.ts';
+import { shown, shownRow, rowLabel, noteText, readoutText, chanceText, modelNote, signs } from '../../lib/sims/gate-lab-text.ts';
 interface Props { id: string; lab: Lab }
 const { id, lab } = Astro.props;
 const initialValues = defaults(lab);
@@ -34,7 +34,7 @@ const d = stepDistribution(first);
   <div class="panel">
     <h3 data-title>{shown(first.title)}</h3>
     <p data-note>{noteText(first)}</p>
-    <dl data-details>{first.rows?.map(r => <div><dt>{rowLabel(first, r)}</dt><dd>{shownRow(r.value)}</dd></div>)}</dl>
+    <dl data-details>{first.rows?.map(r => <div class={signs(r.label) ? 'sign-row' : undefined}><dt>{rowLabel(first, r)}</dt><dd>{shownRow(r.value)}</dd></div>)}</dl>
     <div data-distribution hidden={!d}>
       <label data-readout-mode hidden={!alternateReadout(first)}>Readout <select data-readout><option value="measured">Circuit measurement wires</option><option value="all">Hypothetical all-wire readout</option></select></label>
       <div class="run">
@@ -63,7 +63,7 @@ const d = stepDistribution(first);
 
 <script>
   import { complex, stepDistribution, alternateReadout, stepAmplitude, stepEstimate, describeState, estimateShots, num, displayProbability, type Lab, type Values, type Step, type Diagram } from '../../lib/sims/gate-lab.ts';
-  import { shown, shownRow, rowLabel, approx, noteText, readoutText, chanceText, shotText, statusText, modelNote } from '../../lib/sims/gate-lab-text.ts';
+  import { shown, shownRow, rowLabel, approx, noteText, readoutText, chanceText, shotText, statusText, modelNote, signs } from '../../lib/sims/gate-lab-text.ts';
   import { sample } from '../../lib/quantum.ts';
   import { quiet } from '../../lib/quiet.ts';
   import { fit, palette, dot, onResize, onTheme, onSeen } from '../../lib/draw.ts';
@@ -280,7 +280,7 @@ const d = stepDistribution(first);
         if (jumpFocus) stepList.querySelector<HTMLButtonElement>('[aria-current=step]')?.focus();
         drawCircuit(s.diagram);
         $('[data-title]').textContent = shown('Step '+(index+1)+': '+s.title); $('[data-note]').textContent = (s.note.startsWith('Started as ')?'':'Start or preparation: '+shown(startLabel())+'. ')+noteText(s);
-        details.replaceChildren(...(s.rows ?? []).map(r => { const d = el('div'); d.append(el('dt', rowLabel(s, r)), el('dd', shownRow(r.value))); return d; }));
+        details.replaceChildren(...(s.rows ?? []).map(r => { const d = el('div'); if (signs(r.label)) d.className = 'sign-row'; d.append(el('dt', rowLabel(s, r)), el('dd', shownRow(r.value))); return d; }));
         $<HTMLElement>('[data-readout-mode]').hidden=!alternateReadout(s);
         if (!alternateReadout(s)) readout.value='measured';
         const d = stepDistribution(s,allWires());

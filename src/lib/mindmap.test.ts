@@ -66,12 +66,22 @@ test('a planned stop is a disabled link with its name escaped', () => {
   }
 });
 
-// Then every region and its stops carry the region's colour, a CSS variable that tokens.css defines for light and dark.
-test('every node below the root carries its region colour', () => {
+// Then each line says whether there is a lesson to open: teal, or dim for a name that is not out. Both are CSS variables that tokens.css defines.
+test('every node carries the colour of its line', () => {
   const tokens = readFileSync('src/styles/tokens.css', 'utf8');
-  regions.forEach((r, i) => {
-    assert(tokens.includes(`--r-${r.id}:`), `tokens.css defines the colour of ${r.id}`);
-    const walk = (n: IPureNode) => { assert.equal(n.payload?.color, `var(--r-${r.id})`); n.children.forEach(walk); };
-    walk(tree.children[i]);
-  });
+  const colors = () => { const t = mindmapTree(); return [t, ...t.children.flatMap((r) => [r, ...r.children])].map((n) => String(n.payload?.color)); };
+  for (const color of new Set(colors())) assert(tokens.includes(`${color.slice(4, -1)}:`), `tokens.css defines ${color}`);
+  assert.equal(tree.payload?.color, 'var(--trail)');
+  // One topic with no lesson out: its name and its lines are dim, and the other topics stay as they are.
+  const region = regions[1], own = all.filter((s) => s.region === region.id), ids = own.map((s) => s.id);
+  own.forEach((s, i) => { s.id = `not-out-yet-${i}`; });
+  try {
+    const [gone, other] = [mindmapTree().children[1], mindmapTree().children[0]];
+    assert.equal(gone.content, `<span class="soon">${region.name}</span>`);
+    assert.deepEqual([...new Set([gone, ...gone.children].map((n) => n.payload?.color))], ['var(--off)']);
+    assert.deepEqual([other.content, other.payload?.color], [regions[0].name, 'var(--quantum)']);
+    own[0].id = ids[0];
+    const some = mindmapTree().children[1];
+    assert.deepEqual([some.content, some.payload?.color, some.children[0].payload?.color, some.children[1].payload?.color], [region.name, 'var(--quantum)', 'var(--quantum)', 'var(--off)']);
+  } finally { own.forEach((s, i) => { s.id = ids[i]; }); }
 });

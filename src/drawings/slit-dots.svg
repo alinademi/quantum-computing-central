@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle class="copper fill" cx="14" cy="45" r="4"/>
+<path d="M21 42L40 36M21 48L40 54"/>
+<path d="M46 8V30M46 42V48M46 60V82"/>
+<rect x="74" y="10" width="78" height="70" rx="6"/>
+<g class="teal fill"><circle cx="86" cy="20" r="2"/><circle cx="89" cy="28" r="2"/><circle cx="90" cy="36" r="2"/><circle cx="87" cy="44" r="2"/><circle cx="89" cy="52" r="2"/><circle cx="86" cy="60" r="2"/><circle cx="88" cy="69" r="2"/><circle cx="111" cy="20" r="2"/><circle cx="114" cy="28" r="2"/><circle cx="115" cy="36" r="2"/><circle cx="112" cy="44" r="2"/><circle cx="114" cy="52" r="2"/><circle cx="111" cy="60" r="2"/><circle cx="113" cy="69" r="2"/><circle cx="136" cy="20" r="2"/><circle cx="139" cy="28" r="2"/><circle cx="140" cy="36" r="2"/><circle cx="137" cy="44" r="2"/><circle cx="139" cy="52" r="2"/><circle cx="136" cy="60" r="2"/><circle cx="138" cy="69" r="2"/></g>
+</svg>

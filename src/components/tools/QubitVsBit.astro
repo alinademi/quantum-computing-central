@@ -33,12 +33,11 @@ const amps = runs(8).map((s) => ampsText(qubitState(s)));
       <figcaption><b>Qubit</b> <span>Half flip here: a quantum step (a square root of NOT).</span></figcaption>
       <canvas aria-hidden="true"></canvas>
       <p class="bins"><span>read 0: <b data-n>0</b></span><span>read 1: <b data-n>0</b></span></p>
-      <p class="state">Amplitudes: <span data-amps data-room={room(amps)}></span></p>
+      <p class="state from-core">Amplitudes: <span data-amps data-room={room(amps)}></span></p>
       <p class="state">Odds: <span data-odds></span></p>
     </figure>
   </div>
 
-  <p class="legend">Each dot is one fresh copy: it starts at 0, takes the steps, then is read once. The dashed line marks the count the odds predict.</p>
   <p class="tool-readout" aria-live="polite" data-room={room([report([], 100, 100, 100, 8)])}>{describe([], 0, 0, 100)}</p>
 </qce-qubit-vs-bit>
 
@@ -177,7 +176,7 @@ const amps = runs(8).map((s) => ampsText(qubitState(s)));
   figure { display: grid; gap: var(--s2); align-content: start; margin: 0; min-width: 0 }
   figcaption { display: grid; gap: var(--s1) }
   figcaption b { font-size: 1.25rem }
-  figcaption span, .legend { color: var(--ink-2); font-size: .9375rem }
+  figcaption span { color: var(--ink-2); font-size: .9375rem }
   canvas { display: block; width: 100%; aspect-ratio: 2 / 1 }
   .bins { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8%; text-align: center; font-family: var(--mono); font-size: .875rem; color: var(--ink-2) }
   .bins b { color: var(--ink); font-size: 1.125rem }

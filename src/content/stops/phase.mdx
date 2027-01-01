@@ -1,32 +1,52 @@
 ---
 description: "Phase is the angle of an amplitude. Turn all amplitudes together and nothing you can measure changes. Turn one against another and results can change."
-answer: "Phase is the angle of a nonzero amplitude. Relative phase is undefined if either amplitude is zero. Turning every amplitude by the same angle (a global phase) changes nothing you can ever measure, but turning one against another (a relative phase) can change the results after a gate such as Hadamard."
+answer: "Phase is the angle of an amplitude that is not zero. Turn every amplitude by the same angle, called a global phase, and nothing you can ever measure changes. Turn one against another, called a relative phase, and the results after a gate such as a Hadamard can change. If one of the two amplitudes is zero, there is no relative phase."
+hook: "Measure two qubits many times and both give 0 half of the time. Does that mean they are in the same state?"
 myth:
   claim: "Phase never matters, because only the size of an amplitude sets the odds."
-  truth: "That holds only for a global phase. |+⟩ and |−⟩ differ by a relative phase and both give 50/50, yet after a Hadamard gate |+⟩ always gives 0 and |−⟩ always gives 1."
+  truth: "That holds only for a global phase. Two states that differ by a relative phase can both give 0 half of the time. Yet after a Hadamard gate, one of them always gives 0 and the other always gives 1."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/phase.ts';
 import Lab from '../../components/stop/Lab.astro';
-import TrySteps from '../../components/stop/TrySteps.astro';
+import Idea from '../../components/stop/Idea.astro';
+import ArrowClock from '../../drawings/arrow-clock.svg';
+import SameOrOpposite from '../../drawings/same-or-opposite.svg';
 import PhaseDials from '../../components/tools/PhaseDials.astro';
+import TurnOnto from '../../components/tools/TurnOnto.astro';
 
 <Depth level="kid">
 
+<Idea title="An amplitude is like a clock hand" art={ArrowClock}>
+
 Picture each [amplitude](/learn/superposition/), the number behind the chance of a result, as an arrow, like a clock hand. A longer arrow makes its result more likely. The way it points is its phase.
 
-Start an ideal qubit, one with no errors, as 0, then send it through a [Hadamard gate](/learn/hadamard/). Now it has two arrows, one for 0 and one for 1, the same length and pointing the same way.
+</Idea>
 
-Turn both arrows by the same angle and nothing you can measure changes, ever. That is a global phase. Turn only one arrow and the angle between them changes. That is a relative phase.
+<Idea title="A qubit has two arrows">
 
-Measure right away and you still get 0 half the time. But add one more Hadamard gate first. It adds the two arrows, then shrinks the sum a little, to make the arrow for 0. Same way: they add up, and you always get 0. Opposite ways: they cancel, and you never get 0. The right gate first, then the measurement: that is a way to measure in another basis, which means another pair of answers.
+Start an ideal qubit, one with no errors, as 0, then send it through a [Hadamard gate](/learn/hadamard/). Now it has two arrows, one for 0 and one for 1. They have the same length and point the same way. Measure now and you get 0 half of the time.
 
-The arrows are only a picture. You never see them, only results.
+</Idea>
 
-The lab writes states as [kets](/learn/dirac-notation/), such as |0⟩, |+⟩ and |ψ⟩. In them, i is the square root of −1, and $e^{i\,90^\circ}$ is an arrow of length one turned by 90° ([Euler's formula](/learn/euler-formula/)).
+<Idea title="Turn both arrows and nothing changes">
 
-The lab also draws the state on a ball, the [Bloch sphere](/learn/bloch/), seen from above. Each fresh copy that the lab measures is called a [shot](/learn/shots/).
+Turn both arrows by the same angle and nothing you can measure changes, ever. That is a global phase.
+
+</Idea>
+
+<Idea title="Turn one arrow and a gate can show it" art={SameOrOpposite}>
+
+Turn only one arrow and the angle between them changes. That is a relative phase. Measure right away and you still get 0 half of the time. But use one more Hadamard gate first. It adds the two arrows, then shrinks the sum a little, to make the arrow for 0. Arrows that point the same way add up, and you always get 0. Opposite arrows cancel, and you never get 0.
+
+</Idea>
+
+<Idea title="You only ever see results">
+
+The arrows are only a picture, and you never see them. To learn about them, you can use a gate before you measure. A gate and then a measurement is a way to measure in another basis, which means another pair of answers.
+
+</Idea>
 
 </Depth>
 
@@ -66,12 +86,54 @@ A phase on a whole gate is global too: $R_z(\varphi) = e^{-i\varphi/2}P(\varphi)
 
 </Depth>
 
-<Lab title="Turn the phases" intro="The qubit started as 0, then a Hadamard gate: turn each phase and see which batch of shots, if any, changes." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Turn the phases" model={["Exact simulation", "Sampled from ideal model"]}
+  goal={'The qubit started as 0, then went through a Hadamard gate. Turn each phase and find out which batch of results, if any, changes.'}
+  start={'Make a guess, then under "Global phase: turn both amplitudes" press "180°".'}
+  help={{
+    do: [
+      'Under "Global phase: turn both amplitudes", press "180°". The two piles stay the same.',
+      'Under "Relative phase: turn only the amplitude of 1", press "180°".',
+      'Look at the two piles, "Measure now" and "Hadamard gate, then measure". Which one changed?',
+    ],
+    see: [
+      'The round pictures show the two arrows and the [Bloch sphere](/learn/bloch/).',
+      'Each dot is one fresh copy, measured once. The left pile gave 0 and the right pile gave 1.',
+      'A dashed line marks what the odds predict.',
+    ],
+    learn: 'Which kind of phase a measurement can show.',
+    signs: [
+      'Each fresh copy that the lab measures is called a [shot](/learn/shots/). From Core on, the lab also writes the state as a sum of [kets](/learn/dirac-notation/).',
+      'In that sum, i is the square root of −1, and e with a raised i90° is an arrow of length one turned by 90° ([Euler\'s formula](/learn/euler-formula/)).',
+      'In an arrow picture, right is +1, up is +i, and the ring is size 1. On the second one, the faint arrow copies the arrow for 0, and the arc from it is the relative phase.',
+      'On the Bloch sphere seen from above, from the 0 end, the right edge is |+⟩, the left edge is |−⟩ and the top edge is |+i⟩. These are names of states.',
+    ],
+    model: 'One ideal qubit. The arrows and the ball are pictures of the state, which you cannot measure. Each dot is drawn with Born rule odds, and each copy keeps its own random draw, so a dot moves only when the odds change.',
+    answer: 'A global phase moves no dot in either pile. A relative phase of 180° leaves "Measure now" at half and half, but after the Hadamard gate every copy gives 1 instead of 0.',
+  }}>
   <Guess {...guess} />
-  <TrySteps steps={[
-    'Under "Global phase: turn both amplitudes", press "180°". The two piles stay the same.',
-    'Under "Relative phase: turn only the amplitude of 1", press "180°".',
-    'Look at the two piles, "Measure now" and "Hadamard gate, then measure". Which one changed?',
-  ]} />
   <PhaseDials />
+</Lab>
+
+<Lab title="Turn one onto the other" model="Ideal probabilities"
+  goal={'Two states look different. You may turn both arrows of A together, never one alone. Find out whether A can become B.'}
+  start={'Move "Turn both arrows of A".'}
+  help={{
+    do: [
+      'Move "Turn both arrows of A" and try to lay both arrows of A on B.',
+      'Press "2" and try again. Then try "3" and "4".',
+      'When only one arrow fits, read the words under the slider. They name a way to tell A and B apart.',
+    ],
+    see: [
+      'Thin copper arrows are state A. Wide pale arrows are state B. One ring shows the arrows for 0, the other the arrows for 1.',
+      'An arrow points right for +1 and up for +i. All arrows have the same size, about 0.71.',
+    ],
+    learn: 'When two states that look different are the same state.',
+    signs: [
+      'The sign i is the square root of −1. From Core on, the lab also writes A and B as [kets](/learn/dirac-notation/).',
+      '"0 or 1" is the usual reading. "+ or −" is a Hadamard gate, then the usual reading. "+i or −i" is a third kind of question.',
+    ],
+    model: 'Two ideal states of one qubit, where every arrow has the same size.',
+    answer: 'In pairs 1 and 3 one turn fits both arrows. A and B differ only by a global phase, so they are the same state. In pairs 2 and 4 no turn fits both, so they are different states.',
+  }}>
+  <TurnOnto />
 </Lab>

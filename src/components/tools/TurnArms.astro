@@ -1,0 +1,96 @@
+---
+// A particle takes two paths and meets itself again. Turning its spin on one path shows the sign that one full turn leaves.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { pct } from '../../lib/draw.ts';
+import { MAX, STEP, chances, report, reports } from '../../lib/learn/rotations.ts';
+const id = stableId('ta-', Astro.url.pathname);
+---
+<qce-turn-arms class="tool">
+  <div class="cols">
+    <svg viewBox="0 0 320 196" aria-hidden="true">
+      <path class="way" d="M12 98H36L76 52H244L284 98M36 98L76 144H244L284 98L308 74M284 98L308 122" />
+      <circle class="dot" cx="12" cy="98" r="6" />
+      {[['A', 52], ['B', 144]].map(([name, y]) => (
+        <g transform={`translate(160 ${y})`}>
+          <circle class="dial" r="34" />
+          <path class="mark" d="M34 0H42" />
+          <path class="arrow" data-arrow={name} d="M0 0H27M19 -6L27 0L19 6" />
+        </g>
+      ))}
+      <text x="92" y="42">path A</text>
+      <text x="92" y="162">path B</text>
+      <text x="228" y="42" data-deg="A">0°</text>
+      <text x="228" y="162" data-deg="B">0°</text>
+      <text x="300" y="62">exit 1</text>
+      <text x="300" y="144">exit 2</text>
+    </svg>
+    <div class="side">
+      <dl class="out">
+        {chances(0, false).map((p, i) => (
+          <div><dt>Exit {i + 1}</dt><dd><i data-bar={i} style={`width:${100 * p}%`}></i><span data-chance={i}>{pct(p)}</span></dd></div>
+        ))}
+      </dl>
+      <div>
+        <div class="row"><label for={id}>Turn path A</label><output for={id}>0°</output></div>
+        <input id={id} name="turn" type="range" min="0" max={MAX} step={STEP} value="0" aria-valuetext="0 degrees" />
+        <label class="check"><input type="checkbox" /> Turn path B the same way</label>
+      </div>
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(0, false)}</p>
+</qce-turn-arms>
+
+<script>
+  import { chances, report } from '../../lib/learn/rotations.ts';
+  import { pct } from '../../lib/draw.ts';
+
+  class TurnArms extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(q: string) => this.querySelector<T & Element>(q)!;
+      const slider = $<HTMLInputElement>('input[type="range"]'), both = $<HTMLInputElement>('input[type="checkbox"]');
+      const out = $('output'), words = $('.tool-readout');
+      const show = () => {
+        const deg = +slider.value;
+        out.textContent = `${deg}°`;
+        slider.setAttribute('aria-valuetext', `${deg} degrees`);
+        for (const [name, turn] of [['A', deg], ['B', both.checked ? deg : 0]] as const) {
+          $(`[data-arrow="${name}"]`).setAttribute('transform', `rotate(${-turn})`);
+          $(`[data-deg="${name}"]`).textContent = `${turn}°`;
+        }
+        chances(deg, both.checked).forEach((p, i) => {
+          $(`[data-chance="${i}"]`).textContent = pct(p);
+          $<HTMLElement>(`[data-bar="${i}"]`).style.width = `${100 * p}%`;
+        });
+        words.textContent = report(deg, both.checked);
+      };
+      slider.addEventListener('input', show);
+      both.addEventListener('change', show);
+    }
+  }
+  if (!customElements.get('qce-turn-arms')) customElements.define('qce-turn-arms', TurnArms);
+</script>
+
+<style>
+  .cols, .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-width: 0; align-content: start }
+  svg { width: 100%; max-width: 30rem; justify-self: center; overflow: visible }
+  text { fill: var(--ink-2); font: 500 13px var(--mono); text-anchor: middle }
+  path { fill: none; stroke-linecap: round; stroke-linejoin: round }
+  .way { stroke: var(--ink-2); stroke-width: 1.5 }
+  .dot { fill: var(--ink) }
+  .dial { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.5 }
+  .mark { stroke: var(--ink); stroke-width: 2.5 }
+  .arrow { stroke: var(--signal); stroke-width: 4 }
+  .out { display: grid; gap: var(--s1); margin: 0 }
+  .out div { display: flex; align-items: center; gap: var(--s2) }
+  dt { font-size: var(--text-s); font-weight: 600 }
+  dd { position: relative; flex: 1; margin: 0; padding: var(--s1) var(--s2); border: 1px solid var(--rule); border-radius: var(--r); text-align: right; font: 500 var(--text-s) var(--mono) }
+  dd i { position: absolute; inset: 0 auto 0 0; background: var(--signal); opacity: .28; border-radius: var(--r) }
+  dd span { position: relative }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s2) }
+  output { min-width: 6ch; text-align: right }
+  .check { display: flex; align-items: center; gap: var(--s2); min-height: 2.75rem; cursor: pointer }
+  .check input { flex: none; width: 1.5rem; height: 1.5rem; accent-color: var(--signal) }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--s5); align-items: center } }
+  @media (forced-colors: active) { .way, .dial, .mark, .arrow { stroke: CanvasText } .dial { fill: Canvas } text, .dot { fill: CanvasText } dd i { background: Highlight } }
+</style>

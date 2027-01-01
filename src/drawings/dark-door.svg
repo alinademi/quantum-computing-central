@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<text x="46" y="84">D0</text><text x="114" y="84">D1</text>
+<rect x="24" y="10" width="44" height="58" rx="22"/><rect x="92" y="10" width="44" height="58" rx="22"/>
+<g class="teal fill"><circle cx="38" cy="29" r="3"/><circle cx="53" cy="25" r="3"/><circle cx="46" cy="39" r="3"/><circle cx="36" cy="49" r="3"/><circle cx="55" cy="45" r="3"/><circle cx="47" cy="56" r="3"/></g>
+</svg>

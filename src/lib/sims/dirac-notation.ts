@@ -41,8 +41,8 @@ export const mathLab:MathLab={
 const guessValue = runMathLab(mathLab, defaults(mathLab)).find(row => row.label === "Squared length (exact)")?.value;
 const guessChoices = ["1", "4", "2"] as const;
 export const guess = makeGuess({
-  question: "What is the squared length of the starting ket (1, 1)ᵀ?",
+  question: "What is the squared length of the starting ket [1, 1]ᵀ?",
   choices: guessChoices,
   answer: guessChoices.findIndex(choice => choice === guessValue),
-  why: "At a = b = 1, add the two squared magnitudes, not the amplitudes before squaring.",
+  why: 'With "Coefficient of |0⟩" and "Coefficient of |1⟩" both 1, add the two squared sizes, not the amplitudes before squaring.',
 });

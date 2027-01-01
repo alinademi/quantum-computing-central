@@ -1,27 +1,55 @@
 ---
 description: "See why a spy who measures and resends BB84 qubits causes about 25% errors, and how checking bits can show it."
-answer: "A spy who measures each BB84 qubit in the 0/1 or +/− basis, picked at random, and sends a new one makes one kept bit in four wrong on average. Alice and Bob compare some kept bits to estimate the error rate, the alarm for a spy."
+answer: "A spy who reads every quantum bit in BB84, picking straight or slanted at random, and sends a new one each time, makes one kept bit in four wrong on average. Alice and Bob compare some kept bits to estimate how many are wrong. That is their alarm."
+hook: "A spy catches each quantum bit, reads it and sends a new one. Bob still gets one every time. How could he notice?"
 myth:
   claim: "An error rate below 25% means nobody is listening."
-  truth: "A spy who touches only some signals makes fewer errors: one in ten gives 2.5% on average, which noise alone can also give. A low rate does not show that nobody is there."
+  truth: "Say the spy reads only 1 quantum bit in 10. On average she then spoils about 1 kept bit in 40. A noisy line can do that with no spy at all, so a low error rate does not show that nobody is there."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import SpyBetween from '../../drawings/spy-between.svg';
+import OneInFour from '../../drawings/one-in-four.svg';
+import CompareBits from '../../drawings/compare-bits.svg';
 import CalcLab from '../../components/tools/CalcLab.astro';
+import BeTheSpy from '../../components/tools/BeTheSpy.astro';
 import { mathLab, guess } from '../../lib/sims/intercept-resend.ts';
 
 <Depth level="kid">
 
-Alice sends Bob secret bits, one quantum bit at a time. Each is written in one of two ways, straight or slanted.
+<Idea title="The spy reads a bit and sends a new one" art={SpyBetween}>
 
-A spy stands in the middle. To learn a bit she must read it, and she has to pick a way of reading before she knows how it was written. Then she writes a new quantum bit for Bob, the way she read it. This attack is called intercept-resend.
+Alice sends Bob secret bits, one quantum bit at a time. Each bit is written straight or slanted. A spy in the middle catches a quantum bit, reads it, and sends Bob a new one, written the way she read it. This attack is called intercept-resend.
 
-Half the time she picks the right way, and Bob gets what Alice sent. Half the time she picks the wrong way. Then Bob gets a coin flip, even when he reads the way Alice wrote. So about one in four of the bits they keep comes out different.
+</Idea>
 
-Alice and Bob say a few of those bits out loud. Differences are the alarm. A spy who reads only a few quantum bits leaves only a few differences, so finding none does not prove that nobody looked. Finding some does not always mean throwing everything away either: lines and machines make mistakes too.
+<Idea title="She has to guess how to read it">
 
-Where the picture breaks: real writing can be read without changing it. A quantum bit often cannot.
+To read a bit she must pick straight or slanted, before she knows how Alice wrote it. Say she picks at random. Half of the time she picks right, and Bob gets just what Alice sent.
+
+</Idea>
+
+<Idea title="A wrong guess can spoil Bob's bit" art={OneInFour}>
+
+Half of the time she picks wrong. Then Bob gets 0 or 1 by chance, even when he reads the way Alice wrote. Alice and Bob keep only the bits where he did that. If the spy reads every bit, about one kept bit in four comes out different.
+
+A note on paper stays the same when you read it. A quantum bit often does not.
+
+</Idea>
+
+<Idea title="Comparing a few bits raises the alarm" art={CompareBits}>
+
+Alice and Bob read a few of their kept bits out loud, and then throw those bits away. Bits that differ are a warning. Real lines and machines make mistakes too, so a few differences do not always mean that everything must go.
+
+</Idea>
+
+<Idea title="A spy who reads little is hard to notice">
+
+Say she reads only some of the quantum bits. She learns less, and she leaves fewer mistakes. The bits Alice and Bob compare may then all agree, which does not prove that nobody looked.
+
+</Idea>
 
 </Depth>
 
@@ -78,7 +106,53 @@ So each result alone gives at least 25% errors, and so does any mix of results. 
 
 </Depth>
 
-<Lab title="Catch the spy" intro="Choose how much of the traffic the spy intercepts, how noisy the line is and how many kept bits are checked. See the error rate and the chance that the check notices." model="Ideal probabilities" notShown="Stronger attacks, photon loss, real devices, error correction, privacy amplification, authentication and sampled shots. Noise is a flip of a kept bit, on its own.">
+<Lab title="Be the spy" model="Sampled from ideal model"
+  goal={'Read what Alice sends and pass a new quantum bit to Bob. Find which of your picks give you away.'}
+  start={'Press "Read in 0/1".'}
+  help={{
+    do: [
+      'Press "Read in 0/1" or "Read in +/−" for each signal. You do not know what Alice sent.',
+      'Press "Rest at random". Look for dashed frames and for "error".',
+      'Press "Read 1,000" to see what happens in the long run.',
+    ],
+    see: [
+      'A is what Alice sent, S what you saw and sent on, B what Bob read.',
+      'A dashed frame means you read in the other basis. "error" means Bob\'s bit is not Alice\'s.',
+      'Bob read all 16 as Alice wrote them, so all are kept.',
+    ],
+    learn: 'When a spy who measures and resends causes errors.',
+    signs: [
+      '0/1 is the straight way of writing a bit, and +/− is the slanted way. Each is called a [basis](/learn/bases/).',
+      'A [ket](/learn/dirac-notation/) is a way to write a state. |0⟩ and |1⟩ are 0 and 1 written straight. |+⟩ and |−⟩ are 0 and 1 written slanted.',
+    ],
+    answer: 'In Alice\'s basis you leave no error. In the other basis Bob is still right half of the time, so only about half of those picks show. On average 1 read signal in 4 makes an error.',
+    model: 'This is the simplest spy, and the line adds no noise. Your browser draws each result, so a short run can be far from the average.',
+  }}>
+  <BeTheSpy />
+</Lab>
+
+<Lab title="Check bits to catch the spy" model="Ideal probabilities" notShown="Stronger attacks, photon loss, real devices, error correction, privacy amplification, authentication and sampled shots. Noise is a flip of a kept bit, on its own."
+  goal={'Set how much the spy reads, how noisy the line is and how many bits you check. Find how often the check notices her.'}
+  start={'Make a guess, then press "Calculate".'}
+  help={{
+    do: [
+      'Press "Calculate" and read "Chance of at least one error among the checked bits".',
+      'Change "Share of the signals the spy measures and resends" and "Kept bits checked". Calculate again.',
+      'Set the share to 0% and "Chance the line flips a kept bit by itself" to 5%. Can the alarm still go off?',
+    ],
+    see: [
+      'These are ideal chances. Nothing is drawn at random here.',
+      'The alarm goes off when more than 11% of the checked bits are wrong. The 11% is a limit picked for this demo.',
+      'A quiet check only says that few of the checked bits were wrong.',
+    ],
+    learn: 'How often checking some bits notices a spy, and when the alarm misleads.',
+    signs: [
+      'A kept bit is one where Bob read in the same [basis](/learn/bases/) as Alice.',
+      'To intercept is to catch a quantum bit on its way. To resend is to send a new one.',
+    ],
+    answer: 'A spy on 1 signal in 10 makes errors in 2.5% of the kept bits. With 20 checked bits you then see no error about 60% of the time. Noise can set off the alarm with no spy, and a spy can stay under it.',
+    model: 'Each checked bit is wrong on its own, with the same chance.',
+  }}>
   <Guess {...guess} />
   <CalcLab id="intercept-resend" lab={mathLab} />
 </Lab>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path class="quiet" d="M8 45H20M48 45H66M94 45H112M140 45H152"/>
+<rect x="20" y="29" width="28" height="32" rx="4"/><rect x="66" y="29" width="28" height="32" rx="4"/><rect x="112" y="29" width="28" height="32" rx="4"/>
+<path class="copper" d="M34 55V36M29 42L34 36L39 42M71 45H89M83 40L89 45L83 50M126 55V36M121 42L126 36L131 42"/>
+<text x="34" y="80">1</text><text x="80" y="80">2</text><text x="126" y="80">3</text>
+</svg>

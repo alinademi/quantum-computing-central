@@ -2,10 +2,12 @@
 import { stableId } from '../../lib/uid.ts';
 // Each run measures a simulated qubit with Born rule odds (|amplitude|²), then the same qubit or two fresh copies, so the jump to the result shows as repeats that always agree.
 import { room } from '../../lib/room.ts';
-import { prepare, born, ket, chance, amp, LEGEND } from '../../lib/sims/measurement.ts';
+import { prepare, born, ket, chance, percent, amp, LEGEND } from '../../lib/sims/measurement.ts';
 const uid = stableId('ma-', Astro.url.pathname);
 const B0 = 0.5, start = prepare(B0), [p0, p1] = born(start);
 const presets = [['|0⟩', 0, 'amplitude of 1 is 0'], ['|+⟩', Math.SQRT1_2, 'amplitude of 1 is 0.707'], ['|−⟩', -Math.SQRT1_2, 'amplitude of 1 is minus 0.707'], ['|1⟩', 1, 'amplitude of 1 is 1']] as const;
+// The working before the percent, "|0.866|² ≈ ", shows from Core on.
+const working = (line: string, p: number) => line.slice(0, -percent(p).length);
 const oddsLines = Array.from({ length: 201 }, (_, i) => {
   const s = prepare(i / 100 - 1), [z, o] = born(s);
   return `Chance of 0: ${chance(s[0].re, z)}. Chance of 1: ${chance(s[1].re, o)}.`;
@@ -18,7 +20,6 @@ const oddsLines = Array.from({ length: 201 }, (_, i) => {
       <output for={`${uid}-b`} class="doto">{amp(B0)}</output>
     </div>
     <input id={`${uid}-b`} type="range" min="-1" max="1" step="0.01" value={B0} aria-valuetext={`${amp(B0)}. Chance of 0: 75%, chance of 1: 25%.`} />
-    <p class="hint">The amplitude of 0 is set for you, √(1 − b²), so the chances add up to 100%. Here amplitudes are real; real qubits can also have complex ones.</p>
     <div class="picks" role="group" aria-label="Preset states">
       {presets.map(([name, b, said]) => (
         <button type="button" class="pick" data-b={b} aria-pressed="false">{name}<span class="visually-hidden">, {said}</span></button>
@@ -27,8 +28,8 @@ const oddsLines = Array.from({ length: 201 }, (_, i) => {
   </div>
 
   <div class="state">
-    <p><code data-ket>|ψ⟩ = {ket(start)}</code></p>
-    <p data-odds data-room={room(oddsLines)}>Chance of 0: {chance(start[0].re, p0)}. Chance of 1: {chance(start[1].re, p1)}.</p>
+    <p class="from-core"><code data-ket>|ψ⟩ = {ket(start)}</code></p>
+    <p data-odds data-room={room(oddsLines)}>Chance of 0: <span class="from-core">{working(chance(start[0].re, p0), p0)}</span>{percent(p0)}. Chance of 1: <span class="from-core">{working(chance(start[1].re, p1), p1)}</span>{percent(p1)}.</p>
   </div>
 
   <fieldset class="mode">
@@ -57,8 +58,7 @@ const oddsLines = Array.from({ length: 201 }, (_, i) => {
     <div><dt class="label">Repeats that matched</dt><dd><b class="doto" data-m>0 of 0</b> <span data-em>expected all</span></dd></div>
   </dl>
 
-  <p class="tool-readout" aria-live="polite">The qubit is {ket(start)}. Born rule: 0 with chance 75%, 1 with chance 25%. Press Run to measure.</p>
-  <p class="note">A simulation of an ideal, noise-free qubit. Each result is drawn from your browser's random numbers with the Born rule odds. Changing the state or the mode clears the grid.</p>
+  <p class="tool-readout" aria-live="polite"><span class="from-core">The qubit is {ket(start)}. </span>Born rule: 0 with chance 75%, 1 with chance 25%. Press Run to measure.</p>
 </qce-measure-again>
 
 <script>
@@ -143,6 +143,14 @@ const oddsLines = Array.from({ length: 201 }, (_, i) => {
       function say(playing = false) {
         const { s, t } = count();
         tell(readout, sentence(s, mode, t) + (t.runs >= MAX ? FULL : ''), playing);
+        // The sum of kets that opens the first report shows from Core on, like the one above the controls.
+        const [, sum, rest] = t.runs ? [] : readout.textContent!.match(/^(The qubit is [^⟩]*⟩[^⟩]*⟩\. )(.*)$/) ?? [];
+        if (sum) {
+          const held = document.createElement('span');
+          held.className = 'from-core';
+          held.textContent = sum;
+          readout.replaceChildren(held, rest);
+        }
       }
 
       const add = (t: number) => { shots.push({ bits: run(state(), mode, Math.random), t }); queue--; count(); };
@@ -174,7 +182,13 @@ const oddsLines = Array.from({ length: 201 }, (_, i) => {
         out.textContent = amp(b);
         slider.setAttribute('aria-valuetext', `${amp(b)}. Chance of 0: ${percent(p0)}, chance of 1: ${percent(p1)}.`);
         $('[data-ket]').textContent = `|ψ⟩ = ${ket(s)}`;
-        $('[data-odds]').textContent = `Chance of 0: ${chance(s[0].re, p0)}. Chance of 1: ${chance(s[1].re, p1)}.`;
+        // The working before each percent, "|0.866|² ≈ ", shows from Core on.
+        $('[data-odds]').replaceChildren(...[p0, p1].flatMap((p, k) => {
+          const working = document.createElement('span');
+          working.className = 'from-core';
+          working.textContent = chance(s[k].re, p).slice(0, -percent(p).length);
+          return [`${k ? ' ' : ''}Chance of ${k}: `, working, `${percent(p)}.`];
+        }));
         picks.forEach((p) => p.setAttribute('aria-pressed', String(Math.abs(+p.dataset.b! - b) < 1e-9)));
         clear(); say();
       }
@@ -217,7 +231,6 @@ const oddsLines = Array.from({ length: 201 }, (_, i) => {
   .control { display: grid; gap: var(--s3) }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3) }
   .row output { font: 900 2rem/1 var(--dots) }
-  .hint, .note { max-width: var(--read); font-size: .9375rem; color: var(--ink-2) }
   .picks { display: flex; flex-wrap: wrap; gap: var(--s2) }
   .pick { min-width: 3rem; min-height: 2.75rem; padding: 0 .6rem; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem var(--mono); cursor: pointer }
   .pick:hover { border-color: var(--ink) }

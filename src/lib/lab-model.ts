@@ -9,6 +9,13 @@ export const labModels = {
   'Real data': 'Sourced experimental measurements.',
 } as const;
 export type LabModel = keyof typeof labModels;
+/** The id a lab's title gets, so a link can point at the lab. */
+export const labId = (title: string): string => 'lab-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** The id of the first lab in a lesson's MDX source, known at build time for the "Try it" link. None: no lab. */
+export const firstLabId = (mdx: string): string | undefined => {
+  const title = mdx.match(/<Lab\b[^>]*?\stitle="([^"]*)"/)?.[1];
+  return title === undefined ? undefined : labId(title);
+};
 export function validLabModels(model: unknown): model is LabModel | LabModel[] {
   const models = Array.isArray(model) ? model : [model];
   if (!models.length) return false;

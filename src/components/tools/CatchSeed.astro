@@ -1,0 +1,106 @@
+---
+// Catch the seed: the reader guesses bits from a program with a hidden seed, and every seed that disagrees is crossed out.
+import { room } from '../../lib/room.ts';
+import { SEEDS, SHOWN, first, reports } from '../../lib/learn/quantum-random.ts';
+const cells = Array.from({ length: SEEDS }, (_, i) => ({ seed: i + 1, x: (i % 10) * 30 + 1, y: Math.floor(i / 10) * 30 + 1 }));
+const slots = Array.from({ length: SHOWN });
+---
+<qce-catch-seed class="tool">
+  <div class="cols">
+    <svg viewBox="0 0 302 302" aria-hidden="true">
+      {cells.map(({ seed, x, y }) => <g data-seed={seed}>
+        <rect x={x} y={y} width="28" height="28" rx="3" />
+        <path d={`M${x + 4} ${y + 4}l20 20m0 -20l-20 20`} />
+        <text x={x + 14} y={y + 18}>{seed}</text>
+      </g>)}
+    </svg>
+    <div class="side">
+      <div class="tape">
+        <span class="label">Bits so far</span>
+        <div class="slots">{slots.map(() => <span data-past></span>)}</div>
+        <span class="label">Coming bits</span>
+        <div class="slots">{slots.map(() => <span data-next>?</span>)}</div>
+      </div>
+      <div class="tool-controls">
+        <button type="button" class="btn btn-sm" data-guess="0">Guess 0</button>
+        <button type="button" class="btn btn-sm" data-guess="1">Guess 1</button>
+      </div>
+      <div class="tool-controls">
+        <button type="button" class="btn btn-sm btn-line" data-browser aria-pressed="false">Browser bits</button>
+        <button type="button" class="btn btn-sm btn-line" data-again>Start again</button>
+      </div>
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{first('program')}</p>
+</qce-catch-seed>
+
+<script>
+  import { lcgBits, type Bit } from '../../lib/sims/quantum-random.ts';
+  import { SEEDS, coming, fitting, guessed, report, start, type Source } from '../../lib/learn/quantum-random.ts';
+
+  const pick = () => 1 + Math.floor(Math.random() * SEEDS);
+  const coin = () => (crypto.getRandomValues(new Uint8Array(1))[0] & 1) as Bit;
+
+  class CatchSeed extends HTMLElement {
+    connectedCallback() {
+      const words = this.querySelector('.tool-readout')!;
+      const browser = this.querySelector<HTMLButtonElement>('[data-browser]')!;
+      const cells = [...this.querySelectorAll<SVGGElement>('[data-seed]')];
+      const past = [...this.querySelectorAll('[data-past]')], next = [...this.querySelectorAll('[data-next]')];
+      let seed = pick(), game = start('program');
+
+      const draw = (guess: Bit | null) => {
+        const left = new Set(fitting(game.bits));
+        cells.forEach((g, i) => {
+          g.classList.toggle('out', !left.has(i + 1));
+          g.classList.toggle('only', left.size === 1 && left.has(i + 1));
+        });
+        const seen = game.bits.slice(-past.length), known = coming(game);
+        past.forEach((s, i) => { s.textContent = String(seen[i] ?? ''); });
+        next.forEach((s, i) => { s.textContent = String(known?.[i] ?? '?'); s.classList.toggle('known', !!known); });
+        words.textContent = report(game, guess);
+      };
+      const restart = (source: Source) => { seed = pick(); game = start(source); draw(null); };
+
+      this.querySelectorAll<HTMLButtonElement>('[data-guess]').forEach((b) => b.addEventListener('click', () => {
+        const guess = +b.dataset.guess! as Bit;
+        const bit = game.source === 'program' ? lcgBits(seed, game.bits.length + 1)[game.bits.length] : coin();
+        game = guessed(game, guess, bit);
+        draw(guess);
+      }));
+      browser.addEventListener('click', () => {
+        const on = browser.getAttribute('aria-pressed') !== 'true';
+        browser.setAttribute('aria-pressed', String(on));
+        restart(on ? 'browser' : 'program');
+      });
+      this.querySelector('[data-again]')!.addEventListener('click', () => restart(game.source));
+    }
+  }
+  if (!customElements.get('qce-catch-seed')) customElements.define('qce-catch-seed', CatchSeed);
+</script>
+
+<style>
+  .cols, .side, .tape { display: grid; gap: var(--s4); min-width: 0; align-content: start }
+  .tape { gap: var(--s2); container-type: inline-size }
+  svg { width: 100%; max-width: 24rem; height: auto; justify-self: center }
+  rect { fill: var(--plate); stroke: var(--ink-2); stroke-width: 1 }
+  path { fill: none; stroke: none; stroke-width: 1.2; stroke-linecap: round }
+  text { fill: var(--ink); font: 500 11px var(--mono); text-anchor: middle }
+  .out rect { fill: none; stroke: var(--rule) }
+  .out path { stroke: var(--ink-2); opacity: .7 }
+  .out text { fill: var(--ink-2); opacity: .55 }
+  .only rect { fill: var(--signal); stroke: var(--ink); stroke-width: 2 }
+  .only text { fill: var(--paper); font-weight: 700 }
+  .slots { display: grid; grid-template-columns: repeat(8, minmax(0, 2.25rem)); gap: .25rem }
+  .slots span { display: grid; place-content: center; aspect-ratio: 1; overflow: hidden; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); font: 600 min(1.1rem, 7cqi) var(--mono) }
+  .slots [data-next] { border-style: dashed; color: var(--ink-2) }
+  .slots .known { border-color: var(--signal); color: var(--ink) }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s5) } .side { align-content: center } }
+  @media (forced-colors: active) {
+    rect { stroke: CanvasText; fill: Canvas }
+    .out rect { stroke: none }
+    .out path { stroke: CanvasText }
+    text, .only text { fill: CanvasText }
+    .only rect { stroke: Highlight; stroke-width: 4 }
+  }
+</style>

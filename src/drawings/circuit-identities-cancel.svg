@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path d="M10 24H24M46 24H58M80 24H94M10 66H94"/>
+<rect class="copper" x="24" y="12" width="22" height="24" rx="4"/><rect class="copper" x="58" y="12" width="22" height="24" rx="4"/>
+<text x="35" y="28">H</text><text x="69" y="28">H</text>
+<path class="teal" d="M106 40H116M106 50H116"/>
+<path d="M126 24H152M126 66H152"/>
+</svg>

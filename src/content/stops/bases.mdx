@@ -1,26 +1,53 @@
 ---
 description: "Learn how the measurement basis changes a qubit’s outcome probabilities, including the X and Y bases."
-answer: "An ideal measurement in another basis asks a qubit a different two-answer question. The result is one of two opposite points on the Bloch sphere, such as |+⟩ or |−⟩ instead of |0⟩ or |1⟩, and the same state can give different odds in different bases."
+answer: "An ideal measurement in another basis asks a qubit a different question with two answers. On the Bloch sphere, a drawing of a qubit's states as a ball, the two answers are two opposite points. The same state can give different odds in different bases."
+hook: "A qubit gives 0 every time you measure it. Can you measure it another way, so that the answer is random?"
 myth:
   claim: "Measuring a qubit tells you what state it was in."
-  truth: "An ideal basis measurement gives one of the two answers your basis allows, nothing more. Measured the usual way, a qubit started as |0⟩ and one started as |+⟩ can both give 0, so a 0 does not tell you which one you had."
+  truth: "An ideal basis measurement gives one of the two answers your basis allows, nothing more. Measured the usual way, a qubit started as 0 and one that then went through a Hadamard gate can both give 0, so a 0 does not tell you which one you had."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/bases.ts';
 import Lab from '../../components/stop/Lab.astro';
 import BasisMeter from '../../components/tools/BasisMeter.astro';
+import TurnRuler from '../../components/tools/TurnRuler.astro';
+import Idea from '../../components/stop/Idea.astro';
+import ThreeQuestions from '../../drawings/three-questions.svg';
+import TurnThenAsk from '../../drawings/turn-then-ask.svg';
 
 <Depth level="kid">
-A measurement is a question with only two answers. "Up or down?" is one question. "Left or right?" is another. "Front or back?" is a third, and you can ask along any slanted line too. Picking the question is picking a basis.
+
+<Idea title="A measurement is a question with two answers" art={ThreeQuestions}>
+
+"Up or down?" is one question. "Left or right?" is another. "Front or back?" is a third, and you can ask along any slanted line too. Picking the question is picking a basis.
+
+</Idea>
+
+<Idea title="Sure one way, random the other">
 
 Picture a qubit that started as 0 as an arrow pointing up. Ask "up or down?" and it says up, every time. Ask "left or right?" and it says left or right at random, half and half. After an ideal measurement, one with no errors, it points the way it said.
 
-In a quantum circuit, the usual question is "up or down?". To ask another one, you turn the qubit first, then ask. Turn it back after, if you want it to point the way it said.
+</Idea>
 
-The lab gives the questions names. "Up or down?" is the Z basis, with |0⟩ up and |1⟩ down. "Front or back?" is the X basis, with |+⟩ in front and |−⟩ at the back. "Left or right?" is the Y basis, with |−i⟩ on the left and |+i⟩ on the right. With any other setting of the sliders, the two answers are called b₀ and b₁. H, S†, RY and RZ are the gates that turn the qubit first. The lab's angles are angles on the [Bloch sphere](/learn/bloch/), a drawing of a qubit's states as points on a ball. The numbers that set the odds of each answer are called [amplitudes](/learn/superposition/).
+<Idea title="The three questions have names">
 
-Where the picture breaks: you can look at a real arrow and see where it points. A qubit only answers the question you ask, one answer each time. And its arrow is a drawing of its state, not a real direction in space.
+"Up or down?" is called the Z basis, "front or back?" the X basis and "left or right?" the Y basis. The arrow is a drawing of the qubit's state on a ball, the [Bloch sphere](/learn/bloch/).
+
+</Idea>
+
+<Idea title="Turn the qubit to ask another question" art={TurnThenAsk}>
+
+In a quantum circuit, the usual question is "up or down?". To ask another one, you turn the qubit first with a gate, then ask. Turn it back after, if you want it to point the way it said.
+
+</Idea>
+
+<Idea title="A qubit only answers what you ask">
+
+You can look at a real arrow and see where it points. A qubit only answers the question you ask, one answer each time. And its arrow is a drawing of its state, not a real direction in space.
+
+</Idea>
+
 </Depth>
 
 <Depth level="student">
@@ -55,7 +82,53 @@ which holds for pure and mixed states. For a pure state $|\vec r| = 1$, so $p_0 
 To measure in $\{|b_0\rangle, |b_1\rangle\}$ with only a Z measurement, apply $U = |0\rangle\langle b_0| + |1\rangle\langle b_1|$ first, since $|\langle k|U|\psi\rangle|^2 = |\langle b_k|\psi\rangle|^2$. For X, $U = H$, the [Hadamard gate](/learn/hadamard/). For Y, $U = HS^\dagger$ with $S^\dagger = \mathrm{diag}(1, -i)$: first $S^\dagger$, then $H$. For the axis at polar angle $\theta$ and azimuth $\varphi$ (the lab's tilt and turn), $U = R_Y(-\theta)\,R_Z(-\varphi)$ works up to phases: first $R_Z(-\varphi)$, then $R_Y(-\theta)$. Here $R_P(\alpha) = e^{-i\alpha P/2}$ turns the sphere by $\alpha$ about the $P$ axis. Apply $U^\dagger$ afterwards if you need the qubit left in $|b_k\rangle$.
 </Depth>
 
-<Lab title="Ask one qubit different questions" intro="Pick a start state and a basis, then measure fresh copies. Keep the state, change only the basis, and watch the odds change." model="Sampled from ideal model">
+<Lab title="Ask one qubit different questions" model="Sampled from ideal model"
+  goal={'Keep the start state, change only the question you ask, and find out what happens to the odds.'}
+  start={'Make a guess, then press "X basis".'}
+  help={{
+    do: [
+      'Press "X basis", then "Measure 100 copies". Look at the two piles.',
+      'Press "Z basis" and "Measure 100 copies" again. Compare the piles.',
+      'Pick another "Start state" and try both again.',
+    ],
+    see: [
+      'The ring on the ball is the start state. The solid line is the question, with one answer at each end.',
+      'The left pile goes with the solid end, the right pile with the hollow end.',
+      'The dashed line on each pile marks what the odds predict.',
+    ],
+    learn: 'How the odds depend on the question.',
+    signs: [
+      'The Z basis has |0⟩ up and |1⟩ down. The X basis has |+⟩ in front and |−⟩ at the back. The Y basis has |−i⟩ on the left and |+i⟩ on the right. These are [kets](/learn/dirac-notation/).',
+      'With other slider settings the two answers are called b₀ and b₁. H, S†, RY and RZ are the gates that turn the qubit first.',
+      'The angles are angles on the [Bloch sphere](/learn/bloch/). The numbers that set the odds are [amplitudes](/learn/superposition/).',
+    ],
+    model: 'Each copy is a fresh qubit in the start state, and its result is drawn at random by the Born rule. The moving dots are only a picture of each copy landing on the end it gave.',
+    answer: 'A qubit started as 0 gives 0 every time in the Z basis. In the X basis each of the two answers has a 50% chance.',
+  }}>
   <Guess {...guess} />
   <BasisMeter />
+</Lab>
+
+<Lab title="Turn the ruler under the arrow" model="Math calculation" notShown="States with complex numbers."
+  goal={'The state stays the same. Turn the ruler, the two axes that you measure it against, and find out what happens to its two numbers.'}
+  start={'Move "Turn the ruler" and watch the two numbers.'}
+  help={{
+    do: [
+      'Move "Turn the ruler" until one number is as large as it can get. What is the other one then?',
+      'Press "+ and −". The arrow stays. Read the two new numbers.',
+      'Press "0 and 1" and compare the chances.',
+    ],
+    see: [
+      'The long arrow is the state. The thick bars are its shadows on the two axes.',
+      'The length of a bar is the size of its number. A dashed bar means that the number is below zero.',
+    ],
+    learn: 'How one state gets new numbers when you ask a new question.',
+    signs: [
+      'ψ, said "psi", is a name for the state. The two numbers are its [amplitudes](/learn/superposition/).',
+      'The words under the picture write the state as a sum of [kets](/learn/dirac-notation/): each number stands before the answer it belongs to.',
+    ],
+    model: 'A flat picture of real numbers only, not the Bloch sphere: here the two answers sit at right angles.',
+    answer: 'When one axis lies along the arrow, its number is 1 and the other is 0, so that answer is certain. The numbers change with the ruler, but their squares always add up to 1.',
+  }}>
+  <TurnRuler />
 </Lab>

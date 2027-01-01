@@ -1,22 +1,25 @@
 ---
-// The blog: newest post first.
+// The blog: newest post first and large, the others as rows. Each shows its question, the short answer and how long it takes to read.
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import PageTop from '../../components/site/PageTop.astro';
 import { longDate } from '../../lib/blog-date.ts';
+import { minutes } from '../../lib/post.ts';
 const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.data.date);
 ---
 <Layout title="Blog" description="Notes on quantum computing: what changed, what it means, and what is hype.">
-  <PageTop title="Blog" />
+  <PageTop title="Blog"><p>One question in each post, with the short answer first.</p></PageTop>
   <div class="wrap page-end">
     <ol class="posts">
-      {posts.map((p) => (
+      {posts.map((p, i) => (
         <li>
           <article>
-            <time datetime={p.data.date.toISOString().slice(0, 10)}>{longDate(p.data.date)}</time>
-            <h2 class="big-title"><a href={`/blog/${p.id}/`}>{p.data.title}</a></h2>
-            <p>{p.data.description}</p>
-            <a class="btn" href={`/blog/${p.id}/`} aria-label={`Read the post: ${p.data.title}`}>Read the post</a>
+            <h2 class:list={[i ? 'lesson-h2' : 'big-title']}><a href={`/blog/${p.id}/`}>{p.data.title}</a></h2>
+            <div class="stack">
+              <p>{p.data.description}</p>
+              <p class="meta">{minutes(p.body!)} min read · <time datetime={p.data.date.toISOString().slice(0, 10)}>{longDate(p.data.date)}</time></p>
+              {!i && <a class="btn" href={`/blog/${p.id}/`} aria-label={`Read the post: ${p.data.title}`}>Read the post</a>}
+            </div>
           </article>
         </li>
       ))}
@@ -25,10 +28,16 @@ const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.da
 </Layout>
 
 <style>
-  .posts { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4) }
-  article { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--s3); padding: clamp(1.25rem, 3.4vw, 3rem); border-radius: var(--r); background: var(--plate) }
-  time { font-size: var(--text-m); color: var(--ink-2) }
+  article { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3) var(--s6); padding-block: var(--s4) }
+  li + li { border-top: 1px solid var(--rule) }
+  li:first-child article { padding: clamp(1.25rem, 3.4vw, 3rem); border-radius: 1rem; background: var(--plate) }
+  li:first-child { padding-bottom: var(--s4) }
+  li:nth-child(2) { border-top: 0 }
+  .stack { display: grid; justify-items: start; gap: var(--s2) }
+  .btn { margin-top: var(--s2) }
+  .meta { font-size: var(--text-m); color: var(--ink-2) }
   h2 a { text-decoration: none }
   h2 a:hover { text-decoration: underline; text-underline-offset: .2em }
   p { max-width: var(--read) }
+  @media (min-width: 64rem) { article { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start } }
 </style>

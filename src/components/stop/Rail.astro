@@ -10,6 +10,7 @@
   for (const rail of document.querySelectorAll('.rail ol')) {
     for (const h of document.querySelectorAll<HTMLElement>('main h2[id]')) {
       const li = document.createElement('li'), a = document.createElement('a');
+      if (h.closest('.from-core')) li.className = 'from-core';
       a.href = '#' + h.id; a.textContent = h.textContent; li.append(a); rail.append(li);
     }
   }

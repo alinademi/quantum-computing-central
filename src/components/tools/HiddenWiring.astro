@@ -1,0 +1,75 @@
+---
+// A lamp shows the parity of a hidden set of switches. Every new answer crosses out half of the 16 wirings.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { ALL, SWITCHES, report, reports, text } from '../../lib/learn/binary.ts';
+const id = stableId('hw-', Astro.url.pathname);
+const four = Array.from({ length: SWITCHES }, (_, j) => j);
+---
+<qce-hidden-wiring class="tool">
+  <div class="cols">
+    <div class="board">
+      <svg viewBox="0 0 400 130" aria-hidden="true">
+        {four.map((j) => <path class="wire" data-wire="open" d={`M${50 + 100 * j} 130V96Q${50 + 100 * j} 84 ${62 + 92 * j} 82L200 62`} />)}
+        <circle class="glow" cx="200" cy="38" r="34" /><circle class="lamp" cx="200" cy="38" r="24" /><path class="foot" d="M190 64H210" />
+      </svg>
+      <div class="switches" role="group" aria-label="Switches">{four.map((j) => <button type="button" data-j={j} aria-pressed="false" aria-label={`Switch ${j + 1}: 0`}>0</button>)}</div>
+      <div class="acts"><button type="button" class="btn" data-test>Test</button><button type="button" class="btn btn-line" data-new>New wiring</button></div>
+    </div>
+    <div class="group">
+      <span class="label" id={`${id}-l`}>Wirings that still fit</span>
+      <ol class="list" aria-labelledby={`${id}-l`}>{ALL.map((s) => <li data-s={s}>{text(s)}</li>)}</ol>
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report([])}</p>
+</qce-hidden-wiring>
+
+<script>
+  import { ALL, SWITCHES, bit, lamp, left, report, wire, type Test } from '../../lib/learn/binary.ts';
+
+  class HiddenWiring extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!, keys = [...this.querySelectorAll<HTMLButtonElement>('[data-j]')], wires = [...this.querySelectorAll<SVGElement>('.wire')];
+      let secret = 0, set = 0, tests: Test[] = [];
+      const draw = () => {
+        const fit = new Set(left(tests));
+        keys.forEach((b, j) => { b.setAttribute('aria-pressed', String(!!bit(set, j))); b.textContent = String(bit(set, j)); b.setAttribute('aria-label', `Switch ${j + 1}: ${bit(set, j)}`); });
+        wires.forEach((w, j) => { w.dataset.wire = wire(tests, j); });
+        this.querySelectorAll<HTMLElement>('[data-s]').forEach((li) => { const out = !fit.has(+li.dataset.s!); li.toggleAttribute('data-out', out); li.setAttribute('aria-hidden', String(out)); });
+        $('.tool-readout').textContent = report(tests);
+      };
+      const light = (on: boolean) => this.toggleAttribute('data-on', on);
+      const fresh = () => { secret = ALL[Math.floor(Math.random() * ALL.length)]; set = 0; tests = []; light(false); draw(); };
+      // The lamp goes out when a switch moves: it answers only a test.
+      keys.forEach((b, j) => b.addEventListener('click', () => { set ^= 1 << (SWITCHES - 1 - j); light(false); draw(); }));
+      $('[data-test]').addEventListener('click', () => { const on = lamp(secret, set); tests = [...tests, [set, on]]; light(!!on); draw(); });
+      $('[data-new]').addEventListener('click', fresh);
+      fresh();
+    }
+  }
+  if (!customElements.get('qce-hidden-wiring')) customElements.define('qce-hidden-wiring', HiddenWiring);
+</script>
+
+<style>
+  .cols, .group, .board { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-content: start }
+  .group { gap: var(--s2) }
+  .board { gap: 0; width: 100%; max-width: 26rem; margin-inline: auto }
+  svg { display: block; width: 100% }
+  .wire { fill: none; stroke: var(--ink-2); stroke-width: 2.5; stroke-dasharray: 2 7; stroke-linecap: round }
+  .wire[data-wire="yes"] { stroke: var(--signal); stroke-width: 4; stroke-dasharray: none }
+  .wire[data-wire="no"] { stroke: none }
+  .lamp { fill: var(--plate); stroke: var(--ink-2); stroke-width: 2.5 }
+  .foot { stroke: var(--ink-2); stroke-width: 6; stroke-linecap: round }
+  .glow { fill: var(--signal); opacity: 0 }
+  [data-on] .glow { opacity: .3 }
+  [data-on] .lamp { fill: var(--signal); stroke: var(--signal) }
+  .switches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2) }
+  .switches button { min-height: 3.25rem; padding: 0; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1.375rem var(--mono); cursor: pointer }
+  .switches button:hover { border-color: var(--ink) }
+  .switches [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3) }
+  .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.6rem, 1fr)); gap: var(--s1); margin: 0; padding: 0; list-style: none }
+  .list li { margin: 0; padding-block: var(--s1); border: 1px solid var(--rule); border-radius: var(--r); background: var(--plate); font: 500 1rem var(--mono); text-align: center }
+  .list [data-out] { border-color: transparent; background: none; color: var(--ink-2); text-decoration: line-through }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s5); align-items: center } .list { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+</style>

@@ -1,23 +1,57 @@
 ---
 description: "Understand shared secret keys, the one-time pad, and how public keys help two people establish a secret."
-answer: "Cryptographic keys control encryption and decryption. A one-time pad gives perfect secrecy for fixed-length messages if the shared pad is uniform, secret, independent of the message and never reused. Public-key methods establish shared keys without already sharing that secret, under computational assumptions."
+answer: "A key is a secret that controls how a message is locked and unlocked. With a one-time pad, a spy who sees the locked message learns nothing about what it says, apart from its length, if the key is random, secret, picked without looking at the message, as long as it and used only once. Public keys let two people agree on a secret without sharing one first. That rests on maths problems we believe are hard, and on knowing whose public key it is."
+hook: "Anyone can read a postcard on its way. How could you write one that only your friend understands?"
 myth:
   claim: "A one-time pad is safe to reuse because each encrypted message still looks random."
-  truth: "Reuse leaks the XOR of the original messages: if one is known, the other is revealed."
+  truth: "Put two postcards written with one pad side by side. Each alone can look random, but together the pad drops out and shows how the two notes differ. A spy who knows ten letters of one note can work out the ten letters at the same places in the other."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import ShiftLetters from '../../drawings/shift-letters.svg';
+import OneSlip from '../../drawings/one-slip-two-cards.svg';
+import OpenPadlock from '../../drawings/open-padlock.svg';
 import MathLab from '../../components/tools/MathLab.astro';
+import CribSlide from '../../components/tools/CribSlide.astro';
 import { mathLab, guess } from '../../lib/sims/crypto-basics.ts';
 
 <Depth level="kid">
 
-Imagine two friends sending notes with a secret slip of instructions. The slip tells them which letters to change. Both friends have the same slip, which is their key. If the instructions are chosen at random without looking at the note, are as long as the note and are used only once, a person who sees the changed note cannot tell which original note it was. Even someone with unlimited time cannot learn the note's words from that alone. This is the idea of the one-time pad. If the same slip changes two notes, a spy can compare the two changed notes and learn something about the originals. A new slip is needed every time. How do the friends get those secret slips to each other in the first place?
+<Idea title="Change every letter with a secret slip" art={ShiftLetters}>
 
-Think of a different kind of lock. Someone gives everyone an open lock but keeps the only key that opens it. A friend can use that lock to send a fresh secret key for further notes, without ever sending the private opening key. A spy could put their own lock in its place, so the friend must first check who it belongs to. Public keys work like that lock. The picture breaks because real keys are numbers, not metal. The public lock is hard to undo because of a maths problem we believe is hard, not because it is impossible. A one-time pad only hides what a note says, not its length or whether someone changed it.
+Say your note is all capital letters with no spaces. You and your friend each hold the same slip of numbers, and nobody else has it. Each number says how many steps to move one letter along the alphabet, and after Z comes A again. Your friend moves the letters back. The slip is your key.
 
-In the lab, the slip is a one-time pad and the changed note is a ciphertext. Making it is called encrypting, and getting the note back is decrypting. XOR joins two strings of bits place by place: equal bits give 0, different bits give 1.
+</Idea>
+
+<Idea title="A random slip hides what you wrote">
+
+Pick the numbers at random, from 0 to 25, without looking at the note. Use one for every letter, and use the slip only once. Then a spy who reads the card learns nothing about what your note says, even with all the time in the world. This is called a one-time pad.
+
+She can still count the letters. The slip also does not show your friend if someone changed the card.
+
+</Idea>
+
+<Idea title="Never use a slip twice" art={OneSlip}>
+
+Suppose you write a second card with the same slip. Now the spy can compare the two cards. That tells her something about both notes, although she never saw the slip. Every note needs a new slip.
+
+</Idea>
+
+<Idea title="How does your friend get the slip?" art={OpenPadlock}>
+
+The slip must stay secret, and it is as long as your note. So you cannot send it on a postcard. There is another way to share a secret. Your friend hands out open padlocks to anyone and keeps the only key. You put a new secret for later notes in a box, snap a lock shut and send it.
+
+</Idea>
+
+<Idea title="Check whose lock it is">
+
+A spy could hand you her own lock and then open your box. So first make sure the lock is really your friend's.
+
+Real locks of this kind are numbers, called public keys. Opening one without its key is not impossible. We believe it takes too much work, because we think a maths problem behind it is hard. Nobody has proved that. A large enough quantum computer could open some of the kinds used today.
+
+</Idea>
 
 </Depth>
 
@@ -58,7 +92,54 @@ A public-key encryption scheme has key generation $(pk,sk)$, randomized encrypti
 
 </Depth>
 
-<Lab title="Try a one-time pad" intro="Use made-up bit strings of the same length. Encrypt and recover the first message, try another possible pad, and see what an outsider learns if the original pad is reused." model="Classical demo" notShown="Key generation, secure delivery, message authentication and public-key encryption. These are sample inputs, not secure keys.">
+<Lab title="Read two notes that share one pad" model="Classical demo"
+  goal={'Two secret notes were locked with the same pad. Without the pad, find words from both.'}
+  start={'Move the "Place" slider.'}
+  help={{
+    do: [
+      'Move "Place" along, one step at a time. Stop when the bottom row looks like part of a sentence.',
+      'Guess how those words go on. Type that in "Your guess, with its spaces", and read the bottom row again.',
+      'Turn on "New pad for note 2" and move "Place" once more.',
+    ],
+    see: [
+      'Each box is one sign of the notes. The notes use only capitals and spaces (␣).',
+      'Top row: the two secret notes joined with XOR. Middle: your guess. Bottom: your guess joined to the top with XOR.',
+      'A dot is a sign that is not a capital or a space.',
+    ],
+    learn: 'What a spy can do with two notes that share one pad.',
+    signs: [
+      'A pad is a row of random numbers, one for each sign of a note. Locking a note with it is called encrypting.',
+      'XOR joins two strings of bits place by place: equal bits give 0, different bits give 1. In this lab it does the job of the slip\'s steps.',
+      'The two secret notes are written in hex: two characters, such as 1f, stand for eight bits.',
+    ],
+    answer: 'Joining the two secret notes removes the pad. Where your guess is right for one note, the bottom row shows the other note. Each real hit helps you guess more of it. With a new pad for note 2 the trick fails.',
+    model: 'Both notes are made up. The pads come from a program with a fixed start, so they are for show and not secret. A row of capitals can also come out by chance, so a real hit has to make sense as words.',
+  }}>
+  <CribSlide />
+</Lab>
+
+<Lab title="Try a one-time pad" model="Classical demo" notShown="Key generation, secure delivery, message authentication and public-key encryption. These are sample inputs, not secure keys."
+  goal={'Lock a made-up message, get it back, and see what a spy can work out from the locked messages.'}
+  start={'Make a guess, then press "Calculate".'}
+  help={{
+    do: [
+      'Press "Calculate". Check that "Decrypt C1 with the pad" gives your first message again.',
+      'Change "Sample pad (bits)" and press "Calculate". Read "Pad that would decrypt C1 to the second message".',
+      'Compare "C1 XOR C2" with "First message XOR second message".',
+    ],
+    see: [
+      'C1 is the first message locked with the pad. It is called a ciphertext.',
+      'C2 is the second message locked with the same pad. That is unsafe, and the lab does it to show why.',
+      'Both messages and the pad need the same number of bits.',
+    ],
+    learn: 'What a spy learns from one locked message, and from two.',
+    signs: [
+      'The pad is the slip of the story, made of bits: 0s and 1s.',
+      'XOR joins two strings of bits place by place: equal bits give 0, different bits give 1.',
+      'To encrypt is to lock a message with the pad. To decrypt is to get it back.',
+    ],
+    answer: 'For a pad that is random, secret and picked without looking at the message: from C1 alone a spy cannot tell which message it was, because for each message there is one pad that fits. With C2 too, C1 XOR C2 equals the first message XOR the second, so the pad is gone.',
+  }}>
   <Guess {...guess} />
   <MathLab id="crypto-basics" lab={mathLab} />
 </Lab>

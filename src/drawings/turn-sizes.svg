@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle class="quiet" cx="30" cy="38" r="20"/><circle class="quiet" cx="80" cy="38" r="20"/><circle class="quiet" cx="130" cy="38" r="20"/>
+<path class="teal" d="M30 38H48"/><path class="copper" d="M30 38H12"/>
+<path class="teal" d="M80 38H98"/><path class="copper" d="M80 38V20"/>
+<path class="teal" d="M130 38H148"/><path class="copper" d="M130 38L143 25"/>
+<text x="30" y="77">Z</text><text x="80" y="77">S</text><text x="130" y="77">T</text>
+</svg>

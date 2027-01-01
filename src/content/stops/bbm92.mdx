@@ -1,27 +1,53 @@
 ---
 description: "BB84 run on entangled pairs: why it matches BB84, what an untrusted source can and cannot do, and where it has run on installed fibre."
-answer: "BBM92 is BB84 run on entangled pairs. Alice and Bob each measure one half of a pair in one of two bases, keep the rounds where the bases match, and check how often their results differ. With an ideal pair, an ideal measurement by Alice and her qubit out of the spy's reach, it matches Alice sending BB84 states."
+answer: "BBM92 is the BB84 protocol run on entangled pairs. Alice and Bob each measure one half of a pair in one of two ways, picked at random. They keep the rounds where they picked the same way and check how often their results differ. If the pair and Alice's measurement are ideal and the spy cannot touch Alice's qubit, it works like Alice sending BB84 states."
+hook: "Can two people end up with the same secret without either of them making it up or sending it?"
 myth:
   claim: "No errors means nobody can know the key."
-  truth: "Only if the devices really measure a qubit in the basis asked for. Boxes that print bits stored in advance show no errors, and whoever stored the bits knows every one."
+  truth: "Picture two boxes that print the same bits, stored in them beforehand. They show no errors, and whoever stored the bits knows every one. Having no errors protects the key only if the devices really measure a qubit in the basis asked for."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import TwoWindows from '../../drawings/two-windows.svg';
+import SameFace from '../../drawings/same-face.svg';
+import StoredFaces from '../../drawings/stored-faces.svg';
 import CalcLab from '../../components/tools/CalcLab.astro';
+import BuildSource from '../../components/tools/BuildSource.astro';
 import { mathLab, guess } from '../../lib/sims/bbm92.ts';
 
 <Depth level="kid">
 
+<Idea title="A machine in the middle hands out coins" art={TwoWindows}>
+
 A machine in the middle sends out two coins at a time, one to Alice and one to Bob. These are special coins. Each friend looks at their coin through one of two windows, round or square, picked at random.
 
-When they happen to pick the same window, they see the same face, and that face goes into their secret. When they pick different windows, they throw the round away. Then they compare a few rounds out loud. If too many faces differ, they stop: a spy may have been meddling, or the equipment may be too noisy.
+</Idea>
 
-Because the faces match through either window, neither friend has to make up the secret or send it to the other. It appears at both ends.
+<Idea title="The same window shows the same face" art={SameFace}>
 
-Where the picture breaks: real coins have a face before anyone looks. These pairs do not work like that. And the friends must trust their own windows: a window that shows a picture stored inside it can fool them completely.
+Sometimes both happen to pick the same window. With perfect coins and windows, they then see the same face, and that face goes into their secret. When they pick different windows, they throw the round away.
 
-The lab uses the real words. Each coin is a [qubit](/learn/qubit/), the two windows are two [bases](/learn/bases/) called Z and X, and the Bell score is the score of a [Bell test](/learn/bell-test/). "White noise" means that a share of the pairs give results of pure chance.
+</Idea>
+
+<Idea title="The secret appears at both ends">
+
+The faces match through either window. So neither friend has to make up the secret or send it to the other. A real coin has a face before anyone looks. These pairs do not work like that.
+
+</Idea>
+
+<Idea title="Comparing a few rounds shows trouble">
+
+They compare a few rounds out loud and leave those out of the secret. If too many faces differ, they stop. A spy may have been meddling, or the equipment may be too noisy.
+
+</Idea>
+
+<Idea title="They have to trust their own windows" art={StoredFaces}>
+
+A window could show a picture stored inside it and never look at a coin. That can fool Alice and Bob completely. If both boxes hold the same stored pictures, no round differs, and whoever stored them knows the whole secret.
+
+</Idea>
 
 </Depth>
 
@@ -35,7 +61,7 @@ The lab uses the real words. Each coin is a [qubit](/learn/qubit/), the two wind
 
 **Where it runs.** Two reports use BBM92 on installed fibre.
 
-- Nice, [preprint of December 2025](https://arxiv.org/pdf/2511.02578v2#page=1) (published in 2026; the preprint is what was read): pairs correlated in time and energy. Secret keys for more than 325 hours between two sites over 50 km, [about 7 kbit per second](https://arxiv.org/pdf/2511.02578v2#page=6) on average. A link of 100 km is also reported.
+- Nice, [preprint of December 2025](https://arxiv.org/pdf/2511.02578v2#page=1) (published in 2026): pairs correlated in time and energy. Secret keys for more than 325 hours between two sites over 50 km, [about 7 kbit per second](https://arxiv.org/pdf/2511.02578v2#page=6) on average. A link of 100 km is also reported.
 - Stuttgart, [preprint of October 2026](https://arxiv.org/pdf/2610.37268v1#page=1): pairs from a quantum dot. One photon of each pair is [converted to 1515 nm](https://arxiv.org/pdf/2610.37268v1#page=2), close to the telecom C-band, and sent over 1.59 km of installed fibre. 206 secret bits per second over 19 hours, with [4.7% of results differing](https://arxiv.org/pdf/2610.37268v1#page=5).
 
 </Depth>
@@ -60,7 +86,51 @@ So Alice gets each result with chance one half, and Bob's qubit is then in the s
 
 </Depth>
 
-<Lab title="Five sources, two bases" intro="Choose what the source and boxes do. Compare the errors in each basis, the best Bell score the source's state could give, and what a spy learns." model="Math calculation" notShown="Lost and extra photons, finite statistics, error correction, privacy amplification and authentication. The values are worked out beforehand, not simulated live.">
+<Lab title="Build the source" model="Math calculation"
+  goal={'You make the pairs, and you are the spy. Try to learn key bits while Alice and Bob see no errors.'}
+  start={'Press any "+" button.'}
+  help={{
+    do: [
+      'Press "+" in a jar to add a pair of that kind, and "−" to take it out again.',
+      'Find a mix with 0% at "Z bits that differ" and 1 bit at "You know, per key bit".',
+      'Then look at "X bits that differ". Can both be 0% while you still know something?',
+    ],
+    see: [
+      'There are 8 pairs, one dot each. A jar shows how many are of one kind.',
+      'A pair that you add comes from |Φ+⟩, and one that you take out goes back there.',
+      '"You know" is the most you can learn about Alice\'s Z bit over many pairs.',
+    ],
+    learn: 'Whether a spy who makes the pairs can pass both checks.',
+    signs: [
+      'Each coin of the story is a [qubit](/learn/qubit/). The two windows are two [bases](/learn/bases/), called Z and X.',
+      '|Φ+⟩ and |Φ−⟩ are (|00⟩ ± |11⟩)/√2. |Ψ+⟩ and |Ψ−⟩ are (|01⟩ ± |10⟩)/√2.',
+    ],
+    answer: 'No. Only one mix has no errors in Z and in X: all pairs in |Φ+⟩, and then you know nothing. Checking one basis alone is not enough.',
+    model: 'You learn from what you kept when you made the pairs. This holds when Alice and Bob really measure a qubit in Z or X. A box that cheats is another story.',
+  }}>
+  <BuildSource />
+</Lab>
+
+<Lab title="Compare five sources of pairs" model="Math calculation" notShown="Lost and extra photons, finite statistics, error correction, privacy amplification and authentication. The values are worked out beforehand, not simulated live."
+  goal={'Choose what the source and boxes do. Find out what the error rates do and do not tell about a spy.'}
+  start={'Make a guess, then press "Calculate".'}
+  help={{
+    do: [
+      'Pick a source under "What the source and boxes do" and press "Calculate".',
+      'Compare "Results that differ, Z basis" with "Results that differ, X basis".',
+      'Try each source, and read "What the spy knows" beside its error rates.',
+    ],
+    see: [
+      '"Largest Bell score S possible" is the best a [Bell test](/learn/bell-test/) could read from this source.',
+      'The key formula counts secret bits for each kept Z pair, in very long runs with trusted qubit measurements.',
+    ],
+    learn: 'What different sources look like to Alice and Bob.',
+    signs: [
+      'Z and X are two [bases](/learn/bases/), the two windows of the story. A [qubit](/learn/qubit/) is one coin.',
+      '"White noise" means that a share of the pairs give results of pure chance.',
+    ],
+    answer: 'A source can look clean in Z and still fail in X. Boxes that print fixed bits show no errors in either, and the spy knows every bit.',
+  }}>
   <Guess {...guess} />
   <CalcLab id="bbm92" lab={mathLab} />
 </Lab>

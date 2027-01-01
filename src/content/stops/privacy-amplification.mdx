@@ -1,25 +1,52 @@
 ---
 description: "How two people shorten a partly leaked key with a random hash, how short it must be, and why just dropping bits is not enough."
-answer: "Privacy amplification shortens a key that a spy partly knows. Alice and Bob pick a hash function at random, say which in public, and keep its output. If the output is short enough for what the spy may know, she knows almost nothing about it, on average over the picks."
+answer: "Privacy amplification turns a key that a spy partly knows into a shorter one. Alice and Bob pick a mixing rule at random, called a hash function, say in public which one, and keep what comes out. If that is short enough for what the spy may know, she knows almost nothing about it, on average over the picks."
+hook: "A stranger saw part of your secret, and you do not know which part. Can you still make a good secret out of it?"
 myth:
   claim: "To remove what a spy knows, just drop the bits she knows."
-  truth: "Alice and Bob do not know which bits she knows, and what she knows may not be single bits. A hash picked at random works without knowing either, if the result is short enough."
+  truth: "Say the spy knows that your first two flips are the same. That is not one flip you could throw away, and you do not even know that this is what she knows. A mixing rule picked at random does not need to know it. If the result is short enough, she learns almost nothing about it, on average over the picks."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import OneFlipSeen from '../../drawings/one-flip-seen.svg';
+import TwoFromThree from '../../drawings/two-from-three.svg';
 import CalcLab from '../../components/tools/CalcLab.astro';
+import Mixer from '../../components/tools/Mixer.astro';
 import { mathLab, guess } from '../../lib/sims/privacy-amplification.ts';
 
 <Depth level="kid">
 
-Two friends share three secret coin flips. A stranger peeked at one of them, but the friends do not know which.
+<Idea title="A stranger saw one of your coin flips" art={OneFlipSeen}>
 
-So they make a new secret from the old one. First answer: are flip 1 and flip 3 different? Second answer: are flip 2 and flip 3 different? Whichever single flip the stranger saw, both answers are still a surprise to her. Three flips became two better ones.
+You and a friend share three secret coin flips. A stranger peeked at one of them, and neither of you knows which one.
 
-Where the picture breaks: a spy may know something vaguer than one flip. Real keys are very long, and the mixing rule is picked at random.
+</Idea>
 
-The lab calls such a mixing rule a hash. Its other way, the cut, just throws some bits away. The "lemma" in the lab is a proven math statement. It says how large the hash's average distance from a fair key can be at most.
+<Idea title="Ask two questions about the flips" art={TwoFromThree}>
+
+So you make a new secret from the old one. First: are flip 1 and flip 3 different? Second: are flip 2 and flip 3 different? You can each answer both without saying a word, and the two answers are your new secret.
+
+</Idea>
+
+<Idea title="She still cannot tell the answers">
+
+Whichever single flip the stranger saw, both answers are still a surprise to her: all four pairs of answers are equally likely. Three flips became two better ones.
+
+</Idea>
+
+<Idea title="A real spy may know something vaguer">
+
+She may know something about many flips at once, and no single one for sure. Real keys are very long, and the mixing rule is picked at random, after she has finished listening. You can say which rule out loud, as long as nobody can change the message.
+
+</Idea>
+
+<Idea title="Keep the new secret short enough">
+
+The more the stranger may know, the shorter the new secret has to be. If it is short enough, a random mixing rule leaves her knowing almost nothing about it, on average.
+
+</Idea>
 
 </Depth>
 
@@ -57,7 +84,52 @@ This is the statement [behind seeded extractors](/learn/randomness-extraction/).
 
 </Depth>
 
-<Lab title="Cut or hash?" intro="The spy knows some of 8 secret bits. Shorten them two ways and compare what she learns. Distance 0 means the key looks fair to her. Numbers are rounded to four places." model="Math calculation" notShown="A spy with vaguer or quantum knowledge, error correction, authentication, long keys and finding how much she knows.">
+<Lab title="Wire the mixer" model={["Math calculation", "Classical demo"]} notShown="A spy who knows more than one XOR, or something vaguer, and long keys."
+  goal={'Make 2 key bits from 4 secret bits. First stop a spy who saw any one bit. Then let her aim at your wiring.'}
+  start={'Press "b3" in the row of k1.'}
+  help={{
+    do: [
+      'Add or remove wires with "b1" to "b4" until no single bit helps her.',
+      'Press "Let her aim". Change the wires and let her aim again.',
+      'Then press "20 wirings after her look" twice.',
+    ],
+    see: [
+      'A key bit is the XOR of its wires: 1 if an odd number of those bits are 1, else 0.',
+      'A ring: she looked at the XOR of the ringed bits, so she knows one yes or no.',
+      'The later wirings are drawn from the 210 that make two fair, independent key bits, each as likely. The picture shows the last one.',
+    ],
+    learn: 'Why the mixing rule is picked at random, and when.',
+    signs: [
+      'b1 to b4 are fair secret bits, like coin flips. k1 and k2 are the new key bits.',
+      'The [XOR](/learn/binary/) of two bits is 0 when they are equal and 1 when they differ.',
+      'A mixing rule is called a wiring here, and a hash in the next lab.',
+    ],
+    answer: 'If she knows your wiring, she can always pick an XOR that tells her something about the key. A wiring picked after her look is different: on average her look helps with only 1 in 5 of them.',
+  }}>
+  <Mixer />
+</Lab>
+
+<Lab title="Shorten 8 bits by cutting or by hashing" model="Math calculation" notShown="A spy with vaguer or quantum knowledge, error correction, authentication, long keys and finding how much she knows."
+  goal={'The spy knows some of 8 secret bits. Shorten them two ways and compare what she learns.'}
+  start={'Make a guess, then press "Calculate".'}
+  help={{
+    do: [
+      'Press "Calculate". Compare "Cut (keep the first bits)" with the "Hash" row under it.',
+      'Set "Which bits she knows" to "The first ones (bad for cutting)" and calculate.',
+      'Change "Bits the spy knows, out of 8" and "Bits of key kept", and compare again.',
+    ],
+    see: [
+      'Distance 0 means the key looks fair to her. Numbers are rounded to four places.',
+      'The hash row is an average over every hash pick. Some single picks leak more.',
+      'The "lemma" is a proven maths statement: the hash average is at most this.',
+    ],
+    learn: 'How cutting and hashing compare when a spy knows some bits.',
+    signs: [
+      'A hash is a mixing rule picked at random. Here each key bit is the XOR of some of the 8 bits.',
+      'To cut is to keep the first bits as they are and throw the rest away.',
+    ],
+    answer: 'If she knows at least one bit, the hash average here is never worse than cutting, and often much better. If she knows all 8, neither helps.',
+  }}>
 <Guess {...guess} />
 <CalcLab id="privacy-amplification" lab={mathLab} />
 </Lab>

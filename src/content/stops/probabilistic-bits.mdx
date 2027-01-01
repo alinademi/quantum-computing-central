@@ -1,26 +1,53 @@
 ---
 description: "What is a random bit? A bit you know only by its chances, written as a probability vector. Set a coin's odds and flip it 1,000 times."
 answer: "A random bit is a bit you know only by its chances. You write it as a probability vector: the chance of 0 above the chance of 1, two numbers that are never negative and add up to 1."
+hook: "A coin lies under your hand and you have not looked. What can you say about it?"
 myth:
   claim: "A qubit is just a coin we have not looked at yet."
-  truth: "A covered coin has already landed; its chances only describe what we do not know. A pure qubit state has amplitudes, which can cancel each other, and chances never cancel."
+  truth: "A covered coin has already landed, and its chances only say what you do not know. A qubit in its simplest kind of state has a number for each result, called an amplitude. Amplitudes can be negative, so they can cancel each other out. Chances never do."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Guess from '../../components/stop/Guess.astro';
 import { guess } from '../../lib/sims/probabilistic-bits.ts';
 import Lab from '../../components/stop/Lab.astro';
-import TrySteps from '../../components/stop/TrySteps.astro';
+import Idea from '../../components/stop/Idea.astro';
+import CoinHidden from '../../drawings/coin-hidden.svg';
+import TwoChances from '../../drawings/two-chances.svg';
+import CountFlips from '../../drawings/count-flips.svg';
 import RandomBit from '../../components/tools/RandomBit.astro';
+import ThreePeople from '../../components/tools/ThreePeople.astro';
 
 <Depth level="kid">
 
-Flip a coin and cover it with your hand. It has already landed, heads or tails, but you do not know which. You only know the chances: half heads, half tails.
+<Idea title="A coin under your hand" art={CoinHidden}>
 
-A computer bit is 0 or 1. Call heads 0 and tails 1, and the covered coin is a random bit: a bit you know only by its chances. We write the two chances as a pair, the chance of 0 first. The lab calls this pair a [vector](/learn/vectors/). A fair coin is ½ and ½. A trick coin that lands heads three times out of four is ¾ and ¼. The chances are never below zero, and they add up to 1. The lab also writes such a pair as 0.75|0⟩ + 0.25|1⟩. The marks |0⟩ and |1⟩, called [kets](/learn/dirac-notation/), only say which chance is for 0 and which is for 1.
+Flip a coin and cover it with your hand before you see it. It has already landed, heads or tails, and nothing will change that now. You just do not know which. With a fair coin you can still say something true: heads and tails each have a chance of one half.
 
-Lift your hand and you see one side, never the chances. To get close to them, flip many times and count.
+</Idea>
 
-A qubit grows out of this picture, but here the coin picture breaks. A qubit in a pure state, its simplest kind, has a number called an amplitude for each result, and the amplitudes set the chances. Amplitudes can be negative, so they can cancel out. Chances never do.
+<Idea title="Heads can stand for 0, and tails for 1">
+
+A computer works with bits, and a bit is 0 or 1. Call heads 0 and tails 1. Your covered coin is now a random bit, which is a bit that you know only by its chances.
+
+</Idea>
+
+<Idea title="Two numbers say what you know" art={TwoChances}>
+
+Write the chance of 0 first and the chance of 1 second. A fair coin is ½ and ½. A bent coin that lands heads three times out of four is ¾ and ¼. Neither number can be below zero, and the two add up to 1. This pair is called a probability [vector](/learn/vectors/).
+
+</Idea>
+
+<Idea title="One look does not show you the chances" art={CountFlips}>
+
+Lift your hand and you see heads. That tells you about this flip only, because a fair coin can land heads and so can a bent one. To get close to the chances, flip many times and count. After many flips, the share of heads is usually close to its chance.
+
+</Idea>
+
+<Idea title="A qubit can do what a coin cannot">
+
+The qubit, the quantum kind of bit, builds on this picture. Look at it the usual way and you get 0 or 1. Its simplest kind of state has a number for 0 and a number for 1, called amplitudes, and they set the chances. An amplitude can be negative, so two of them can cancel each other out. The two numbers for a coin under your hand can only add up, because a chance is never negative.
+
+</Idea>
 
 </Depth>
 
@@ -62,12 +89,53 @@ Now let a fair coin flip set the qubit to $|0\rangle$ or $|1\rangle$. One Hadama
 
 </Depth>
 
-<Lab title="Flip a random bit" intro="Set the chance of 1 and flip once to see your vector change when you look, then flip hundreds and compare each count with its dashed line." model={["Classical demo", "Sampled from ideal model"]}>
+<Lab title="Flip a random bit" model={["Classical demo", "Sampled from ideal model"]}
+  goal={'Find out what one flip tells you about the chances, and what many flips tell you.'}
+  start={'Make a guess, then press "Flip once".'}
+  help={{
+    do: [
+      'Press "Flip once". Under "Last flip, after you look", read what the chances are for you now.',
+      'Press "Flip 100" a few times. How close does each pile get to its dashed line?',
+      'Move "Chance of 1" to make another coin, and flip it.',
+    ],
+    see: [
+      'Each dot is one flip of a new coin with your chances. The ringed dot is the last one.',
+      'The dashed line in each pile is the count to expect: the chance times the number of flips.',
+    ],
+    learn: 'What one flip and many flips tell you about the chances of a coin.',
+    signs: [
+      'The pair of chances, such as (0.75, 0.25), is a [vector](/learn/vectors/), with the chance of 0 first.',
+      'From Core on, the lab also writes it as 0.75|0⟩ + 0.25|1⟩. The marks |0⟩ and |1⟩, called [kets](/learn/dirac-notation/), only say which chance is for 0 and which is for 1.',
+      'In the report, "give or take" is a typical size of the miss, called the standard deviation.',
+    ],
+    model: 'This is a classical demo with no qubit. Your browser draws each flip at random with the chance you set. The piles hold at most 1,000 flips. A new chance clears them.',
+    answer: 'One flip shows 0 or 1 and does not tell you the chances. After you look, your chance for what you saw is 1. With many flips, the share of 1s usually gets close to the chance of 1, even when the count misses the expected count.',
+  }}>
   <Guess {...guess} />
-  <TrySteps steps={[
-    'Press "Flip once". In "Last flip, after you look", one chance is now 1 and the other is 0.',
-    'Press "Flip 100" a few times.',
-    'Look at each pile and its dashed line. How close do they get?',
-  ]} />
   <RandomBit />
+</Lab>
+
+<Lab title="Give each person the right chances" model={["Classical demo", "Sampled from ideal model"]}
+  goal={'One coin lies covered, and three people know different things about it. Find the chance of 1 that is right for each of them.'}
+  start={'Set the three sliders, then press "Play 2000 rounds".'}
+  help={{
+    do: [
+      'Read what each person knows, and set each slider to the chance of 1 you would give that person.',
+      'Press "Play 2000 rounds". Each bar fills up to show how often the coin was 1.',
+      'Where a bar and the thin line differ, move that slider.',
+    ],
+    see: [
+      'In every round a fair coin is thrown again and covered.',
+      'A bar counts only the rounds in which that person knew the same as now.',
+      'The thin line in a bar is your slider.',
+    ],
+    learn: 'How what you know changes the chances you should give.',
+    signs: [
+      'The chance of 1 is how likely the coin shows 1, given what that person knows.',
+      'From Core on, each chance also appears as a pair, such as 0.2|0⟩ + 0.8|1⟩. The [kets](/learn/dirac-notation/) |0⟩ and |1⟩ only say which chance is for 0 and which is for 1.',
+    ],
+    model: 'The coin is fair. The friend names the side the coin shows 8 times in 10, whatever the side. The round on screen shows 1, and the friend said 1. Your browser draws 2,000 rounds at random. A slider is right when it is at the exact chance.',
+    answer: 'Ann looked, so for her the chance of 1 is 100%. Ben knows nothing, so for him it is 50%. Cy heard "1" from a friend who is right 8 times in 10, so for him it is 80%. One coin has three right answers, because each person knows something different.',
+  }}>
+  <ThreePeople />
 </Lab>

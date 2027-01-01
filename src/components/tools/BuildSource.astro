@@ -1,0 +1,77 @@
+---
+// Build the source: the reader is the spy who makes the pairs, and looks for a source that passes both checks.
+import { room } from '../../lib/room.ts';
+import { NAMES, START, START_JARS, TOTAL, reports } from '../../lib/learn/bbm92.ts';
+const METERS = [['z', 'Z bits that differ', '0%'], ['x', 'X bits that differ', '0%'], ['knows', 'You know, per key bit', '0 bit']];
+---
+<qce-build-source class="tool">
+  <div class="jars">
+    {NAMES.map((name, i) => <div class="jar" role="group" aria-label={`Pairs in ${name}`}>
+      <span class="name">|{name}⟩: <b data-count={i}>{START_JARS[i]}</b></span>
+      <span class="dots" aria-hidden="true">{Array.from({ length: TOTAL }, (_, n) => <i data-dot={i} class:list={{ on: n < START_JARS[i] }}></i>)}</span>
+      {i ? <span class="moves">
+        <button type="button" data-jar={i} data-by="-1" aria-label={`Take a pair out of ${name}`}>−</button>
+        <button type="button" data-jar={i} data-by="1" aria-label={`Put a pair into ${name}`}>+</button>
+      </span> : <span class="rest">holds the rest</span>}
+    </div>)}
+  </div>
+  <dl class="meters">
+    {METERS.map(([key, label, start]) => <div>
+      <dt>{label}</dt>
+      <dd><span class="bar" aria-hidden="true"><span data-bar={key}></span></span><b data-value={key}>{start}</b></dd>
+    </div>)}
+  </dl>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{START}</p>
+</qce-build-source>
+
+<script>
+  import { START_JARS, bits, fooled, meters, move, percent, report, type Jars } from '../../lib/learn/bbm92.ts';
+
+  class BuildSource extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const all = <T extends Element>(s: string) => [...this.querySelectorAll<T>(s)];
+      let jars: Jars = START_JARS, done = false;
+      all<HTMLButtonElement>('[data-jar]').forEach((button) => button.addEventListener('click', () => {
+        const next = move(jars, +button.dataset.jar!, +button.dataset.by! as 1 | -1);
+        if (next === jars) return;
+        jars = next;
+        done ||= fooled(jars);
+        jars.forEach((n, i) => {
+          $(`[data-count="${i}"]`).textContent = String(n);
+          all(`[data-dot="${i}"]`).forEach((dot, k) => dot.classList.toggle('on', k < n));
+        });
+        const m = meters(jars);
+        for (const [key, share, text] of [['z', m.z, percent(m.z)], ['x', m.x, percent(m.x)], ['knows', m.knows, `${bits(m.knows)} bit`]] as const) {
+          $<HTMLElement>(`[data-bar="${key}"]`).style.width = `${share * 100}%`;
+          $(`[data-value="${key}"]`).textContent = text;
+        }
+        $('.tool-readout').textContent = report(jars, done);
+      }));
+    }
+  }
+  if (!customElements.get('qce-build-source')) customElements.define('qce-build-source', BuildSource);
+</script>
+
+<style>
+  .jars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); width: 100%; max-width: 36rem; justify-self: center }
+  .jar { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: var(--s2); min-width: 0; padding: var(--s2); border: 1.5px solid var(--rule); border-radius: var(--r) var(--r) calc(var(--r) * 3) calc(var(--r) * 3); background: var(--paper); text-align: center }
+  .name { font: 500 var(--text-m) var(--mono) }
+  .dots { display: grid; grid-template-columns: repeat(4, .75rem); gap: .3rem }
+  i { width: .75rem; height: .75rem; border-radius: 50%; border: 1.5px solid var(--rule) }
+  i.on { border-color: var(--quantum); background: var(--quantum) }
+  .moves { display: flex; gap: var(--s2) }
+  .moves button { min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 1.5px solid var(--ink); border-radius: var(--r); background: transparent; color: var(--ink); font: 600 var(--text-l) var(--mono); cursor: pointer }
+  .moves button:hover { background: var(--ink); color: var(--paper) }
+  .rest { display: grid; place-items: center; min-height: 2.75rem; font-size: var(--text-xs); color: var(--ink-2) }
+  .meters { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin: 0; width: 100%; max-width: 36rem; justify-self: center }
+  dt { font-size: var(--text-s); color: var(--ink-2) }
+  dd { display: flex; align-items: center; gap: var(--s2); margin: 0 }
+  .bar { flex: 1; height: .75rem; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper); overflow: hidden }
+  .bar span { display: block; width: 0; height: 100%; background: var(--signal) }
+  dd b { min-width: 8ch; text-align: right; font: 600 var(--text-s) var(--mono); white-space: nowrap }
+  @container (min-width: 34rem) { .jars { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+  @media (forced-colors: active) {
+    i.on, .bar span { background: CanvasText; border-color: CanvasText }
+  }
+</style>

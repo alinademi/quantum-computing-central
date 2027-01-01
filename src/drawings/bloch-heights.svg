@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle class="quiet" cx="45" cy="45" r="36"/>
+<path class="copper" d="M24 16H66"/><path class="teal" d="M9 45H81"/><path d="M24 74H66"/>
+<text x="118" y="20">mostly 0</text><text x="118" y="49">half, half</text><text x="118" y="78">mostly 1</text>
+</svg>

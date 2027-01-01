@@ -1,0 +1,126 @@
+---
+// The controlled-phase circuit with its three angles left to the reader. One clock hand per basis state; a ring marks the goal.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { DIAL, GOALS, NAMES, START, deg, matched, report, reports, turns } from '../../lib/learn/controlled-gates.ts';
+const id = stableId('obp-', Astro.url.pathname);
+const now = turns(START.a, START.b, START.g), ok = matched(START.goal, START.a, START.b, START.g);
+const DIALS = [['a', 'α, on the control'], ['b', 'β, on the target'], ['g', 'γ, between the CNOTs']] as const;
+---
+<qce-one-box-phase class="tool">
+  <div class="cols">
+    <div class="picture">
+      <svg class="circuit" viewBox="0 0 320 84" role="img" aria-label="Circuit: a turn by α on the control and by β on the target, CNOT, a turn by γ on the target, CNOT.">
+        <text x="0" y="24">control</text><text x="0" y="68">target</text>
+        <path class="wire" d="M56 20H320M56 64H320" />
+        <path class="wire ink" d="M160 20V72M272 20V72" />
+        <g class="gate"><rect x="72" y="6" width="32" height="28" /><rect x="72" y="50" width="32" height="28" /><rect x="200" y="50" width="32" height="28" /></g>
+        <g class="angle"><text x="88" y="25">α</text><text x="88" y="69">β</text><text x="216" y="69">γ</text></g>
+        {[160, 272].map((x) => <><circle class="dot" cx={x} cy="20" r="5" /><path class="wire ink" d={`M${x - 8} 64H${x + 8}`} /><circle class="ring" cx={x} cy="64" r="8" /></>)}
+      </svg>
+      <ul class="boxes">
+        {NAMES.map((n, i) => (
+          <li data-ok={String(ok[i])}>
+            <b>{n}</b>
+            <svg viewBox="-24 -24 48 48" aria-hidden="true">
+              <circle class="face" r="19" />
+              <path class="zero" d="M15 0H19" />
+              <circle class="want" r="4.5" cx="19" transform={`rotate(${i === 3 ? -START.goal : 0})`} />
+              <path class="hand" d="M0 0H19" transform={`rotate(${-now[i]})`} />
+              <circle class="hub" r="2" />
+            </svg>
+            <span><span class="visually-hidden">turned </span><span data-now>{deg(now[i])}</span></span>
+            <span class="wanted">want <span data-want>{deg(i === 3 ? START.goal : 0)}</span></span>
+            <span class="ok">match</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="side">
+      <div class="group">
+        <span class="label" id={`${id}-goal`}>Turn box 11 by</span>
+        <div class="presets" role="group" aria-labelledby={`${id}-goal`}>
+          {GOALS.map((g) => <button type="button" data-goal={g} aria-pressed={g === START.goal ? 'true' : 'false'}>{deg(g)}</button>)}
+        </div>
+      </div>
+      {DIALS.map(([n, label]) => (
+        <div class="group">
+          <div class="row"><label for={`${id}-${n}`}>{label}</label><output for={`${id}-${n}`}>{deg(START[n])}</output></div>
+          <input id={`${id}-${n}`} name={n} type="range" {...DIAL} value={START[n]} aria-valuetext={deg(START[n])} />
+        </div>
+      ))}
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{report(START.goal, START.a, START.b, START.g)}</p>
+</qce-one-box-phase>
+
+<script>
+  import { FEEDS, START, deg, matched, report, turns } from '../../lib/learn/controlled-gates.ts';
+
+  class OneBoxPhase extends HTMLElement {
+    connectedCallback() {
+      const goals = [...this.querySelectorAll<HTMLButtonElement>('[data-goal]')], words = this.querySelector('.tool-readout')!;
+      const input = (n: string) => this.querySelector<HTMLInputElement>(`[name="${n}"]`)!, a = input('a'), b = input('b'), g = input('g');
+      const boxes = [...this.querySelectorAll<HTMLElement>('.boxes li')];
+      let goal: number = START.goal;
+      const show = () => {
+        const now = turns(+a.value, +b.value, +g.value), ok = matched(goal, +a.value, +b.value, +g.value);
+        for (const s of [a, b, g]) {
+          s.setAttribute('aria-valuetext', deg(+s.value));
+          s.parentElement!.querySelector('output')!.textContent = deg(+s.value);
+        }
+        boxes.forEach((box, i) => {
+          box.dataset.ok = String(ok[i]);
+          box.querySelector('.hand')!.setAttribute('transform', `rotate(${-now[i]})`);
+          box.querySelector('.want')!.setAttribute('transform', `rotate(${i === 3 ? -goal : 0})`);
+          box.querySelector('[data-now]')!.textContent = deg(now[i]);
+          box.querySelector('[data-want]')!.textContent = deg(i === 3 ? goal : 0);
+        });
+        words.textContent = report(goal, +a.value, +b.value, +g.value);
+      };
+      const feed = (n: keyof typeof FEEDS) => boxes.forEach((box, i) => box.toggleAttribute('data-fed', (FEEDS[n] as readonly number[]).includes(i)));
+      for (const s of [a, b, g]) {
+        s.addEventListener('input', () => { feed(s.name as keyof typeof FEEDS); show(); });
+        s.addEventListener('focus', () => feed(s.name as keyof typeof FEEDS));
+      }
+      goals.forEach((p) => p.addEventListener('click', () => { goal = +p.dataset.goal!; goals.forEach((o) => o.setAttribute('aria-pressed', String(o === p))); show(); }));
+      show();
+    }
+  }
+  if (!customElements.get('qce-one-box-phase')) customElements.define('qce-one-box-phase', OneBoxPhase);
+</script>
+
+<style>
+  .cols, .side, .picture { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); min-width: 0; align-content: start }
+  .circuit { display: block; width: 100%; max-width: 26rem; margin-inline: auto }
+  text { font: 500 13px var(--sans); fill: var(--ink-2) }
+  .angle text { font: 500 16px var(--mono); fill: var(--ink); text-anchor: middle }
+  .wire { fill: none; stroke: var(--rule); stroke-width: 1.5 }
+  .wire.ink { stroke: var(--ink-2) }
+  .gate { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.5 }
+  .dot { fill: var(--ink-2) }
+  .ring { fill: none; stroke: var(--ink-2); stroke-width: 1.5 }
+  .boxes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s1); margin: 0; padding: 0; list-style: none }
+  .boxes li { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; min-width: 0; margin: 0; padding: var(--s2) 0; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper); font-size: var(--text-xs); color: var(--ink-2); outline: 0 solid var(--ink); outline-offset: -3px }
+  .boxes li[data-fed] { outline-width: 2px }
+  .boxes b { font: 500 1rem var(--mono); color: var(--ink) }
+  .boxes svg { display: block; width: 100%; max-width: 4.5rem }
+  [data-now] { font: 500 1rem var(--mono); color: var(--ink) }
+  .wanted { display: grid; justify-items: center }
+  .face { fill: none; stroke: var(--rule); stroke-width: 1 }
+  .zero { stroke: var(--rule); stroke-width: 1 }
+  .hand { stroke: var(--signal); stroke-width: 2.5; stroke-linecap: round }
+  .hub { fill: var(--signal) }
+  .want { fill: none; stroke: var(--ink); stroke-width: 1.3 }
+  .ok { font-weight: 600; color: var(--ink); visibility: hidden }
+  [data-ok="true"] .ok { visibility: visible }
+  .group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); min-width: 0 }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--s2) }
+  .presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.2rem, 1fr)); gap: var(--s2); max-width: 24rem }
+  .presets button { min-height: 2.75rem; padding: 0; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 1rem var(--sans); cursor: pointer }
+  .presets button:hover { border-color: var(--ink) }
+  .presets button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+  @container (max-width: 15rem) { .boxes { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: var(--s5) } }
+  @media (forced-colors: active) { .wire, .gate, .ring, .face, .zero, .hand, .want { stroke: CanvasText } .dot, .hub, text { fill: CanvasText } .gate { fill: Canvas } }
+</style>

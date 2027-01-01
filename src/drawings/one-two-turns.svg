@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path class="copper" d="M52 24a18 18 0 1 0 6 13m-1 -9l1 9l7 -6"/>
+<path class="teal" d="M122 24a18 18 0 1 0 6 13m-1 -9l1 9l7 -6"/>
+<text x="40" y="43">1</text>
+<text x="110" y="43">2</text>
+<text x="40" y="78">minus sign</text>
+<text x="110" y="78">as before</text>
+</svg>

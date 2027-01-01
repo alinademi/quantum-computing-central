@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path d="M16 28H34M62 28H144M16 66H144"/>
+<rect class="copper" x="34" y="14" width="28" height="28" rx="5"/><text x="48" y="32">H</text>
+<circle class="teal fill" cx="106" cy="28" r="5"/><circle class="teal" cx="106" cy="66" r="10"/><path class="teal" d="M106 28V76M96 66H116"/>
+<text x="48" y="58">split</text><text x="134" y="50">flip</text>
+</svg>

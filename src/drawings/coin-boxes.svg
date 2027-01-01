@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<circle class="copper" cx="32" cy="45" r="18"/><text x="32" y="49">coin</text>
+<path d="M51 39L98 25M51 51L98 65"/>
+<rect x="102" y="8" width="34" height="32" rx="4"/><rect x="102" y="50" width="34" height="32" rx="4"/>
+<circle class="copper fill" cx="119" cy="24" r="7"/><circle class="copper fill" cx="119" cy="66" r="7"/>
+</svg>

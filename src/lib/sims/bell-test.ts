@@ -219,8 +219,9 @@ const sval = (s: number) => { const v = +s.toFixed(2); return `${v < 0 ? '−' :
 /** The longest report these settings can lead to: every number wide and rounded, so each percent says "about". */
 export const longest = (model: Model, d: Dials): string => report(model, d, { n: 999, won: 998, pairs: PAIRS.map(() => ({ n: 999, won: 998 })), aZero: 998, bZero: 998 });
 
-/** What the readout says: the start, the dials, the rounds so far, the exact prediction and the classical limit. */
-export function report(model: Model, d: Dials, tally: Tally, playing = false): string {
+/** What the readout says: the start, the dials, the rounds so far, the exact prediction and the classical limit.
+ *  While a dial is held there are no rounds: their place is filled by what each question pair is predicted to give. */
+export function report(model: Model, d: Dials, tally: Tally, playing = false, held = false): string {
   const n = tally.n, p = winChance(model, d), over = p > CLASSICAL_MAX + 1e-9, under = p < CLASSICAL_MAX - 1e-9;
   // A prediction just over or just under the classical limit must not round to the limit itself.
   const side = over ? 'just over' : under ? 'just under' : '';
@@ -233,13 +234,16 @@ export function report(model: Model, d: Dials, tally: Tally, playing = false): s
   const pred = model === 'quantum'
     ? `Born rule prediction: ${chance} (${s})${Math.abs(p - TSIRELSON) < 1e-9 ? ', the most any quantum strategy can reach' : over ? ', above the classical limit' : ', not above the classical limit. Try the best angles'}.`
     : `This model's chance: ${chance} (${s}).`;
+  const each = PAIRS.map(([x, y]) => pairWin(model, d, x, y)), even = each.every((v) => Math.abs(v - each[0]) < 1e-9);
+  const silent = 'In this model each side alone answers 0 with chance 50%, whatever the other dial is, so no message passes.';
+  if (held) return `${who} ${dials} ${pred} ${LIMIT_NOTE} Predicted chance to win, by question pair: ${PAIRS.map(([x, y], i) => `${x},${y}: ${shown(each[i])}`).join('; ')}.` +
+    ` ${model === 'quantum' ? `${silent} Let go, and new rounds play: each adds one dot to one of the four boxes above, one box for each pair of questions.` : 'Let go, and new rounds play.'}`;
   if (!n) return `${who} ${dials} ${pred} ${LIMIT_NOTE} ${playing ? 'Playing rounds…' : 'Press Play to run rounds.'}`;
   const won = `Won ${num(tally.won)} of ${num(n)} rounds (${shown(tally.won / n)}).`;
-  const each = PAIRS.map(([x, y]) => pairWin(model, d, x, y)), even = each.every((v) => Math.abs(v - each[0]) < 1e-9);
   const pairs = `Won by question pair${even ? `, each predicted ${shown(each[0])}` : ''}: ` + PAIRS.map(([x, y], i) =>
     `${x},${y}: ${num(tally.pairs[i].won)} of ${num(tally.pairs[i].n)}${even ? '' : ` (predicted ${shown(each[i])})`}`).join('; ') + '.';
   const alone = model === 'quantum'
-    ? ` In this model each side alone answers 0 with chance 50%, whatever the other dial is, so no message passes. In these rounds Alice answered 0 in ${shown(tally.aZero / n)} and Bob in ${shown(tally.bZero / n)}; these shares alone do not prove that no message passes.`
+    ? ` ${silent} In these rounds Alice answered 0 in ${shown(tally.aZero / n)} and Bob in ${shown(tally.bZero / n)}; these shares alone do not prove that no message passes.`
     : '';
   return `${who} ${dials} ${won} ${pred} ${LIMIT_NOTE} ${pairs}${alone}`;
 }

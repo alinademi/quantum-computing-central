@@ -1,23 +1,52 @@
 ---
 description: "Prepare two qubits, apply a controlled flip, and compare separate and entangled outputs."
-answer: "CNOT flips the target qubit when the control is |1⟩, without measuring the control. On some product inputs it creates entanglement."
+answer: "CNOT flips the target qubit when the control is 1, and leaves it when the control is 0. It does not measure the control, and a second CNOT undoes it. With some starts it entangles the two qubits."
+hook: "One qubit decides whether another one flips. What happens when the first one could still give 0 or 1?"
 myth:
-  claim: "CNOT measures its control or copies an arbitrary quantum state."
-  truth: "It measures nothing, and it can be undone (it is unitary). With the target in 0 it copies only a control that is exactly 0 or 1. A control in a superposition of 0 and 1 becomes entangled with the target instead."
+  claim: "CNOT looks at the control and copies it onto the target."
+  truth: "CNOT measures nothing, and you can undo it. With the target at 0, it copies a control that is surely 0 or surely 1. A control that could give either one becomes entangled with the target instead, and then neither qubit has a state of its own."
 ---
 import Depth from '../../components/stop/Depth.astro';
 import Lab from '../../components/stop/Lab.astro';
 import GateLab from '../../components/tools/GateLab.astro';
+import CnotBoxes from '../../components/tools/CnotBoxes.astro';
 import { lab, guess } from '../../lib/sims/cnot.ts';
 import Guess from '../../components/stop/Guess.astro';
+import Idea from '../../components/stop/Idea.astro';
+import SwitchFlips from '../../drawings/switch-flips.svg';
+import BothSame from '../../drawings/both-same.svg';
 
 <Depth level="kid">
 
-Imagine two switches. The first tells a machine whether to flip the second. If the first is off, nothing changes. If the first is on, the second flips. The classical rule uses the value of the first switch without changing it. Running it twice puts both switches back where they started.
+<Idea title="One switch decides if the other flips" art={SwitchFlips}>
 
-Here is where the picture breaks: a quantum switch has a wave-like description for its possible results. Start the first in a wave with equal contributions for 0 and 1 and the second in 0, and the machine links the pair. This link is called entanglement. When measured in the 0/1 test they always agree, but either pair can come out. The two outputs agree in this test, but the pair is one quantum state, not a pair of independent copies of the first switch. A quantum control can also change even when its 0/1 odds stay the same.
+Take two light switches. If the first one is off, nothing happens to the second. If the first one is on, the second one flips. The first switch stays as it was.
 
-The lab calls the machine a CNOT gate, the first switch the control and the second the target. It writes states as [kets](/learn/dirac-notation/): |00⟩ is both at 0, control first, and |+⟩ is that equal wave for 0 and 1. The numbers of the wave are called [amplitudes](/learn/superposition/). The menus also have −, with the part for 1 upside down, and +i and −i, with that part a quarter turn ahead or behind. A matrix row is one row of the table of numbers that describes a gate. You can follow the steps without it.
+</Idea>
+
+<Idea title="The CNOT gate does this with qubits">
+
+The gate is called CNOT. The first qubit is the control and the second is the target. Run CNOT twice and both qubits are back where they started.
+
+</Idea>
+
+<Idea title="A control that could be 0 or 1" art={BothSame}>
+
+A qubit can be in a wave with equal parts for 0 and 1. Start the control like that and the target at 0, and run CNOT. Now measure both. You get two zeros or two ones, by chance, and they always agree.
+
+</Idea>
+
+<Idea title="The two qubits now share one state">
+
+The link between them is called [entanglement](/learn/entanglement/). The pair is one quantum state. The target did not get a separate copy of the control, and nothing was measured on the way.
+
+</Idea>
+
+<Idea title="The control can change too">
+
+The first light switch always stays as it was. A quantum control can end up changed, even when its chances of reading 0 and 1 stay just as they were.
+
+</Idea>
 
 </Depth>
 
@@ -25,7 +54,7 @@ The lab calls the machine a CNOT gate, the first switch the control and the seco
 
 CNOT is a two-qubit gate with an ordered control and target. For input 00 or 01 it does nothing; 10 becomes 11 and 11 becomes 10. The control is not measured and its own 0/1 measurement probabilities are unchanged, but its quantum state can change. Apply the same gate twice and it undoes itself.
 
-Prepare the control in |+⟩ and the target in |0⟩. Together they are (|00⟩ + |10⟩)/√2. CNOT acts on each part: 00 stays and 10 becomes 11. The result is a Bell state, (|00⟩ + |11⟩)/√2, which is [entangled](/learn/entanglement/). Its equal amplitudes for 00 and 11 give either result with equal chance. The two qubits no longer have separate pure states. The lab also shows the concurrence, a number from 0 (not entangled) to 1 (as entangled as two qubits can be).
+Prepare the control in |+⟩ and the target in |0⟩. Together they are (|00⟩ + |10⟩)/√2. CNOT acts on each part: 00 stays and 10 becomes 11. The result is a Bell state, (|00⟩ + |11⟩)/√2, which is [entangled](/learn/entanglement/). Its equal amplitudes for 00 and 11 give either result with equal chance. The two qubits no longer have separate pure states. The lab "Run CNOT twice, step by step" also shows the concurrence, a number from 0 (not entangled) to 1 (as entangled as two qubits can be).
 
 Now change the target. If it starts in |+⟩, flipping it changes nothing, so the pair stays as it was. If it starts in |−⟩ = (|0⟩ − |1⟩)/√2, flipping it only gives a minus sign. That sign lands on the part where the control is 1, so the control turns from |+⟩ into |−⟩ while the target stays |−⟩. Neither case gives entanglement: it depends on the input, not merely the gate.
 
@@ -37,15 +66,59 @@ For basis states $|a,b\rangle$, CNOT maps $|a,b\rangle\mapsto|a,a\oplus b\rangle
 
 By linearity, starting with $|+\rangle|0\rangle$ gives $(|00\rangle+|11\rangle)/\sqrt2$, an entangled Bell state: each qubit alone has the reduced state $I/2$ ([partial trace](/learn/partial-trace/)), so measuring one qubit alone gives 50/50 in every basis. In contrast $|+\rangle|+\rangle$ is unchanged since X has eigenvalue +1 on the target. A [multi-qubit state](/learn/multi-qubit/) cannot in general be expressed as a product. The [Pauli X gate](/learn/pauli/) is applied coherently in the control-one branch. The target $|{-}\rangle$ is an X eigenstate with eigenvalue −1, so CNOT maps $|+\rangle|{-}\rangle$ to $|{-}\rangle|{-}\rangle$: the phase is kicked back onto the control, whose 0/1 probabilities do not change.
 
-More generally for normalized product input $(a|0\rangle+b|1\rangle)(u|0\rangle+v|1\rangle)$, the output coefficients in row-major order are $(au,av,bv,bu)$. Put the four coefficients of a pure two-qubit state in a 2×2 matrix $M$, with one row for each control value and one column for each target value. The state is a product exactly when $M_{jk}=x_jy_k$ for some $x$ and $y$, that is when $M$ has rank 1, or $\det M=0$. The lab's pure-state concurrence is $C=2|\det M|$. The rows $r_0,r_1$ of $M$ satisfy $\|r_0\|^2+\|r_1\|^2=1$, so $|\det M|\le\|r_0\|\|r_1\|\le1/2$, and $C$ ranges from 0 (product) to 1 (maximally entangled).
+More generally for normalized product input $(a|0\rangle+b|1\rangle)(u|0\rangle+v|1\rangle)$, the output coefficients in row-major order are $(au,av,bv,bu)$. Put the four coefficients of a pure two-qubit state in a 2×2 matrix $M$, with one row for each control value and one column for each target value. The state is a product exactly when $M_{jk}=x_jy_k$ for some $x$ and $y$, that is when $M$ has rank 1, or $\det M=0$. The pure-state concurrence in the lab "Run CNOT twice, step by step" is $C=2|\det M|$. The rows $r_0,r_1$ of $M$ satisfy $\|r_0\|^2+\|r_1\|^2=1$, so $|\det M|\le\|r_0\|\|r_1\|\le1/2$, and $C$ ranges from 0 (product) to 1 (maximally entangled).
 
-For the output above, $C=2|ab(u^2-v^2)|$. Thus CNOT entangles this product input exactly if $a,b\ne0$ and the target is not an X eigenstate ($u\ne\pm v$). The lab uses a finite set of pure inputs and a numerical zero tolerance of $10^{-10}$.
+For the output above, $C=2|ab(u^2-v^2)|$. Thus CNOT entangles this product input exactly if $a,b\ne0$ and the target is not an X eigenstate ($u\ne\pm v$). That lab uses a finite set of pure inputs and a numerical zero tolerance of $10^{-10}$.
 
 With target $|0\rangle$ the gate copies the control only if the control is $|0\rangle$ or $|1\rangle$ (up to a global phase). It does not copy arbitrary unknown qubits: the Bell-state output for $|+\rangle|0\rangle$ is not $|+\rangle|+\rangle$.
 
 </Depth>
 
-<Lab title="Control a flip" intro="Start with control |+⟩ and target |0⟩. Step through one CNOT, then a second one, and follow the amplitudes. Then try the other inputs." model={["Exact simulation", "Sampled from ideal model"]}>
+<Lab title="Fill four boxes and run CNOT" model="Exact simulation" notShown="Arrows of other lengths, and arrows turned by other angles than up and down."
+  goal={'Use box 10 or box 11, and still make the bottom row the same as the top row.'}
+  start={'Press box "00" and watch both rows.'}
+  help={{
+    do: [
+      'Press a box to change it: plus, then minus, then empty.',
+      'Compare the two rows and read the sentence under them.',
+      'Use box "10" or "11" and try to keep the rows alike.',
+    ],
+    see: [
+      'The top row is before CNOT, the bottom row after. The crossed wires show the two boxes that trade.',
+      'A box is one answer of the pair, control first. Arrow up is a plus, arrow down a minus.',
+      'All arrows are equally long, so all full boxes have the same chance.',
+    ],
+    learn: 'Which states CNOT leaves as they were.',
+    signs: [
+      '00, 01, 10 and 11 are the results of the two qubits, with the control first. A box holds the [amplitude](/learn/superposition/) of its result.',
+    ],
+    answer: 'CNOT only trades boxes 10 and 11. The state stays the same when these two hold the same thing. It also stays when they hold opposite arrows and boxes 00 and 01 are empty, because a minus sign on the whole state can never be seen.',
+  }}>
+  <CnotBoxes />
+</Lab>
+
+<Lab title="Run CNOT twice, step by step" model={["Exact simulation", "Sampled from ideal model"]}
+  goal={'Find out when one CNOT links the two qubits, and what a second one does.'}
+  start={'Make a guess, then press "Next".'}
+  help={{
+    do: [
+      'Press "Next" to run one CNOT, and again for the second.',
+      'Pick another "Control q0" and "Target q1" and do it again.',
+      'At step 2, read the line "Entangled?".',
+    ],
+    see: [
+      'The lines q0 and q1 are the control and the target. The shaded column is the gate you just ran.',
+      'Below are the four results with their amplitude and chance, control first.',
+    ],
+    learn: 'How one gate can link two qubits, and when it does not.',
+    signs: [
+      '|00⟩ is a [ket](/learn/dirac-notation/): both qubits are 0, control first. |+⟩ is a wave with equal parts for 0 and 1.',
+      'The menus also have −, with the part for 1 upside down, and +i and −i, with that part a quarter turn ahead or behind.',
+      'The numbers of the wave are called [amplitudes](/learn/superposition/). A matrix row is one row of the table of numbers of a gate.',
+      'Concurrence is a number from 0, not entangled, to 1, as entangled as two qubits can be.',
+    ],
+    answer: 'The second CNOT always brings the start back. One CNOT links the two qubits when the control is +, −, +i or −i and the target is 0 or 1. With any other start here it does not.',
+  }}>
   <Guess {...guess} />
   <GateLab id="cnot" lab={lab} />
 </Lab>

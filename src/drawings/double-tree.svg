@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<path d="M29 35L73 22M29 37L73 50M87 18L129 11M87 23L129 27M87 50L129 43M87 55L129 59"/>
+<circle class="teal fill" cx="22" cy="36" r="7"/>
+<circle class="teal fill" cx="80" cy="20" r="7"/><circle class="teal fill" cx="80" cy="52" r="7"/>
+<circle class="teal fill" cx="136" cy="10" r="6"/><circle class="teal fill" cx="136" cy="27" r="6"/><circle class="teal fill" cx="136" cy="44" r="6"/><circle class="teal fill" cx="136" cy="61" r="6"/>
+<text x="22" y="84">1</text><text x="80" y="84">2</text><text x="136" y="84">4</text>
+</svg>

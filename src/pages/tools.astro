@@ -1,14 +1,16 @@
 ---
-// Two small tools: four views of a state and gate golf.
+// Two small exercises with gates: four views of a state and gate golf.
 import Layout from '../layouts/Layout.astro';
 import PageTop from '../components/site/PageTop.astro';
 import JumpLinks from '../components/site/JumpLinks.astro';
 import Lab from '../components/stop/Lab.astro';
 import StateViews from '../components/tools/StateViews.astro';
 import GateGolf from '../components/tools/GateGolf.astro';
+import { link } from '../components/site/nav.ts';
+const title = link('/tools/').label;
 ---
-<Layout title="Tools" description="Two small quantum tools: see one qubit state as words, ket, density matrix and circuit, and play gate golf to reach a target state with the fewest gates.">
-  <PageTop title="Tools">
+<Layout title={title} description="Two small exercises with quantum gates: see one qubit state as words, ket, density matrix and circuit, and play gate golf to reach a target state with the fewest gates.">
+  <PageTop title={title}>
     <p class="label" slot="label">Try it</p>
     <p class="answer">See one state four ways. Then reach a target state with as few gates as you can.</p>
   </PageTop>

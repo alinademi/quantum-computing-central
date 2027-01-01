@@ -1,0 +1,86 @@
+---
+// E91 in hundreds of pairs: a spy on half of them, and the score still passes 2. The wrong key bits tell.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { BATCH, SHARE_NAMES, START, reports } from '../../lib/learn/e91.ts';
+const id = stableId('sp-', Astro.url.pathname);
+---
+<qce-spy-score class="tool">
+  <div class="spy">
+    <span class="label" id={`${id}-s`}>Pairs the spy reads</span>
+    <div class="three" role="group" aria-labelledby={`${id}-s`}>
+      {SHARE_NAMES.map((name, i) => <button type="button" data-spy={i} aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>)}
+    </div>
+  </div>
+  <button type="button" class="btn btn-sm" data-many>Send {BATCH} pairs</button>
+  <svg viewBox="0 0 320 56" aria-hidden="true">
+    <path class="axis" d="M10 30H310" />
+    <path class="tick" d="M10 24V36M160 16V44M222.1 16V44M310 24V36" />
+    <text x="10" y="54">0</text>
+    <text x="156" y="12">2</text>
+    <text x="232" y="12">2.83</text>
+    <text x="310" y="54">4</text>
+    <text x="72" y="54">score</text>
+    <path class="past" data-past d="" />
+    <circle class="now" data-now r="7" cy="30" cx="10" visibility="hidden" />
+  </svg>
+  <p class="bits"><span class="label">Wrong key bits</span> <b data-wrong>0 of 0</b></p>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{START}</p>
+</qce-spy-score>
+
+<script>
+  import { SHARES, START, fresh, report, score, send } from '../../lib/learn/e91.ts';
+
+  class SpyScore extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const spies = [...this.querySelectorAll<HTMLButtonElement>('[data-spy]')];
+      let spied: number = 0, run = fresh(), past: number[] = [];
+      const x = (s: number) => 10 + 75 * s;
+      const show = (text: string) => {
+        const s = score(run);
+        $('[data-now]').setAttribute('cx', String(x(s ?? 0)));
+        $('[data-now]').setAttribute('visibility', s === null ? 'hidden' : 'visible');
+        $('[data-past]').setAttribute('d', past.map((p) => `M${x(p).toFixed(1)} 23v14`).join(''));
+        $('[data-wrong]').textContent = `${run.wrong} of ${run.bits}`;
+        $('.tool-readout').textContent = text;
+      };
+      $('[data-many]').addEventListener('click', () => {
+        const before = score(run);
+        if (before !== null) past = [...past, before].slice(-8);
+        run = send(run, spied, Math.random);
+        show(report(run, spied));
+      });
+      spies.forEach((b, i) => b.addEventListener('click', () => {
+        spied = SHARES[i];
+        spies.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        run = fresh(); past = [];
+        show(START);
+      }));
+    }
+  }
+  if (!customElements.get('qce-spy-score')) customElements.define('qce-spy-score', SpyScore);
+</script>
+
+<style>
+  .spy { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); justify-items: center; text-align: center }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); width: 100%; max-width: 24rem; justify-self: center }
+  .three button { min-width: 0; min-height: 2.75rem; justify-content: center; padding-inline: var(--s1) }
+  [data-spy] { border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 var(--text-s) var(--mono); cursor: pointer }
+  [data-spy]:hover { border-color: var(--ink) }
+  [data-spy][aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+  [data-many] { justify-self: center; justify-content: center }
+  b { font-family: var(--mono) }
+  svg { width: 100%; max-width: 26rem; height: auto; justify-self: center }
+  .axis, .tick { fill: none; stroke: var(--rule); stroke-width: 1.5 }
+  .tick { stroke: var(--ink-2) }
+  .past { fill: none; stroke: var(--quantum); stroke-width: 2; opacity: .55 }
+  .now { fill: var(--signal); stroke: var(--paper); stroke-width: 2 }
+  text { fill: var(--ink-2); font: 500 12px var(--mono); text-anchor: middle }
+  .bits { display: flex; justify-content: center; align-items: baseline; gap: var(--s3) }
+  @media (forced-colors: active) {
+    .axis, .tick, .past { stroke: CanvasText }
+    .now { fill: Highlight }
+    text { fill: CanvasText }
+  }
+</style>

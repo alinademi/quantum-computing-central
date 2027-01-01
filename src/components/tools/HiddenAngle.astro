@@ -1,0 +1,106 @@
+---
+// Find the hidden angle: the reader sends photons through a turnable filter and watches which angles still fit.
+import { stableId } from '../../lib/uid.ts';
+import { room } from '../../lib/room.ts';
+import { MAX, STEP, first, reports } from '../../lib/learn/polarization.ts';
+const id = stableId('ha-', Astro.url.pathname);
+const xy = (deg: number, r: number) => `${(160 + r * Math.cos((deg * Math.PI) / 180)).toFixed(2)} ${(168 - r * Math.sin((deg * Math.PI) / 180)).toFixed(2)}`;
+// One thin slice of the half ring per whole degree; a little over one degree wide, so no seams show.
+const slices = Array.from({ length: 180 }, (_, t) => {
+  const a = Math.max(0, t - 0.6), b = Math.min(180, t + 0.6);
+  return `M${xy(a, 124)}A124 124 0 0 0 ${xy(b, 124)}L${xy(b, 44)}A44 44 0 0 1 ${xy(a, 44)}Z`;
+});
+---
+<qce-hidden-angle class="tool">
+  <div class="cols">
+    <svg viewBox="0 0 320 190" aria-hidden="true">
+      {slices.map((d) => <path class="slice" d={d} style="--f:0.7" />)}
+      <path class="rim" d={`M${xy(0, 124)}A124 124 0 0 0 ${xy(180, 124)}L${xy(180, 44)}A44 44 0 0 1 ${xy(0, 44)}Z`} />
+      <path class="filter" data-filter d={`M160 168L${xy(0, 132)}`} />
+      <path class="secret" data-secret d="" />
+      <path class="cross" data-cross d="" />
+      {[0, 45, 90, 135, 180].map((t) => <text x={xy(t, 144).split(' ')[0]} y={+xy(t, 144).split(' ')[1] + 4}>{t}°</text>)}
+    </svg>
+    <div class="side">
+      <div class="slider">
+        <div class="row"><label for={`${id}-a`}>Your filter</label><output for={`${id}-a`}>0°</output></div>
+        <input id={`${id}-a`} type="range" min="0" max={MAX} step={STEP} value="0" aria-valuetext="0 degrees" />
+      </div>
+      <div class="tool-controls">
+        <button type="button" class="btn btn-sm" data-send="1">Send 1</button>
+        <button type="button" class="btn btn-sm" data-send="10">Send 10</button>
+        <button type="button" class="btn btn-sm btn-line" data-show data-wide="Show angle">Show angle</button>
+      </div>
+    </div>
+  </div>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports())}>{first}</p>
+</qce-hidden-angle>
+
+<script>
+  import { MAX, STEP, fit, report, send, type Count, type Tally } from '../../lib/learn/polarization.ts';
+  import { quiet } from '../../lib/quiet.ts';
+
+  const xy = (deg: number, r: number) => `${(160 + r * Math.cos((deg * Math.PI) / 180)).toFixed(2)} ${(168 - r * Math.sin((deg * Math.PI) / 180)).toFixed(2)}`;
+  const pick = () => Math.floor(Math.random() * (MAX / STEP + 1)) * STEP;
+
+  class HiddenAngle extends HTMLElement {
+    connectedCallback() {
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const slider = $<HTMLInputElement>('input'), words = $('.tool-readout'), show = $<HTMLButtonElement>('[data-show]');
+      const slices = [...this.querySelectorAll<SVGPathElement>('.slice')];
+      let secret = pick(), shown = false, tally: Tally = [], last: Count | null = null;
+
+      const turn = () => {
+        $('output').textContent = `${slider.value}°`;
+        slider.setAttribute('aria-valuetext', `${slider.value} degrees`);
+        $('[data-filter]').setAttribute('d', `M160 168L${xy(+slider.value, 132)}`);
+      };
+      const draw = () => {
+        const f = fit(tally);
+        let crosses = '';
+        f.forEach((x, t) => {
+          slices[t].style.setProperty('--f', (0.7 * x).toFixed(3));
+          if (x === 0) {
+            const [cx, cy] = xy(t, 112).split(' ').map(Number);
+            crosses += `M${cx - 5} ${cy - 5}l10 10m0 -10l-10 10`;
+          }
+        });
+        $('[data-cross]').setAttribute('d', crosses);
+        $('[data-secret]').setAttribute('d', shown ? `M160 168L${xy(secret, 132)}` : '');
+        show.textContent = shown ? 'New angle' : 'Show angle';
+        words.textContent = report(tally, last, shown ? secret : null);
+      };
+      this.querySelectorAll<HTMLButtonElement>('[data-send]').forEach((b) => b.addEventListener('click', () => {
+        ({ tally, last } = send(tally, +slider.value, secret, +b.dataset.send!, Math.random));
+        draw();
+      }));
+      show.addEventListener('click', () => {
+        if (shown) { secret = pick(); tally = []; last = null; }
+        shown = !shown;
+        draw();
+      });
+      quiet(slider, words);
+      slider.addEventListener('input', turn);
+    }
+  }
+  if (!customElements.get('qce-hidden-angle')) customElements.define('qce-hidden-angle', HiddenAngle);
+</script>
+
+<style>
+  .cols, .side { display: grid; gap: var(--s4); min-width: 0; align-content: start }
+  svg { width: 100%; max-width: 26rem; height: auto; justify-self: center }
+  .slice { fill: color-mix(in srgb, var(--quantum) calc(var(--f) * 100%), var(--paper)) }
+  .rim { fill: none; stroke: var(--rule); stroke-width: 1.5 }
+  .filter { fill: none; stroke: var(--signal); stroke-width: 4; stroke-linecap: round }
+  .secret { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 6 5 }
+  .cross { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round }
+  text { fill: var(--ink-2); font: 500 13px var(--mono); text-anchor: middle }
+  .slider { display: grid; gap: var(--s1); min-width: 0 }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s2) }
+  @container (min-width: 38rem) { .cols { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--s5) } .side { align-content: center } }
+  @media (forced-colors: active) {
+    .slice { fill: CanvasText; fill-opacity: var(--f) }
+    .rim, .secret, .cross { stroke: CanvasText }
+    .filter { stroke: Highlight }
+  }
+</style>

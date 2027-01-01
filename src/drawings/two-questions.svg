@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+<text x="92" y="18">1st</text><text x="137" y="18">2nd</text>
+<path d="M6 28H154M6 58H154"/>
+<text x="34" y="47">coin pair</text><text x="92" y="47">always</text><text x="137" y="47">half</text>
+<text x="34" y="77">Bell pair</text><text x="92" y="77">always</text><text x="137" y="77">always</text>
+<rect class="copper" x="118" y="33" width="38" height="20" rx="4"/>
+</svg>

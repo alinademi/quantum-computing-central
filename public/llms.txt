@@ -10,6 +10,6 @@
 - [Timeline](https://quantumcomputingcentral.com/timeline/): turning points in quantum computing from 1980 to now, oldest first, each with its sources.
 - [Blog](https://quantumcomputingcentral.com/blog/): notes on quantum computing.
 - [Search](https://quantumcomputingcentral.com/search/): search the lessons, the Glossary, the blog and other pages of this site.
-- [Tools](https://quantumcomputingcentral.com/tools/): see one qubit state as words, ket, density matrix and circuit, and play gate golf, which asks for the fewest gates to reach a target state.
+- [Practice with gates](https://quantumcomputingcentral.com/tools/): see one qubit state as words, ket, density matrix and circuit, and play gate golf, which asks for the fewest gates to reach a target state.
 - [FAQ](https://quantumcomputingcentral.com/faq/): answers about this site: whether it is free, who writes and checks the lessons, how they are checked, how to report a mistake, and the licenses.
 - [Sitemap](https://quantumcomputingcentral.com/sitemap.xml): every page.

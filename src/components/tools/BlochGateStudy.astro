@@ -22,7 +22,7 @@ const reports = roomReports(pauli);
   </div>
   {!pauli && <p id="angle-error" class="note" data-bad aria-live="polite"></p>}
   <canvas aria-hidden="true"></canvas>
-  <p class="tool-readout" aria-live="polite" data-room={room(reports)}>{first}</p>
+  <p class="tool-readout" aria-live="polite" data-room={room(reports)}>{first} 100 simulated shots are counted here, as zeros and ones.</p>
   <p class="note">The spheres draw the Bloch arrows of the start state and the selected state; they are not measurements. The dots below the result are simulated 0/1 measurements of fresh copies, grouped by outcome. In the amplitudes and Bloch coordinates, “≈” marks a rounded number. The ideal chance of 1 is rounded. Global phase is not visible on a Bloch sphere.</p>
 </qce-bloch-gate-study>
 <script>

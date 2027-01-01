@@ -4093,7 +4093,7 @@ test('the lesson keeps every part: data source, Not shown, Try this, myth, ids, 
   const every = ['nav[aria-label="Breadcrumb"]', '#what', '.myth', '.near', '#near-title', '.refs', '#refs-title', '.questions', '#faq-title', '.rail', 'section.next-step', '#next-title'];
   assert.deepEqual(await once(every), []);
   assert(await page.locator('main .models li').count() > 0, 'Model badge');
-  assert.match(await page.locator('main .lab').first().innerText(), /Not shown:/);
+  assert.match(await page.locator('main .lab').first().textContent(), /Not shown:/, 'In the lab, or in its How it works pop-up');
   assert.equal(await page.locator('script[type="application/ld+json"]').count(), 4);
   assert.deepEqual(await page.locator('main .rail a').allInnerTexts(), await page.locator('main h2[id]').allTextContents(), 'On this lesson lists every section');
   const lab = await page.locator('main .lab').first().evaluate(el => { const s = getComputedStyle(el), column = el.closest('article').getBoundingClientRect(); return { border: s.borderTopWidth, fill: s.backgroundColor, gap: column.width - el.getBoundingClientRect().width }; });

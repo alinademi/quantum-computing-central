@@ -86,6 +86,8 @@ const box = (x: number) => { const s = 92 * Math.abs(x); return { x: -s / 2, y: 
   th b, td b { display: block; font: 500 1rem var(--mono); color: var(--ink) }
   tbody td { padding: var(--s2) 0; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper) }
   td span { font-family: var(--mono) }
+  /* Narrow: the number always gets its own line, or only the longer "−0.50" wraps and the buttons below jump. */
+  @container (max-width: 18rem) { td span { word-spacing: 100vw } }
   svg { display: block; width: 74%; margin: 0 auto var(--s1) }
   .made { fill: var(--signal) }
   .want { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke }

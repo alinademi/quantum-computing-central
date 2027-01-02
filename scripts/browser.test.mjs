@@ -26,7 +26,7 @@ import { events, kindLabel } from '../src/lib/timeline.ts';
 const widths = [320, 390, 768, 1280];
 const levels = ['kid', 'student', 'engineer'];
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const routes = ['/', '/map/', '/mindmap/', '/words/', '/timeline/', '/faq/', '/search/', '/tools/', '/blog/', '/blog/why-learn-quantum-now/', '/blog/what-the-nist-post-quantum-standards-change/'];
+const routes = ['/', '/map/', '/mindmap/', '/words/', '/timeline/', '/faq/', '/search/', '/tools/', '/privacy/', '/blog/', '/blog/why-learn-quantum-now/', '/blog/what-the-nist-post-quantum-standards-change/'];
 const lessons = ['binary', 'cnot', 'hadamard', 'measurement', 'private-capacity'];
 // A coming lesson may not be named in the curriculum, so an unknown name has no id and is not out.
 const isOut = id => !!id && existsSync(resolve('dist/learn', id, 'index.html'));
@@ -92,8 +92,8 @@ async function applyHeaders(page, headers = builtHeaders()) {
       const response = await route.fetch({ maxRetries: 3 });
       await route.fulfill({ response, ...(isPage && { headers: { ...response.headers(), ...headers } }) });
     } catch (e) {
-      // A test may close its page while a file is still on its way.
-      if (isPage || !/disposed|closed/.test(e.message)) throw e;
+      // A test may close its page while a file is still on its way. Such a request can also hang until its time is up.
+      if (isPage || !page.isClosed() && !/disposed|closed/.test(e.message)) throw e;
     }
   });
 }
@@ -1687,8 +1687,8 @@ for (const width of phoneWidths) test(`${width}px Menu works without JavaScript`
 });
 
 // Scenario 9: the current page keeps aria-current="page", in the Menu and, for the pages that moved there, in the footer.
-const footerHrefs = ['/mindmap/', '/timeline/', '/tools/', '/blog/', '/faq/'];
-test('Menu and footer keep aria-current, and the footer lists its five links', { timeout: 180_000 }, async () => {
+const footerHrefs = ['/mindmap/', '/timeline/', '/tools/', '/blog/', '/faq/', '/privacy/'];
+test('Menu and footer keep aria-current, and the footer lists its six links', { timeout: 180_000 }, async () => {
   await visit(390, '/map/', async page => {
     await page.locator('body > header summary').click();
     const current = await page.locator('body > header details a').evaluateAll(as => as.map(a => [a.getAttribute('href'), a.getAttribute('aria-current')]));
@@ -1935,8 +1935,9 @@ test('headers: every page carries an Astro CSP meta with hashes and no unsafe-in
     // Only 'self', Astro's hashes and the Cloudflare Web Analytics beacon origin.
     const extra = script.split(' ').filter(t => t && t !== "'self'" && !/^'sha(256|384|512)-/.test(t));
     assert.deepEqual(extra, ['https://static.cloudflareinsights.com'], `${file} script-src extra sources`);
-    // Automatic injection reports to the page's own origin (Cloudflare Web Analytics CSP FAQ), so connect-src stays 'self'.
-    assert.equal(meta[1].match(/connect-src ([^;]*)/)?.[1], "'self'", `${file} connect-src`);
+    // Automatic injection reports to the page's own origin (Cloudflare Web Analytics CSP FAQ), so the newsletter form's host is the only other one.
+    assert.equal(meta[1].match(/connect-src ([^;]*)/)?.[1], "'self' https://app.kit.com", `${file} connect-src`);
+    assert.equal(meta[1].match(/form-action ([^;]*)/)?.[1], "'self' https://app.kit.com", `${file} form-action`);
     assert(/style-src 'self'/.test(meta[1]) && !/style-src [^;]*unsafe-inline/.test(meta[1].replace(/style-src-attr[^;]*/, '')), `${file} style-src`);
   }
 });
@@ -2123,7 +2124,7 @@ for (const width of [390, 1100, 1280]) test(`${width}px without JavaScript there
     await applyHeaders(page);
     await page.goto(origin + '/faq/');
     if (width < 1232) await page.locator('body > header summary').click();
-    assert.equal(await page.locator('button').filter({ visible: true }).count(), 0, 'No button to press');
+    assert.equal(await page.locator('button:not(.newsletter button)').filter({ visible: true }).count(), 0, 'No button to press, but the newsletter form, which works without JavaScript');
     assert.deepEqual(await themeState(page), [null, paper.dark], 'The device setting still works');
     const links = page.locator('body > header nav a').filter({ visible: true });
     assert.deepEqual(await links.allInnerTexts(), ['Start here', 'All lessons', 'Mindmap', 'Timeline', 'Glossary', 'Blog', 'FAQ', 'Search']);
@@ -2173,7 +2174,7 @@ test('header and footer link lists', { timeout: 180_000 }, () => visit(1280, '/'
   const header = [['Start here', '/learn/probabilistic-bits/'], ['All lessons', '/map/'], ['Mindmap', '/mindmap/'], ['Timeline', '/timeline/'], ['Glossary', '/words/'], ['Blog', '/blog/'], ['FAQ', '/faq/'], ['Search', '/search/']];
   assert.deepEqual(await list('body > header .links a'), header);
   assert.deepEqual(await list('body > header .panel a'), header);
-  assert.deepEqual(await list('footer nav a'), [['Mindmap', '/mindmap/'], ['Timeline', '/timeline/'], ['Practice with gates', '/tools/'], ['Blog', '/blog/'], ['FAQ', '/faq/']]);
+  assert.deepEqual(await list('footer nav a'), [['Mindmap', '/mindmap/'], ['Timeline', '/timeline/'], ['Practice with gates', '/tools/'], ['Blog', '/blog/'], ['FAQ', '/faq/'], ['Privacy', '/privacy/']]);
 }));
 
 test('search: the index still lists every main page', () => {
@@ -2914,7 +2915,7 @@ for (const width of widths) test(`search: ${width}px without JavaScript shows a 
     assert.match(await note.innerText(), /^Search needs JavaScript\./);
     assert(await note.locator('a[href="/map/"]').isVisible());
     assert(await note.locator('a[href="/words/"]').isVisible());
-    assert.equal(await page.locator('input:visible').count(), 0);
+    assert.equal(await main.locator('input:visible').count(), 0);
     assert(!(await main.innerText()).includes('Type a word'));
     await checkLayout(page);
   } finally { await page.close(); }
@@ -3232,6 +3233,7 @@ const homeHeadings = [
   ...shownGoals.map(([want]) => ['H3', want]),
   ['H2', 'Every lesson works the same way'],
   ...['Pick your reading level', 'Read the idea', 'Guess', 'Try it', 'Check a myth'].map(t => ['H3', t]),
+  ['H2', 'The Quantum Newsletter'],
   ['H2', 'Just need one thing?'],
   ['H2', 'More ways in'],
   ...['Mindmap', 'Timeline', 'Practice with gates', 'Blog', 'FAQ'].map(t => ['H3', t]),
@@ -4093,7 +4095,7 @@ test('the lesson keeps every part: data source, Not shown, Try this, myth, ids, 
   const every = ['nav[aria-label="Breadcrumb"]', '#what', '.myth', '.near', '#near-title', '.refs', '#refs-title', '.questions', '#faq-title', '.rail', 'section.next-step', '#next-title'];
   assert.deepEqual(await once(every), []);
   assert(await page.locator('main .models li').count() > 0, 'Model badge');
-  assert.match(await page.locator('main .lab').first().textContent(), /Not shown:/, 'In the lab, or in its How it works pop-up');
+  assert(await page.locator('main .lab', { hasText: 'Not shown:' }).count() > 0, 'In a lab, or in its How it works pop-up');
   assert.equal(await page.locator('script[type="application/ld+json"]').count(), 4);
   assert.deepEqual(await page.locator('main .rail a').allInnerTexts(), await page.locator('main h2[id]').allTextContents(), 'On this lesson lists every section');
   const lab = await page.locator('main .lab').first().evaluate(el => { const s = getComputedStyle(el), column = el.closest('article').getBoundingClientRect(); return { border: s.borderTopWidth, fill: s.backgroundColor, gap: column.width - el.getBoundingClientRect().width }; });
@@ -4227,7 +4229,7 @@ for (const width of widths) test(`All lessons opens on the paths of one topic, w
   const tops = await page.evaluate(() => ['.page-head', '.start', '.topics'].map(s => document.querySelector(s).getBoundingClientRect().top));
   assert(tops[0] < tops[1] && tops[1] < tops[2], `order ${tops}`);
   // Headings that are on the page for a screen reader: seen, or hidden only by eye.
-  const outline = await page.locator('h1, h2, h3, h4, h5, h6').evaluateAll(es => es.filter(e => e.getClientRects().length && getComputedStyle(e).visibility === 'visible').map(e => `${e.tagName} ${e.textContent.trim()}`));
+  const outline = await page.locator('main :is(h1, h2, h3, h4, h5, h6)').evaluateAll(es => es.filter(e => e.getClientRects().length && getComputedStyle(e).visibility === 'visible').map(e => `${e.tagName} ${e.textContent.trim()}`));
   const loose = topics.find(t => t.id === firstTopic).lessons.filter(id => !onAPath.has(id) && builtIds.has(id));
   assert.deepEqual(outline, ['H1 All lessons', 'H2 New here?', `H2 ${topics.find(t => t.id === firstTopic).name}`, ...own.map(p => `H3 ${p.name}`), ...(loose.length ? ['H3 More lessons'] : [])]);
   await checkLayout(page);
@@ -5146,7 +5148,7 @@ for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) te
   await page.waitForURL(url => new URL(url).pathname === newestPost.href, { timeout: 5000 });
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(axe.source); // a new page
-  const gaps = await page.locator('.post-text h2').evaluateAll(hs => hs.map(h => {
+  const gaps = await page.locator('.post-text > h2').evaluateAll(hs => hs.map(h => {
     const r = h.getBoundingClientRect();
     return { above: h.previousElementSibling ? r.top - h.previousElementSibling.getBoundingClientRect().bottom : null, below: h.nextElementSibling.getBoundingClientRect().top - r.bottom };
   }));
@@ -5235,6 +5237,8 @@ test('every form control is built with autocomplete="off"', () => {
     const html = readFileSync(resolve('dist', file), 'utf8').replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '');
     for (const [tag] of html.matchAll(/<(?:input|select|textarea|button)\b[^>]*>/g)) {
       if (/\sname="(topic|path-[\w-]+)"/.test(tag) && /\sautocomplete="on"/.test(tag)) continue;
+      // The newsletter's address: the browser may offer the reader's own (WCAG 1.3.5).
+      if (/\sname="email_address"/.test(tag) && /\sautocomplete="email"/.test(tag)) continue;
       seen++;
       if (!/\sautocomplete="off"/.test(tag)) bad.push(`${file}: ${tag}`);
     }
@@ -6688,8 +6692,9 @@ test('390px the question and the definition swap without JavaScript, and a lesso
     assert(await page.locator('main .hook').isVisible() && !await page.locator('main .page-head .answer').isVisible());
     await page.locator('input[name="depth"][value="student"]').check({ force: true });
     assert(!await page.locator('main .hook').isVisible() && await page.locator('main .page-head .answer').isVisible());
-    if (notOut('/learn/teleportation/')) return; // its address then opens All lessons
-    await page.goto(`${origin}/learn/teleportation/`, { waitUntil: 'load' });
+    const plain = lessonRoutes.find(route => !/class="hook\b/.test(readFileSync(resolve(`dist${route}index.html`), 'utf8')));
+    if (!plain) return; // every lesson that is out has a question
+    await page.goto(origin + plain, { waitUntil: 'load' });
     assert.equal(await page.locator('main .hook').count(), 0);
     assert(await page.locator('main .page-head .answer').isVisible());
   } finally { await page.close(); }
@@ -6775,3 +6780,101 @@ for (const colorScheme of ['light', 'dark']) test(`1280px ${colorScheme} the cho
   assert.equal(await fill(chosen), paper);
   for (const other of [tabs.nth(1), page.locator('main .try-it')]) { const before = await fill(other); await other.hover(); assert.notEqual(await fill(other), before); }
 }, { colorScheme }));
+
+// The newsletter form. Kit is always a stand-in here: no test reaches it, and every address is made up.
+const kitUrl = 'https://app.kit.com/**';
+const kitAnswers = (page, answer, status = 200) => {
+  const posts = [];
+  return page.route(kitUrl, async route => {
+    posts.push(route.request().postData());
+    if (answer === 'down') return route.abort();
+    await route.fulfill({ status, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(answer) });
+  }).then(() => posts);
+};
+const signUpForms = [['the footer', '/learn/qubit/', 'foot-news'], ['the home page', '/', 'home-news'], ['a post', '/blog/why-learn-quantum-now/', 'post-news']];
+
+for (const width of widths) for (const [place, route, id] of signUpForms) test(`${width}px newsletter form in ${place}: a wrong address, then a good one`, { timeout: 60_000 }, () => visit(width, route, async page => {
+  const posts = await kitAnswers(page, { status: 'success' });
+  const form = page.locator(`.newsletter:has(#${id}-email) form`), input = form.getByLabel('Your email'), note = form.getByRole('status');
+  const height = () => form.evaluate(f => f.offsetHeight), before = await height();
+  for (const wrong of ['', 'reader@', 'reader@example']) {
+    await input.fill(wrong);
+    await input.press('Enter');
+    assert.equal(await note.textContent(), 'Check your email address.', wrong);
+  }
+  assert.equal(await input.getAttribute('aria-invalid'), 'true');
+  assert(await input.evaluate(i => i === document.activeElement), 'the field has the focus again');
+  assert.equal(posts.length, 0, 'a wrong address is not sent');
+  assert.equal(await height(), before, 'the error moves nothing');
+  await input.fill('reader@example.com');
+  await form.getByRole('button', { name: 'Sign me up' }).click();
+  await page.waitForFunction(n => document.getElementById(n).dataset.kind === 'done', `${id}-note`);
+  assert.equal(await note.textContent(), 'Check your inbox to confirm.');
+  assert.equal(await input.getAttribute('aria-invalid'), null);
+  assert.equal(await input.inputValue(), '');
+  assert.equal(posts.length, 1);
+  assert.match(posts[0], /name="email_address"\r\n\r\nreader@example\.com\r\n/);
+  assert.equal(posts[0].match(/name="/g).length, 1, 'only the address is sent');
+  assert.equal(await height(), before, 'the answer moves nothing');
+}));
+
+for (const [what, answer, status] of [['refuses', { status: 'failed' }, 200], ['has an error', {}, 500], ['cannot be reached', 'down', 0], ['names a check on a strange site', { status: 'quarantined', url: 'https://example.com/' }, 200]])
+  test(`newsletter: when Kit ${what}, the reader is told and keeps the address`, { timeout: 60_000 }, async () => {
+    // Not `visit`: the failed request is meant to be in the console.
+    const page = await browser.newPage();
+    await applyHeaders(page);
+    await kitAnswers(page, answer, status);
+    try {
+      await page.goto(origin + '/');
+      const input = page.locator('#home-news-email');
+      await input.fill('reader@example.com');
+      await input.press('Enter');
+      await page.waitForFunction(() => document.getElementById('home-news-note').dataset.kind === 'error');
+      assert.equal(await page.locator('#home-news-note').textContent(), 'That did not work. Try again.');
+      assert.equal(await input.inputValue(), 'reader@example.com');
+      assert.equal(page.url(), origin + '/');
+    } finally { await page.close(); }
+  });
+
+test('newsletter: Kit can ask for a check on its own page, and a second press sends nothing more', { timeout: 60_000 }, () => visit(1280, '/', async page => {
+  let posts = 0;
+  const input = page.locator('#home-news-email');
+  await page.route(kitUrl, async route => {
+    if (route.request().method() !== 'POST') return route.fulfill({ contentType: 'text/html', body: '<title>Check</title>' });
+    posts++;
+    await new Promise(done => setTimeout(done, 300));
+    await route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ status: 'quarantined', url: 'https://app.kit.com/forms/1/guard' }) });
+  });
+  await input.fill('reader@example.com');
+  await input.press('Enter');
+  await input.press('Enter');
+  await page.waitForURL('https://app.kit.com/forms/1/guard');
+  assert.equal(posts, 1);
+}));
+
+test('newsletter: after a check by Kit the button works again, for a reader who comes back', { timeout: 60_000 }, () => visit(1280, '/', async page => {
+  let asked;
+  const check = new Promise(done => { asked = done; });
+  // 204: the browser opens no new page, so this one can be looked at as Back would show it.
+  await page.route(kitUrl, route => route.request().method() === 'POST'
+    ? route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ status: 'quarantined', url: 'https://app.kit.com/forms/1/guard' }) })
+    : route.fulfill({ status: 204 }).then(asked));
+  await page.locator('#home-news-email').fill('reader@example.com');
+  await page.locator('#home-news-email').press('Enter');
+  await check;
+  await page.waitForFunction(() => !document.querySelector('.newsletter:has(#home-news-email) button').ariaDisabled);
+}));
+
+test('newsletter: without JavaScript the form still goes to Kit, past the security rules', { timeout: 60_000 }, async () => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await applyHeaders(page);
+  let sent;
+  await page.route(kitUrl, route => { sent = route.request().postData(); return route.fulfill({ contentType: 'text/html', body: '<title>Thanks</title>' }); });
+  try {
+    await page.goto(origin + '/');
+    await page.locator('#home-news-email').fill('reader@example.com');
+    await page.locator('#home-news-email').press('Enter');
+    await page.waitForURL('https://app.kit.com/forms/*/subscriptions');
+    assert.equal(sent, 'email_address=reader%40example.com');
+  } finally { await page.close(); }
+});

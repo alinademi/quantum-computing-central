@@ -1,0 +1,26 @@
+---
+// Privacy: what the site and the newsletter keep about a reader.
+import Layout from '../layouts/Layout.astro';
+import PageTop from '../components/site/PageTop.astro';
+---
+<Layout title="Privacy" description="What Quantum Computing Central and The Quantum Newsletter keep about you, and how to have it deleted.">
+  <PageTop title="Privacy">
+    <p class="answer">You can use the whole site without giving us anything. We keep your email address only if you sign up for the newsletter.</p>
+  </PageTop>
+  <div class="wrap page-end text">
+    <h2 class="lesson-h2">When you sign up for the newsletter</h2>
+    <p>We ask for your email address and use it to send you The Quantum Newsletter. A company called <a href="https://kit.com/">Kit</a> keeps the list and sends the emails for us. Kit also notes roughly where you signed up from, and shows us when you open an email or press a link in it.</p>
+    <p>We do not sell your address or give it to anyone else.</p>
+    <h2 class="lesson-h2">When you want to stop</h2>
+    <p>Every email has an unsubscribe link at the bottom. Press it and the emails stop. To have your address deleted as well, answer any of our emails and ask.</p>
+    <h2 class="lesson-h2">When you only read the lessons</h2>
+    <p>There are no accounts. The reading level and the light or dark mode you choose are saved in your own browser, and nowhere else.</p>
+    <p>Cloudflare, the company that serves the site, counts page visits and measures loading speed for us, without cookies.</p>
+  </div>
+</Layout>
+
+<style>
+  .text { display: grid; gap: var(--s3); font-size: var(--text-l); line-height: 1.6 }
+  .text > * { max-width: var(--read) }
+  h2:not(:first-child) { margin-top: var(--s4) }
+</style>

@@ -2,9 +2,10 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import PageTop from '../../components/site/PageTop.astro';
+import Newsletter from '../../components/site/Newsletter.astro';
 import Row from '../../components/site/Row.astro';
 import { longDate } from '../../lib/blog-date.ts';
-import { minutes, lessonIds } from '../../lib/post.ts';
+import { halves, minutes, lessonIds } from '../../lib/post.ts';
 import { stop, regionName, href, isOpen } from '../../lib/curriculum.ts';
 
 export async function getStaticPaths() {
@@ -13,7 +14,8 @@ export async function getStaticPaths() {
   return newest.map((post) => ({ params: { slug: post.id }, props: { post, others: newest.filter((p) => p !== post).slice(0, 3) } }));
 }
 const { post, others } = Astro.props;
-const { Content, headings } = await render(post);
+const { headings } = await render(post);
+const [first, second] = halves(post.rendered!.html);
 const lessons = lessonIds(post.body!).filter(isOpen).map(stop);
 const { title, description, date, author } = post.data;
 ---
@@ -39,7 +41,9 @@ const { title, description, date, author } = post.data;
         </nav>
       </div>
       <div class="post-text">
-        <Content />
+        <Fragment set:html={first} />
+        <Newsletter id="post-news" big />
+        <Fragment set:html={second} />
         <p><a class="btn" data-start href="/learn/probabilistic-bits/">Start learning</a></p>
       </div>
       <div class="after">
@@ -73,6 +77,7 @@ const { title, description, date, author } = post.data;
   .post-text :global(:is(th, td)) { padding: .6rem .75rem .6rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top }
   .post-text :global(th) { font-size: var(--text-m); color: var(--ink-2) }
   .post-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); max-width: var(--read); font-size: var(--text-l); line-height: 1.6 }
+  .post-text > :global(.newsletter) { margin-top: var(--s4) }
   /* The post's own elements come from its Markdown. Its headings take the section style (base.css). */
   .post-text > :global(h2) { margin-top: var(--s4) }
   .post-text > :global(:first-child) { margin-top: 0 }

@@ -5,6 +5,7 @@ import Hero from '../components/home/Hero.astro';
 import Path from '../components/home/Path.astro';
 import Goals from '../components/home/Goals.astro';
 import Steps from '../components/home/Steps.astro';
+import Newsletter from '../components/site/Newsletter.astro';
 import OneThing from '../components/home/OneThing.astro';
 import WaysIn from '../components/home/WaysIn.astro';
 ---
@@ -13,6 +14,11 @@ import WaysIn from '../components/home/WaysIn.astro';
   <Path />
   <Goals />
   <Steps />
+  <div class="wrap news"><Newsletter id="home-news" big /></div>
   <OneThing />
   <WaysIn />
 </Layout>
+
+<style>
+  .news { padding-top: clamp(2.75rem, 5vw, 5rem) }
+</style>

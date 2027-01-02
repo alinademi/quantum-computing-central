@@ -143,7 +143,7 @@ export const faqGroups: FaqGroup[] = [
   { name: 'This site', items: [
     {
       q: 'Is Quantum Computing Central free?',
-      a: 'Yes. It is free and has no accounts. It saves the reading level and the light or dark mode you choose, only in your browser. Cloudflare, which serves the site, counts page visits and measures loading speed for us, without cookies.',
+      a: 'Yes. It is free and has no accounts. It saves the reading level and the light or dark mode you choose, only in your browser. Cloudflare, which serves the site, counts page visits and measures loading speed for us, without cookies. Only if you sign up for the newsletter do we keep your email address.',
     },
     {
       q: 'Who writes and checks the lessons?',

@@ -21,4 +21,4 @@ export const link = (href: string) => {
   if (!found) throw new Error(`nav: no link to ${href}`);
   return found;
 };
-export const footerLinks = ['/mindmap/', '/timeline/', '/tools/', '/blog/', '/faq/'].map(link);
+export const footerLinks: Link[] = [...['/mindmap/', '/timeline/', '/tools/', '/blog/', '/faq/'].map(link), { href: '/privacy/', label: 'Privacy' }];

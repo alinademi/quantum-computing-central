@@ -1,0 +1,78 @@
+---
+// The sign-up form of The Quantum Newsletter. Kit keeps the list and sends the emails.
+// `big` is the card on the home page and in a post; without it, the quiet one in the footer.
+import { kitForm, words } from '../../lib/newsletter.ts';
+interface Props { id: string; big?: boolean }
+const { id, big = false } = Astro.props;
+---
+<section class:list={['newsletter', big ? 'big' : 'small']} aria-labelledby={`${id}-title`}>
+  <div>
+    <h2 id={`${id}-title`}>{words.title}</h2>
+    {big && <p class="promise">{words.promise}</p>}
+    <p>{words.terms}</p>
+  </div>
+  <form action={kitForm} method="post">
+    <label for={`${id}-email`}>{words.field}</label>
+    <div class="row">
+      <input id={`${id}-email`} type="email" name="email_address" autocomplete="email" placeholder="name@example.com" pattern=".+@.+\..+" required aria-describedby={`${id}-note`} />
+      <button class:list={['btn', !big && 'btn-fill']} autocomplete="off">{words.button}</button>
+    </div>
+    <p class="note" id={`${id}-note`} role="status"></p>
+  </form>
+</section>
+
+<script>
+  import { outcome, words } from '../../lib/newsletter.ts';
+  // Without this script the form goes to Kit's own page. With it, the reader stays here and reads what happened under the field.
+  for (const form of document.querySelectorAll<HTMLFormElement>('.newsletter form')) {
+    const input = form.querySelector('input')!, note = form.querySelector<HTMLElement>('.note')!, button = form.querySelector('button')!;
+    form.noValidate = true;
+    const say = (kind: 'done' | 'error', text: string) => { note.dataset.kind = kind; note.textContent = text; };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (button.getAttribute('aria-disabled')) return;
+      const ok = input.validity.valid;
+      if (ok) input.removeAttribute('aria-invalid'); else input.setAttribute('aria-invalid', 'true');
+      if (!ok) { say('error', words.wrong); input.focus(); return; }
+      button.setAttribute('aria-disabled', 'true');
+      delete note.dataset.kind;
+      note.textContent = '';
+      try {
+        const answer = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15_000) });
+        if (!answer.ok) throw new Error(String(answer.status));
+        const result = outcome(await answer.json());
+        if ('check' in result) { location.assign(result.check); return; }
+        if ('failed' in result) throw new Error('not taken');
+        say('done', words.done);
+        form.reset();
+      } catch { say('error', words.failed); }
+      // Also before Kit's own page opens: a browser keeps this page, and Back must find the button working.
+      finally { button.removeAttribute('aria-disabled'); }
+    });
+  }
+</script>
+
+<style>
+  .newsletter { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4) var(--s6) }
+  h2 { font-weight: 700; letter-spacing: -.02em; color: var(--quantum) }
+  form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); min-width: 0 }
+  label { font-weight: 600 }
+  .row { display: flex; flex-wrap: wrap; gap: var(--s2) }
+  input { flex: 999 1 13rem; min-width: 0; min-height: 3rem; padding: 0 1rem; border: 1.5px solid var(--soon); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 500 var(--text) var(--sans) }
+  input::placeholder { color: var(--ink-2); opacity: 1 }
+  input[aria-invalid] { border-color: var(--hot) }
+  .btn { flex: 1 0 auto; justify-content: center }
+  /* Empty until the button is pressed. Its room is kept, so nothing below moves. */
+  .note { min-height: 1.45em; font-size: var(--text-s); line-height: 1.45; color: var(--ink-2) }
+  .note[data-kind] { font-weight: 600 }
+  .note[data-kind="error"] { color: var(--hot) }
+  .note[data-kind="done"] { color: var(--quantum) }
+  .big { padding: clamp(1.25rem, 4vw, 3rem); border: 1px solid var(--rule); border-radius: 14px; background: var(--plate) }
+  .big h2 { margin-bottom: var(--s2); font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 1.1 }
+  .promise { font-size: var(--text-xl); font-weight: 600 }
+  .big .promise + p { margin-top: var(--s1); color: var(--ink-2) }
+  .small { padding-block: var(--s5) var(--s3); border-top: 1px solid var(--rule) }
+  .small h2 { margin-bottom: var(--s1); font-size: var(--text-xl); line-height: 1.2 }
+  .small > div > p { color: var(--ink-2) }
+  @media (min-width: 48rem) { .small, :global(.wrap) > .big { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } :global(.wrap) > .big { align-items: center } }
+</style>

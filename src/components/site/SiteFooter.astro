@@ -1,14 +1,19 @@
 ---
 import { current, footerLinks } from './nav.ts';
+import Newsletter from './Newsletter.astro';
 ---
-<footer class="wrap cluster foot">
-  <p>© 2026 Quantum Computing Central</p>
-  <nav class="cluster" aria-label="Footer">{footerLinks.map((n) => <a href={n.href} aria-current={current(Astro.url.pathname, n.href)}>{n.label}</a>)}</nav>
+<footer class="wrap">
+  <Newsletter id="foot-news" />
+  <div class="cluster foot">
+    <p class="by">© 2026 Quantum Computing Central</p>
+    <nav class="cluster" aria-label="Footer">{footerLinks.map((n) => <a href={n.href} aria-current={current(Astro.url.pathname, n.href)}>{n.label}</a>)}</nav>
+  </div>
 </footer>
 
 <style>
+  footer { margin-top: var(--s6) }
   .foot { justify-content: space-between; gap: .625rem var(--s5); padding-block: 1.875rem 2.125rem; font-size: var(--text-m) }
-  p { color: var(--ink-2) }
+  .by { color: var(--ink-2) }
   nav { gap: var(--s1) 1.625rem }
   a { padding-block: .625rem; text-underline-offset: .25em }
   [aria-current] { font-weight: 700 }

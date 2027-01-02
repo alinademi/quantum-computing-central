@@ -23,13 +23,14 @@ export default defineConfig({
         "default-src 'self'",
         "img-src 'self' data:",
         "font-src 'self' data:",
-        "connect-src 'self'",
+        // The newsletter form sends an address to Kit (src/lib/newsletter.ts), and nothing else leaves the site.
+        "connect-src 'self' https://app.kit.com",
         "object-src 'none'",
         "base-uri 'self'",
-        "form-action 'self'",
+        "form-action 'self' https://app.kit.com",
       ],
       // Setting resources replaces Astro's default script sources, so 'self' is listed again (Astro docs, security.csp.scriptDirective.resources).
-      // Cloudflare injects its Web Analytics beacon into HTML; it reports to the page's own origin, so connect-src stays 'self'.
+      // Cloudflare injects its Web Analytics beacon into HTML; it reports to the page's own origin, so connect-src needs no host for it.
       scriptDirective: { resources: ["'self'", 'https://static.cloudflareinsights.com'] },
       // style="" attributes (CSS custom properties, bar widths): hashes cannot cover them without 'unsafe-hashes'.
       styleDirective: { resources: [{ resource: "'unsafe-inline'", kind: 'attribute' }] },
